@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Enzo Núñez — Product Designer &amp; UX Strategist</title>
+  <meta name="description" content="Portafolio de Enzo Núñez — Product Designer, UX Strategist &amp; Digital &amp; Tech Enjoyer." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inconsolata:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/home.css" />
+
+  <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/Flip.min.js"></script>
+</head>
+<body id="top">
+  <a href="#proyectos" class="skip-link" data-i18n="skipLink">Saltar al contenido principal</a>
+  <div class="scroll-rail" id="scrollRail" aria-hidden="true"></div>
+
+  <!-- PRELOADER -->
+  <div class="preloader" id="preloader" role="dialog" aria-modal="true" aria-label="Pantalla de carga inicial">
+    <div class="preloader-top">
+      <span>SYSTEM BOOT // ENZO NÚÑEZ</span>
+      <div class="preloader-controls">
+        <button type="button" class="preloader-btn" id="preloaderPause" aria-pressed="false" data-i18n="preloaderPause">Pausar</button>
+        <button type="button" class="preloader-btn" id="preloaderSkip" data-i18n="preloaderSkip">Saltar intro</button>
+      </div>
+    </div>
+
+    <div class="preloader-center">
+      <div class="preloader-logo-wrap">
+        <svg viewBox="0 0 33.2308 36" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Isotipo Enzo Núñez">
+          <path d="M24.9016 6.90377C24.8279 6.90377 24.7604 6.94662 24.7236 7.01394C24.4106 7.60762 24.0239 8.13397 23.5758 8.593C23.4837 8.6848 23.496 8.83781 23.6065 8.90513L26.743 10.9249C26.8289 10.9799 26.9455 10.9677 27.013 10.8881C27.9215 9.82319 28.6212 8.57463 29.0938 7.17307C29.1368 7.03842 29.0386 6.90377 28.8974 6.90377H24.9016Z" fill="#FD5800"/>
+          <path d="M32.8257 0H0.405104C0.181371 0 0 0.180852 0 0.403944V3.67834C0 3.90143 0.181371 4.08228 0.405104 4.08228H32.8257C33.0494 4.08228 33.2308 3.90143 33.2308 3.67834V0.403944C33.2308 0.180852 33.0494 0 32.8257 0Z" fill="#FD5800"/>
+          <path d="M32.8257 26.2686H11.8523C11.6559 25.5954 11.4963 24.8915 11.3613 24.1571C11.2508 23.5573 11.1649 22.9453 11.0974 22.3087C11.0851 22.2047 11.079 22.1068 11.0667 22.0027H28.6703C28.8974 22.0027 29.0754 21.8191 29.0754 21.5988V16.7208C29.0754 16.5801 29.0079 16.4515 28.8912 16.3781L14.3014 6.9711C14.2339 6.92826 14.1602 6.90377 14.0804 6.90377H8.04683C7.64173 6.90377 7.48214 7.43013 7.82586 7.65046L23.1707 17.5471C23.3426 17.6573 23.2628 17.9204 23.0602 17.9204H10.993C11.079 16.5984 11.2692 15.307 11.57 14.0585C11.613 13.8932 11.5393 13.7157 11.3981 13.6239L8.50717 11.7572C8.28007 11.6103 7.96704 11.7205 7.89338 11.9837C7.34097 13.8871 7.00952 15.8701 6.89904 17.9143H4.55435C4.32724 17.9143 4.14924 18.0979 4.14924 18.3183V21.5865C4.14924 21.813 4.33338 21.9905 4.55435 21.9905H6.96042C6.97883 22.2353 7.00338 22.4801 7.02793 22.7249C7.07704 23.2084 7.13842 23.6797 7.21207 24.1448C7.32255 24.8732 7.46373 25.5709 7.62331 26.2564H0.405104C0.178 26.2564 0 26.44 0 26.6603V29.9286C0 30.1551 0.184138 30.3325 0.405104 30.3325H8.98593C9.90049 32.3829 11.1342 34.2373 12.6626 35.8592C12.7976 36 13.0186 36.0306 13.1843 35.9204L15.9893 34.1088C16.2103 33.968 16.2348 33.662 16.0507 33.4784C15.0932 32.5298 14.2768 31.4832 13.5894 30.3325H32.8195C33.0466 30.3325 33.2246 30.1489 33.2246 29.9286V26.6603C33.2246 26.4339 33.0405 26.2564 32.8195 26.2564L32.8257 26.2686Z" fill="#FD5800"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="preloader-marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span class="marquee-item">enzo núñez <span class="marquee-sep">/</span> product designer <span class="marquee-sep">/</span></span>
+        <span class="marquee-item">enzo núñez <span class="marquee-sep">/</span> product designer <span class="marquee-sep">/</span></span>
+        <span class="marquee-item">enzo núñez <span class="marquee-sep">/</span> product designer <span class="marquee-sep">/</span></span>
+        <span class="marquee-item">enzo núñez <span class="marquee-sep">/</span> product designer <span class="marquee-sep">/</span></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- NEW HUD HEADER (new-hero-portfolio.png & projects-section-already-scrolled.png) -->
+  <header class="hud-header" id="siteHeader">
+    <div class="shell hud-header-inner">
+      <a href="#top" class="brand-cluster" aria-label="Enzo Núñez — Ir al inicio">
+        <span class="brand-mark">
+          <svg class="brand-mark-frame" viewBox="0 0 46 46" fill="none" aria-hidden="true">
+            <path d="M 3 1 L 34 1 L 45 12 L 45 43 Q 45 45 43 45 L 3 45 Q 1 45 1 43 L 1 3 Q 1 1 3 1 Z" stroke="#FD5800" stroke-width="1.5" fill="rgba(45,3,58,0.65)" />
+            <path d="M 1 11 L 1 3 Q 1 1 3 1 L 11 1" stroke="#FD5800" stroke-width="3" />
+            <path d="M 35 45 L 43 45 Q 45 45 45 43 L 45 35" stroke="#FD5800" stroke-width="3" />
+          </svg>
+          <img src="assets/logo-marca.svg" alt="Logo Enzo Núñez" width="24" height="26" />
+        </span>
+        <span class="brand-wordmark" aria-hidden="true">
+          <span>enzo</span>
+          <span>núñez</span>
+        </span>
+      </a>
+
+      <div class="hud-nav-cluster">
+        <nav class="hud-nav" aria-label="Navegación principal">
+          <a href="#proyectos" class="hud-link" data-nav="proyectos" data-i18n="navProjects">proyectos</a>
+          <a href="#persona" class="hud-link" data-nav="persona" data-i18n="navPersona">persona</a>
+          <a href="#experiencia" class="hud-link" data-nav="experiencia" data-i18n="navExperience">experiencia</a>
+          <a href="#herramientas" class="hud-link" data-nav="herramientas" data-i18n="navTools">herramientas</a>
+          <a href="#bonus" class="hud-link" data-nav="bonus" data-i18n="navBonus">bonus</a>
+        </nav>
+
+        <a href="#contacto" class="btn-hud btn-hud--primary">
+          <span data-i18n="navCta">café pa’ conversar</span>
+          <span class="btn-hud__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 2L11 13" /><path d="M22 2L15 22L11 13L2 9L22 2Z" />
+            </svg>
+          </span>
+        </a>
+      </div>
+
+      <div class="hud-mobile-actions">
+        <a href="#contacto" class="btn-hud btn-hud--primary btn-hud--sm">
+          <span data-i18n="navCta">café pa’ conversar</span>
+        </a>
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Abrir menú">
+          <svg class="mobile-menu-btn__frame" viewBox="0 0 48 46" fill="none" aria-hidden="true">
+            <path d="M 14 1 L 44 1 Q 47 1 47 4 L 47 42 Q 47 45 44 45 L 4 45 Q 1 45 1 42 L 1 14 L 14 1 Z" stroke="#FD5800" stroke-width="1.5" fill="rgba(45,3,58,0.45)" />
+          </svg>
+          <svg class="mobile-menu-btn__bars" viewBox="0 0 20 14" fill="none" aria-hidden="true">
+            <line x1="0" y1="1.5" x2="20" y2="1.5" stroke="#FD5800" stroke-width="1.8" stroke-linecap="round" />
+            <line x1="0" y1="7" x2="20" y2="7" stroke="#FD5800" stroke-width="1.8" stroke-linecap="round" />
+            <line x1="0" y1="12.5" x2="20" y2="12.5" stroke="#FD5800" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <nav class="mobile-drawer" id="mobileDrawer" aria-label="Navegación móvil" hidden>
+    <a href="#proyectos" class="hud-link" data-i18n="navProjects">proyectos</a>
+    <a href="#persona" class="hud-link" data-i18n="navPersona">persona</a>
+    <a href="#experiencia" class="hud-link" data-i18n="navExperience">experiencia</a>
+    <a href="#herramientas" class="hud-link" data-i18n="navTools">herramientas</a>
+    <a href="#bonus" class="hud-link" data-i18n="navBonus">bonus</a>
+    <a href="#contacto" class="hud-link hud-link--orange" data-i18n="navCta">café pa’ conversar</a>
+    <div class="mobile-drawer-sys">
+      <div class="hud-sys-group" role="group" aria-label="Idioma / Language">
+        <button type="button" class="hud-sys-btn" data-lang-set="es" aria-pressed="true">ES</button>
+        <button type="button" class="hud-sys-btn" data-lang-set="en" aria-pressed="false">EN</button>
+      </div>
+      <button type="button" class="hud-sys-btn" data-contrast-toggle aria-pressed="false">
+        <span class="material-symbols-outlined" aria-hidden="true">contrast</span>
+        <span data-i18n="sysContrastLabel">Alto contraste</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- NEW HERO SECTION — Fixed Bierman-style ASCII Tunnel Zoom + Side Exit -->
+  <div class="hero-spacer" id="heroSpacer" aria-hidden="true"></div>
+  <section class="hero-stage" id="heroStage" aria-label="Presentación principal">
+    <div class="hero-ascii-wrap" id="heroAsciiWrap" aria-hidden="true">
+      <canvas class="hero-ascii-canvas" id="asciiCanvas"></canvas>
+    </div>
+
+    <div class="hero-overlay">
+      <div class="hero-row-top">
+        <h1 class="hero-giant" id="heroEnzo">enzo<span class="sr-only"> Núñez — Product Designer</span></h1>
+        <div class="hero-roles" id="heroRoles">
+          <span>Product Designer</span>
+          <span>UX Strategist</span>
+          <span>Digital &amp; Tech Enjoyer</span>
+        </div>
+      </div>
+
+      <div class="hero-row-bottom">
+        <div class="hero-bio" id="heroBio">
+          <p data-i18n="heroBio1">Diseño y construyo soluciones digitales que equilibran objetivos comerciales, capacidad técnica y experiencia de usuario.</p>
+          <p><strong data-i18n="heroBio2">Resumen: hago el trabajo fácil y eficiente.</strong></p>
+        </div>
+        <span class="hero-giant hero-giant--right" id="heroNunez" aria-hidden="true">núñez</span>
+      </div>
+    </div>
+
+    <!-- Subtle futuristic HUD Scroll Assist Cue (ui-misclaneous-example-1.jpg) -->
+    <div class="hero-scroll-assist" id="heroScrollAssist" aria-hidden="true">
+      <svg class="hero-scroll-assist__svg" viewBox="0 0 24 54" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="7" y="2" width="10" height="10" rx="1" stroke="#FFD8C2" stroke-width="1.2" opacity="0.72" />
+        <line x1="12" y1="5" x2="12" y2="9" stroke="#FD5800" stroke-width="1.4" stroke-linecap="round" />
+        <line x1="12" y1="15" x2="12" y2="23" stroke="#FFD8C2" stroke-width="1" stroke-dasharray="2 2" opacity="0.55" />
+        <path class="hero-scroll-assist__chev" d="M6 26L12 31.5L18 26" stroke="#FD5800" stroke-width="1.6" stroke-linecap="square" />
+        <path class="hero-scroll-assist__chev" d="M6 34.5L12 40L18 34.5" stroke="#FD5800" stroke-width="1.6" stroke-linecap="square" />
+        <path class="hero-scroll-assist__chev" d="M6 43L12 48.5L18 43" stroke="#FFD8C2" stroke-width="1.5" stroke-linecap="square" />
+      </svg>
+    </div>
+  </section>
+
+  <!-- Full-viewport Pixel Spark Overlay & Shared SVG Pixel Mask Defs -->
+  <canvas class="pixel-dissolve-canvas" id="pixelDissolveCanvas" aria-hidden="true"></canvas>
+  <svg class="pixel-mask-defs" id="pixelMaskDefs" aria-hidden="true" focusable="false"><defs></defs></svg>
+
+  <main>
+    <!-- UNIFIED STORY STAGE: Desktop layers Projects directly over Persona Manifesto for TRUE pixel-mask reveal! -->
+    <div class="story-stage" id="storyStage">
+      <!-- Bottom Layer on Desktop (order: 2 on Mobile): PERSONA MANIFESTO -->
+      <section class="persona-manifesto-layer" id="persona" aria-label="Sobre mi persona">
+        <div class="persona-manifesto-stage shell" id="personaManifestoStage">
+          <h2 class="section-crumb">
+            <span class="section-crumb__pre" data-i18n="crumbPersonaPre">sobre mi</span>
+            <span class="section-crumb__sep">//</span>
+            <span class="section-crumb__main" data-i18n="crumbPersonaMain">PERSONA</span>
+          </h2>
+
+          <div class="persona-manifesto-wrap">
+            <p class="persona-manifesto" id="personaManifesto" aria-label="Juego a diseñar en nivel pesadilla: descifro logística, negocio y sistemas complejizados. Con interfaces, prototipos y testeos como herramientas, las transformo en rutas fluidas y sencillas.">
+              Juego a <span class="manifesto-accent">diseñar</span> en nivel pesadilla: descifro logística, negocio y <span class="manifesto-accent">sistemas complejizados</span>. Con interfaces, prototipos y testeos como <span class="manifesto-accent">herramientas</span>, las transformo en rutas <span class="manifesto-accent">fluidas y sencillas</span>.
+            </p>
+          </div>
+
+          <div class="persona-manifesto-cta" id="personaManifestoCta">
+            <a href="#personaCards" class="hud-link hud-link--orange hud-link--trail">
+              <span data-i18n="linkDefinesMe">me representa ser</span>
+              <span class="hud-link__icon material-symbols-outlined" aria-hidden="true">keyboard_double_arrow_down</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Top Layer on Desktop (order: 1 on Mobile): PROYECTOS DESTACADOS -->
+      <section class="projects-section" id="proyectos">
+      <div class="projects-stage shell" id="projectsStage">
+        <h2 class="section-crumb">
+          <span class="section-crumb__pre" data-i18n="crumbProjectsPre">proyectos</span>
+          <span class="section-crumb__sep">//</span>
+          <span class="section-crumb__main" data-i18n="crumbProjectsMain">DESTACADOS</span>
+        </h2>
+
+        <!-- Desktop Pinned Folder + Preview Stage -->
+        <div class="projects-desktop-grid">
+          <div class="folder-stack" id="folderStack" role="list" aria-label="Proyectos destacados">
+            <!-- 01 Los Rios Arquitectos (starts active) -->
+            <article class="hud-folder is-active" data-folder-idx="0" role="listitem">
+              <div class="hud-folder__box">
+                <div class="hud-folder__bg" aria-hidden="true"></div>
+                <svg class="hud-folder__svg" aria-hidden="true" focusable="false">
+                  <path class="hud-folder__stroke" />
+                  <path class="hud-folder__accent" data-accent="tl" />
+                  <path class="hud-folder__accent" data-accent="tr" />
+                  <path class="hud-folder__accent" data-accent="bl" />
+                  <path class="hud-folder__accent" data-accent="br" />
+                </svg>
+                <div class="hud-folder__ear tabular">
+                  <span class="hud-folder__slashes">///</span>
+                  <span>2025</span>
+                </div>
+                <button type="button" class="hud-folder__trigger" aria-expanded="true">
+                  <span class="hud-folder__title">Los Rios Arquitectos</span>
+                </button>
+                <div class="hud-folder__collapse">
+                  <div class="hud-folder__inner">
+                    <div class="hud-folder__content">
+                      <div class="hud-folder__tags">
+                        <span class="hud-tag" data-i18n="tagRedesign">Re-diseño</span>
+                        <span class="hud-tag hud-tag--dark" data-i18n="tagWebPlatform">Plataforma Web</span>
+                      </div>
+                      <p class="hud-folder__desc" data-i18n="projLosRiosDesc">Transformando una estética descontinuada a una intuitiva y contemporánea.</p>
+                      <div class="hud-folder__footer">
+                        <a href="proyectos/los-rios.html" class="btn-hud btn-hud--primary btn-hud--sm">
+                          <span data-i18n="btnOpenProject">abrir proyecto</span>
+                          <span class="btn-hud__icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 5l7 7-7 7"/></svg>
+                          </span>
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- 02 Altafid -->
+            <article class="hud-folder" data-folder-idx="1" role="listitem">
+              <div class="hud-folder__box">
+                <div class="hud-folder__bg" aria-hidden="true"></div>
+                <svg class="hud-folder__svg" aria-hidden="true" focusable="false">
+                  <path class="hud-folder__stroke" />
+                  <path class="hud-folder__accent" data-accent="tl" />
+                  <path class="hud-folder__accent" data-accent="tr" />
+                  <path class="hud-folder__accent" data-accent="bl" />
+                  <path class="hud-folder__accent" data-accent="br" />
+                </svg>
+                <div class="hud-folder__ear tabular">
+                  <span class="hud-folder__slashes">///</span>
+                  <span>2023</span>
+                </div>
+                <button type="button" class="hud-folder__trigger" aria-expanded="false">
+                  <span class="hud-folder__title">Altafid</span>
+                </button>
+                <div class="hud-folder__collapse">
+                  <div class="hud-folder__inner">
+                    <div class="hud-folder__content">
+                      <div class="hud-folder__tags">
+                        <span class="hud-tag" data-i18n="tagUxUi">Diseño UX/UI</span>
+                        <span class="hud-tag hud-tag--dark" data-i18n="tagFintech">Fintech</span>
+                      </div>
+                      <p class="hud-folder__desc" data-i18n="projAltafidDesc">Convirtiendo extensos y complejos procesos financieros, en flujos limpios e interconectados de principio a fin.</p>
+                      <div class="hud-folder__footer">
+                        <a href="proyectos/altafid.html" class="btn-hud btn-hud--primary btn-hud--sm">
+                          <span data-i18n="btnOpenProject">abrir proyecto</span>
+                          <span class="btn-hud__icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 5l7 7-7 7"/></svg>
+                          </span>
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- 03 Bazhars -->
+            <article class="hud-folder" data-folder-idx="2" role="listitem">
+              <div class="hud-folder__box">
+                <div class="hud-folder__bg" aria-hidden="true"></div>
+                <svg class="hud-folder__svg" aria-hidden="true" focusable="false">
+                  <path class="hud-folder__stroke" />
+                  <path class="hud-folder__accent" data-accent="tl" />
+                  <path class="hud-folder__accent" data-accent="tr" />
+                  <path class="hud-folder__accent" data-accent="bl" />
+                  <path class="hud-folder__accent" data-accent="br" />
+                </svg>
+                <div class="hud-folder__ear tabular">
+                  <span class="hud-folder__slashes">///</span>
+                  <span>2021</span>
+                </div>
+                <button type="button" class="hud-folder__trigger" aria-expanded="false">
+                  <span class="hud-folder__title">Bazhars</span>
+                </button>
+                <div class="hud-folder__collapse">
+                  <div class="hud-folder__inner">
+                    <div class="hud-folder__content">
+                      <div class="hud-folder__tags">
+                        <span class="hud-tag" data-i18n="tagRedesign">Re-diseño</span>
+                        <span class="hud-tag hud-tag--dark" data-i18n="tagEcommerce">e-commerce</span>
+                      </div>
+                      <p class="hud-folder__desc" data-i18n="projBazharsDesc">Transformando una estética olvidada y saturada, en un catálogo limpio, guiado y directo para el usuario.</p>
+                      <div class="hud-folder__footer">
+                        <a href="proyectos/bazhars.html" class="btn-hud btn-hud--primary btn-hud--sm">
+                          <span data-i18n="btnOpenProject">abrir proyecto</span>
+                          <span class="btn-hud__icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 5l7 7-7 7"/></svg>
+                          </span>
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- 04 The House of Marley -->
+            <article class="hud-folder" data-folder-idx="3" role="listitem">
+              <div class="hud-folder__box">
+                <div class="hud-folder__bg" aria-hidden="true"></div>
+                <svg class="hud-folder__svg" aria-hidden="true" focusable="false">
+                  <path class="hud-folder__stroke" />
+                  <path class="hud-folder__accent" data-accent="tl" />
+                  <path class="hud-folder__accent" data-accent="tr" />
+                  <path class="hud-folder__accent" data-accent="bl" />
+                  <path class="hud-folder__accent" data-accent="br" />
+                </svg>
+                <div class="hud-folder__ear tabular">
+                  <span class="hud-folder__slashes">///</span>
+                  <span>2021</span>
+                </div>
+                <button type="button" class="hud-folder__trigger" aria-expanded="false">
+                  <span class="hud-folder__title">The House of Marley</span>
+                </button>
+                <div class="hud-folder__collapse">
+                  <div class="hud-folder__inner">
+                    <div class="hud-folder__content">
+                      <div class="hud-folder__tags">
+                        <span class="hud-tag" data-i18n="tagRedesign">Re-diseño</span>
+                        <span class="hud-tag hud-tag--dark" data-i18n="tagEcommerce">e-commerce</span>
+                      </div>
+                      <p class="hud-folder__desc" data-i18n="projThomDesc">Unificando el lenguaje universal de la marca para el comercio nacional.</p>
+                      <div class="hud-folder__footer">
+                        <a href="proyectos/thom.html" class="btn-hud btn-hud--primary btn-hud--sm">
+                          <span data-i18n="btnOpenProject">abrir proyecto</span>
+                          <span class="btn-hud__icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 5l7 7-7 7"/></svg>
+                          </span>
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Right 3-Slot Vertical Preview Stage (prev / active / next peeks) -->
+          <div class="preview-stage" aria-label="Vista previa de proyectos">
+            <div class="preview-card" data-preview-idx="0" data-slot="active" tabindex="0" role="button" aria-label="Ver proyecto Los Rios Arquitectos">
+              <img src="assets/771f0.png" alt="Captura del proyecto Los Rios Arquitectos" style="view-transition-name: los-rios-hero;" />
+            </div>
+            <div class="preview-card" data-preview-idx="1" data-slot="next" tabindex="0" role="button" aria-label="Ver proyecto Altafid">
+              <img src="assets/c28e1.png" alt="Captura del proyecto Altafid Fintech" style="view-transition-name: altafid-hero;" />
+            </div>
+            <div class="preview-card" data-preview-idx="2" data-slot="far-down" tabindex="0" role="button" aria-label="Ver proyecto Bazhars">
+              <img src="assets/30a7a.png" alt="Captura del proyecto Bazhars Ecommerce" style="view-transition-name: bazhars-hero;" />
+            </div>
+            <div class="preview-card" data-preview-idx="3" data-slot="far-down" tabindex="0" role="button" aria-label="Ver proyecto The House of Marley">
+              <img src="assets/35b8c.png" alt="Captura del proyecto The House of Marley" style="view-transition-name: thom-hero;" />
+            </div>
+          </div>
+        </div>
+
+        <!-- End-of-scroll cue (projects-section-end-scroll.png) — raised cleanly above bottom edge -->
+        <div class="projects-end-link" id="projectsEndLink">
+          <a href="#persona" class="hud-link hud-link--orange hud-link--trail">
+            <span data-i18n="linkAboutPersona">sobre mi persona</span>
+            <span class="hud-link__icon material-symbols-outlined" aria-hidden="true">keyboard_double_arrow_down</span>
+          </a>
+        </div>
+
+        <!-- Mobile HUD Cards — Exact match to new-card-mobile.png (continuous SVG folder + bottom notch + 4 glowing corners!) -->
+        <div class="mobile-projects-list">
+          <article class="mobile-hud-card">
+            <a href="proyectos/los-rios.html" class="mobile-hud-card__media">
+              <img src="assets/771f0.png" alt="Captura del proyecto Los Rios Arquitectos" loading="lazy" />
+            </a>
+            <div class="mobile-hud-card__folder">
+              <div class="mobile-hud-card__bg" aria-hidden="true"></div>
+              <svg class="mobile-hud-card__svg" aria-hidden="true" focusable="false">
+                <path class="hud-folder__stroke" />
+                <path class="hud-folder__accent" data-accent="tl" />
+                <path class="hud-folder__accent" data-accent="tr" />
+                <path class="hud-folder__accent" data-accent="bl" />
+                <path class="hud-folder__accent" data-accent="br" />
+              </svg>
+              <div class="mobile-hud-card__ear tabular"><span>///</span><span>2025</span></div>
+              <div class="mobile-hud-card__body">
+                <h3 class="mobile-hud-card__title">Los Rios Arquitectos</h3>
+                <div class="hud-folder__tags">
+                  <span class="hud-tag" data-i18n="tagRedesign">Re-diseño</span>
+                  <span class="hud-tag hud-tag--dark" data-i18n="tagWebPlatform">Plataforma Web</span>
+                </div>
+                <p class="mobile-hud-card__desc" data-i18n="projLosRiosDesc">Transformando una estética descontinuada a una intuitiva y contemporánea.</p>
+                <div class="mobile-hud-card__footer">
+                  <a href="proyectos/los-rios.html" class="btn-hud btn-hud--primary btn-hud--sm"><span data-i18n="btnOpenProject">abrir proyecto</span></a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="mobile-hud-card">
+            <a href="proyectos/altafid.html" class="mobile-hud-card__media">
+              <img src="assets/c28e1.png" alt="Captura del proyecto Altafid Fintech" loading="lazy" />
+            </a>
+            <div class="mobile-hud-card__folder">
+              <div class="mobile-hud-card__bg" aria-hidden="true"></div>
+              <svg class="mobile-hud-card__svg" aria-hidden="true" focusable="false">
+                <path class="hud-folder__stroke" />
+                <path class="hud-folder__accent" data-accent="tl" />
+                <path class="hud-folder__accent" data-accent="tr" />
+                <path class="hud-folder__accent" data-accent="bl" />
+                <path class="hud-folder__accent" data-accent="br" />
+              </svg>
+              <div class="mobile-hud-card__ear tabular"><span>///</span><span>2023</span></div>
+              <div class="mobile-hud-card__body">
+                <h3 class="mobile-hud-card__title">Altafid</h3>
+                <div class="hud-folder__tags">
+                  <span class="hud-tag" data-i18n="tagUxUi">Diseño UX/UI</span>
+                  <span class="hud-tag hud-tag--dark" data-i18n="tagFintech">Fintech</span>
+                </div>
+                <p class="mobile-hud-card__desc" data-i18n="projAltafidDesc">Convirtiendo extensos y complejos procesos financieros, en flujos limpios e interconectados de principio a fin.</p>
+                <div class="mobile-hud-card__footer">
+                  <a href="proyectos/altafid.html" class="btn-hud btn-hud--primary btn-hud--sm"><span data-i18n="btnOpenProject">abrir proyecto</span></a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="mobile-hud-card">
+            <a href="proyectos/bazhars.html" class="mobile-hud-card__media">
+              <img src="assets/30a7a.png" alt="Captura del proyecto Bazhars Ecommerce" loading="lazy" />
+            </a>
+            <div class="mobile-hud-card__folder">
+              <div class="mobile-hud-card__bg" aria-hidden="true"></div>
+              <svg class="mobile-hud-card__svg" aria-hidden="true" focusable="false">
+                <path class="hud-folder__stroke" />
+                <path class="hud-folder__accent" data-accent="tl" />
+                <path class="hud-folder__accent" data-accent="tr" />
+                <path class="hud-folder__accent" data-accent="bl" />
+                <path class="hud-folder__accent" data-accent="br" />
+              </svg>
+              <div class="mobile-hud-card__ear tabular"><span>///</span><span>2021</span></div>
+              <div class="mobile-hud-card__body">
+                <h3 class="mobile-hud-card__title">Bazhars</h3>
+                <div class="hud-folder__tags">
+                  <span class="hud-tag" data-i18n="tagRedesign">Re-diseño</span>
+                  <span class="hud-tag hud-tag--dark" data-i18n="tagEcommerce">e-commerce</span>
+                </div>
+                <p class="mobile-hud-card__desc" data-i18n="projBazharsDesc">Transformando una estética olvidada y saturada, en un catálogo limpio, guiado y directo para el usuario.</p>
+                <div class="mobile-hud-card__footer">
+                  <a href="proyectos/bazhars.html" class="btn-hud btn-hud--primary btn-hud--sm"><span data-i18n="btnOpenProject">abrir proyecto</span></a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="mobile-hud-card">
+            <a href="proyectos/thom.html" class="mobile-hud-card__media">
+              <img src="assets/35b8c.png" alt="Captura del proyecto The House of Marley" loading="lazy" />
+            </a>
+            <div class="mobile-hud-card__folder">
+              <div class="mobile-hud-card__bg" aria-hidden="true"></div>
+              <svg class="mobile-hud-card__svg" aria-hidden="true" focusable="false">
+                <path class="hud-folder__stroke" />
+                <path class="hud-folder__accent" data-accent="tl" />
+                <path class="hud-folder__accent" data-accent="tr" />
+                <path class="hud-folder__accent" data-accent="bl" />
+                <path class="hud-folder__accent" data-accent="br" />
+              </svg>
+              <div class="mobile-hud-card__ear tabular"><span>///</span><span>2021</span></div>
+              <div class="mobile-hud-card__body">
+                <h3 class="mobile-hud-card__title">The House of Marley</h3>
+                <div class="hud-folder__tags">
+                  <span class="hud-tag" data-i18n="tagRedesign">Re-diseño</span>
+                  <span class="hud-tag hud-tag--dark" data-i18n="tagEcommerce">e-commerce</span>
+                </div>
+                <p class="mobile-hud-card__desc" data-i18n="projThomDesc">Unificando el lenguaje universal de la marca para el comercio nacional.</p>
+                <div class="mobile-hud-card__footer">
+                  <a href="proyectos/thom.html" class="btn-hud btn-hud--primary btn-hud--sm"><span data-i18n="btnOpenProject">abrir proyecto</span></a>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+      </section>
+    </div>
+
+    <!-- UNIFIED CARDS -> EXPERIENCIA STAGE (Desktop: centered 100svh pixel handoff; Mobile: vertical) -->
+    <div class="cards-exp-stage" id="cardsExpStage">
+      <!-- Top Layer: PERSONA FREE CARDS -->
+      <section class="persona-cards-band shell" id="personaCards" aria-label="Pilares personales">
+        <div class="windows-free-field" id="windowsCanvas" aria-label="Ventanas interactivas libres sobre pilares profesionales">
+          <article class="hud-window is-focused" data-window="multifacetico" aria-label="Pilar Multifacético">
+            <span class="hud-flash-layer" aria-hidden="true"></span>
+            <div class="window-drag-ghost" aria-hidden="true">
+              <div class="window-drag-ghost__outline"></div>
+              <svg class="window-drag-ghost__hand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 11V6a2 2 0 0 0-4 0v4" />
+                <path d="M14 10V4a2 2 0 0 0-4 0v6" />
+                <path d="M10 10.5V6a2 2 0 0 0-4 0v8" />
+                <path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.9-5.9-2.4L3.3 16a2 2 0 0 1 2.8-2.8L8 15" />
+              </svg>
+            </div>
+            <div class="window-bar" tabindex="0" role="button" aria-label="Mover ventana Multifacético. Arrastra o usa flechas.">
+              <span class="window-bar-left"><span class="material-symbols-outlined" aria-hidden="true">browse</span><span>/// PILAR_01</span></span>
+              <span class="window-drag-grip" aria-hidden="true">:::</span>
+            </div>
+            <div class="window-body">
+              <h3 class="window-title" data-i18n="pillar1Title">Multifacético</h3>
+              <p data-i18n="pillar1P1">He trabajado en packaging, marketing digital, ecommerce y startups fintech, pero mi forma de diseñar no viene solo del currículum. El deporte, mis hobbies y las distintas actividades que he probado me moldearon una mente que no se encierra en lo que ya conoce.</p>
+              <p data-i18n="pillar1P2">Por eso, cuando enfrento procesos complejos, aplico pensamiento asociativo: miro más allá de las herramientas que tiene la empresa, cruzo aprendizajes de otros mundos y los combino para armar soluciones completas — en estrategia y ejecución — que resuelven el negocio y elevan la experiencia del usuario.</p>
+            </div>
+          </article>
+
+          <article class="hud-window" data-window="pragmatico" aria-label="Pilar Pragmático">
+            <span class="hud-flash-layer" aria-hidden="true"></span>
+            <div class="window-bar" tabindex="0" role="button" aria-label="Mover ventana Pragmático. Arrastra o usa flechas.">
+              <span class="window-bar-left"><span class="material-symbols-outlined" aria-hidden="true">tactic</span><span>/// PILAR_02</span></span>
+              <span class="window-drag-grip" aria-hidden="true">:::</span>
+            </div>
+            <div class="window-body">
+              <h3 class="window-title" data-i18n="pillar2Title">Pragmático</h3>
+              <p data-i18n="pillar2P1">Diseñar bien no es correr siempre en línea recta y cada proyecto es una etapa de distinto nivel.</p>
+              <p data-i18n="pillar2P2">Observar el entorno y calibrar mis herramientas con buen ritmo, es mi ambiente natural.</p>
+              <p data-i18n="pillar2P3">La metodología está para servir al producto, no al revés, y mi método es crear complementos escalables, no parches desechables.</p>
+            </div>
+          </article>
+
+          <article class="hud-window" data-window="involucrado" aria-label="Pilar Involucrado">
+            <span class="hud-flash-layer" aria-hidden="true"></span>
+            <div class="window-bar" tabindex="0" role="button" aria-label="Mover ventana Involucrado. Arrastra o usa flechas.">
+              <span class="window-bar-left"><span class="material-symbols-outlined" aria-hidden="true">arrows_input</span><span>/// PILAR_03</span></span>
+              <span class="window-drag-grip" aria-hidden="true">:::</span>
+            </div>
+            <div class="window-body">
+              <h3 class="window-title" data-i18n="pillar3Title">Involucrado</h3>
+              <p data-i18n="pillar3P1">Soy metiche del conocimiento por naturaleza: me entretiene entender cómo funcionan las cosas, aunque no me las hayan preguntado.</p>
+              <p data-i18n="pillar3P2">Siempre ando aprendiendo y buscando cosas nuevas, interesantes y modernas porque me mueve encontrar y dominar herramientas que le hagan la vida más fácil tanto a los míos como a cualquiera que se cruce con lo que diseño.</p>
+            </div>
+          </article>
+        </div>
+
+        <p class="persona-play-footer" id="personaPlayFooter" data-i18n="playFooterNote">/// MÓDULOS LIBRES — Te invito a jugar: arrastra las ventanas desde su barra superior, apílalas o muévelas con las flechas del teclado.</p>
+        <div class="sr-only" id="workspaceLive" aria-live="polite"></div>
+      </section>
+
+      <!-- Bottom Layer: EXPERIENCIA (centered on Desktop; compact 2x2 selector on Mobile) -->
+      <section class="exp-stage-layer shell" id="experiencia">
+        <h2 class="section-crumb" id="expTitle">
+          <span class="section-crumb__pre" data-i18n="crumbExpPre">trayectoria</span>
+          <span class="section-crumb__sep">//</span>
+          <span class="section-crumb__main" data-i18n="crumbExpMain">EXPERIENCIA</span>
+        </h2>
+
+        <div class="exp-arcade" id="expArcade">
+          <div class="exp-roster" id="expRoster" role="tablist" aria-label="Historial laboral">
+            <button type="button" class="exp-slot is-active" role="tab" aria-selected="true" data-exp="tucango">
+              <span class="hud-flash-layer" aria-hidden="true"></span>
+              <span class="exp-slot__meta tabular"><span>/// 01</span><span class="exp-slot__date" data-i18n="expDate1">Feb ‘24 - Actualidad</span></span>
+              <span class="exp-slot__name">Tucango</span>
+              <span class="exp-slot__role" data-i18n="expRole1">Diseñador Web</span>
+            </button>
+
+            <button type="button" class="exp-slot" role="tab" aria-selected="false" data-exp="altafid">
+              <span class="hud-flash-layer" aria-hidden="true"></span>
+              <span class="exp-slot__meta tabular"><span>/// 02</span><span class="exp-slot__date" data-i18n="expDate2">Jun ‘22 - Sep ‘23</span></span>
+              <span class="exp-slot__name">Altafid (Fintech)</span>
+              <span class="exp-slot__role" data-i18n="expRole2">Diseñador UX/UI</span>
+            </button>
+
+            <button type="button" class="exp-slot" role="tab" aria-selected="false" data-exp="tekpro">
+              <span class="hud-flash-layer" aria-hidden="true"></span>
+              <span class="exp-slot__meta tabular"><span>/// 03</span><span class="exp-slot__date" data-i18n="expDate3">Jun ‘20 - Jun ‘22</span></span>
+              <span class="exp-slot__name">Tekpro Ecommerce</span>
+              <span class="exp-slot__role" data-i18n="expRole3">Diseñador UX/UI</span>
+            </button>
+
+            <button type="button" class="exp-slot" role="tab" aria-selected="false" data-exp="jvd">
+              <span class="hud-flash-layer" aria-hidden="true"></span>
+              <span class="exp-slot__meta tabular"><span>/// 04</span><span class="exp-slot__date" data-i18n="expDate4">Feb ‘20 - Jun ‘20</span></span>
+              <span class="exp-slot__name">JVD Estudio</span>
+              <span class="exp-slot__role" data-i18n="expRole4">Diseñador Gráfico</span>
+            </button>
+          </div>
+
+          <div class="exp-readout" id="expDetailPanel" role="tabpanel">
+            <span class="hud-flash-layer" aria-hidden="true"></span>
+            <div class="exp-readout-head">
+              <h3 class="exp-readout-title" id="expDetailCompany">Tucango</h3>
+              <span class="exp-readout-meta" id="expDetailMeta">Diseñador Web · Feb ‘24 - Actualidad</span>
+            </div>
+            <div class="exp-readout-body" id="expDetailBody">
+              <p>Agencia de marketing del sur de Chile, trabajo 100% remoto diseñando sitios web únicos para PYMES de la región.</p>
+              <p>Mi enfoque está en crear experiencias a medida, donde ningún proyecto es igual: desde webs corporativas hasta ecommerce con flujos de compra optimizados bajo mejores prácticas de UX.</p>
+              <p>Además, apoyo con gráficas para redes sociales, asegurando coherencia entre lo digital y la identidad de cada marca. Disfruto ser el partner que lleva la voz del usuario al corazón de cada negocio local.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="shell">
+
+      <!-- HERRAMIENTAS (Stack Técnico) — Staggered Cascade Boot: Line -> Cyber-Scramble Title -> Pixel Chips -->
+      <section class="band" id="herramientas">
+        <h2 class="section-crumb" id="herramientasTitle">
+          <span class="section-crumb__pre" data-i18n="crumbStackPre">stack</span>
+          <span class="section-crumb__sep">//</span>
+          <span class="section-crumb__main" data-i18n="crumbStackMain">TÉCNICO</span>
+        </h2>
+
+        <div class="loadout-rows" id="loadoutRows">
+          <div class="loadout-row loadout-row--left" data-loadout-row="0">
+            <div class="loadout-inner">
+              <span class="loadout-line" aria-hidden="true"></span>
+              <div class="loadout-head">
+                <h3 class="loadout-title" data-scramble data-i18n="loadout1Title">Diseño y testeo</h3>
+                <span class="loadout-count tabular" data-scramble>LOADOUT // 06</span>
+              </div>
+              <div class="loadout-slots">
+                <div class="loadout-chip"><div class="tool-icon-box"><img src="assets/be0cc.svg" alt="" class="tool-svg" /><img src="assets/figma-glyph.svg" alt="Figma" class="tool-svg-overlay" /></div><span class="loadout-chip-label">Figma</span></div>
+                <div class="loadout-chip"><div class="tool-icon-box"><img src="assets/277b3.svg" alt="" class="tool-svg" /><img src="assets/bdea4.svg" alt="Maze" class="tool-svg-overlay" /></div><span class="loadout-chip-label">Maze</span></div>
+                <div class="loadout-chip"><div class="tool-icon-box"><img src="assets/6f332.svg" alt="" class="tool-svg" /><img src="assets/8f3d7.svg" alt="Adobe Xd" class="tool-svg-overlay" /></div><span class="loadout-chip-label">Adobe Xd</span></div>
+                <div class="loadout-chip"><div class="tool-icon-box"><img src="assets/ee736.svg" alt="" class="tool-svg" /><img src="assets/fe674.svg" alt="Photoshop" class="tool-svg-overlay" /></div><span class="loadout-chip-label">Photoshop</span></div>
+                <div class="loadout-chip"><div class="tool-icon-box"><img src="assets/fc747.svg" alt="" class="tool-svg" /><img src="assets/13744.svg" alt="Illustrator" class="tool-svg-overlay" /></div><span class="loadout-chip-label">Illustrator</span></div>
+                <div class="loadout-chip"><div class="tool-icon-box"><img src="assets/8c582.svg" alt="" class="tool-svg" /><img src="assets/f37f3.svg" alt="After Effects" class="tool-svg-overlay" /></div><span class="loadout-chip-label">After Effects</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="loadout-row loadout-row--right" data-loadout-row="1">
+            <div class="loadout-inner">
+              <span class="loadout-line" aria-hidden="true"></span>
+              <div class="loadout-head">
+                <h3 class="loadout-title" data-scramble data-i18n="loadout2Title">Desarrollo Web</h3>
+                <span class="loadout-count tabular" data-scramble>LOADOUT // 04</span>
+              </div>
+              <div class="loadout-slots">
+                <div class="loadout-chip"><div class="tool-icon-box purple-bg"><img src="assets/2d773.svg" alt="HTML5" class="tool-svg-inner" /></div><span class="loadout-chip-label">HTML</span></div>
+                <div class="loadout-chip"><div class="tool-icon-box purple-bg"><img src="assets/6f974.svg" alt="CSS3" class="tool-svg-inner" /></div><span class="loadout-chip-label">CSS</span></div>
+                <div class="loadout-chip"><div class="tool-icon-box purple-bg"><img src="assets/f6ed4.svg" alt="Javascript" class="tool-svg-inner" /></div><span class="loadout-chip-label">Javascript</span></div>
+                <div class="loadout-chip"><div class="tool-icon-box purple-bg"><img src="assets/a75e9.svg" alt="Bootstrap" class="tool-svg-inner" /></div><span class="loadout-chip-label">Bootstrap</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="loadout-row loadout-row--mid" data-loadout-row="2">
+            <div class="loadout-inner">
+              <span class="loadout-line" aria-hidden="true"></span>
+              <div class="loadout-head">
+                <h3 class="loadout-title" data-scramble data-i18n="loadout3Title">CMS &amp; Page Builder</h3>
+                <span class="loadout-count tabular" data-scramble>LOADOUT // 04</span>
+              </div>
+              <div class="loadout-slots">
+                <div class="loadout-chip"><div class="tool-icon-box purple-bg"><img src="assets/e75dc.svg" alt="Wordpress" class="tool-svg-inner" /></div><span class="loadout-chip-label">Wordpress</span></div>
+                <div class="loadout-chip"><div class="tool-icon-box purple-bg"><img src="assets/9ac69.svg" alt="Magento" class="tool-svg-inner" /></div><span class="loadout-chip-label">Magento</span></div>
+                <div class="loadout-chip"><div class="tool-icon-box purple-bg"><img src="assets/elementor.svg" alt="Elementor" class="tool-svg-inner" /></div><span class="loadout-chip-label">Elementor</span></div>
+                <div class="loadout-chip"><div class="tool-icon-box purple-bg"><img src="assets/e0724.svg" alt="Framer" class="tool-svg-inner" /></div><span class="loadout-chip-label">Framer</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- BONUS — Draggable Game-Stat Cards (preserving Tables!) + Pixel Assemble -->
+      <section class="band" id="bonus">
+        <h2 class="section-crumb" id="bonusTitle">
+          <span class="section-crumb__sep">///</span>
+          <span class="section-crumb__main" data-i18n="crumbBonusMain">BONUS</span>
+        </h2>
+
+        <div class="bonus-free-field" id="bonusCanvas" aria-label="Tarjetas de estadísticas y facetas arrastrables">
+          <article class="hud-window is-focused" data-window="bonus-barista" aria-label="Estadística Barista Profesional">
+            <span class="hud-flash-layer" aria-hidden="true"></span>
+            <div class="window-bar" tabindex="0" role="button" aria-label="Mover tarjeta Barista Profesional. Arrastra o usa flechas.">
+              <span class="window-bar-left"><span class="material-symbols-outlined" aria-hidden="true">coffee</span><span data-i18n="bonusBaristaBar">BARISTA HUSTLE // DIC ‘23 - ACTUALIDAD</span></span>
+              <span class="window-drag-grip" aria-hidden="true">:::</span>
+            </div>
+            <div class="window-body">
+              <h3 class="bonus-title" data-i18n="bonusBaristaTitle">Barista Profesional</h3>
+              <p class="bonus-copy" data-i18n-html="bonusBaristaHtml">Barista en mi casa desde el 2021 y el 2023 me certifiqué en Barista Hustle, para luego en Diciembre de ese mismo año comenzar a trabajar como barista hasta hoy. <strong>No lo dejaré, me llena el alma.</strong></p>
+            </div>
+          </article>
+
+          <article class="hud-window" data-window="bonus-volley" aria-label="Ranking Voleibolista">
+            <span class="hud-flash-layer" aria-hidden="true"></span>
+            <div class="window-bar" tabindex="0" role="button" aria-label="Mover tarjeta Ranking Voleibolista. Arrastra o usa flechas.">
+              <span class="window-bar-left"><span class="material-symbols-outlined" aria-hidden="true">trophy</span><span data-i18n="bonusVolleyBar">CASI PRO’ // RANKING · ABR ‘17 - NOV ‘23</span></span>
+              <span class="window-drag-grip" aria-hidden="true">:::</span>
+            </div>
+            <div class="window-body">
+              <h3 class="bonus-title" data-i18n="bonusVolleyTitle">Voleibolista</h3>
+              <ul class="podium-list">
+                <li><span data-i18n-html="bonusV1Html"><strong>3er Lugar LGBTGames Buenos Aires</strong> — Adapli</span><span class="podium-year tabular">2023</span></li>
+                <li><span data-i18n-html="bonusV2Html"><strong>3er Lugar Liga Nacional A2</strong> — Club Hellfish</span><span class="podium-year tabular">2023</span></li>
+                <li><span data-i18n-html="bonusV3Html"><strong>Pre-nomina Sudamericano de Clubes</strong> — Club Excelsior</span><span class="podium-year tabular">2022</span></li>
+                <li><span data-i18n-html="bonusV4Html">1er Lugar Fed. de Quilicura · <strong>Mejor atacante</strong> — Club AVN</span><span class="podium-year tabular">2021</span></li>
+                <li><span data-i18n-html="bonusV5Html"><strong>3er Liga Nacional A2</strong> — C.D. Fullvoley</span><span class="podium-year tabular">2019</span></li>
+                <li><span data-i18n-html="bonusV6Html"><strong>3er Lugar Odesup V Region</strong> — DuocUC Viña del Mar</span><span class="podium-year tabular">2017-18</span></li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="hud-window" data-window="bonus-skater" aria-label="Estadística Skater">
+            <span class="hud-flash-layer" aria-hidden="true"></span>
+            <div class="window-bar" tabindex="0" role="button" aria-label="Mover tarjeta Skater. Arrastra o usa flechas.">
+              <span class="window-bar-left"><span class="material-symbols-outlined" aria-hidden="true">skateboarding</span><span>/// OFF_SCREEN · 2010+</span></span>
+              <span class="window-drag-grip" aria-hidden="true">:::</span>
+            </div>
+            <div class="window-body">
+              <h3 class="bonus-title" data-i18n="bonusSkaterTitle">Skater</h3>
+              <p class="bonus-copy" data-i18n="bonusSkaterCopy">Desde el 2010 y derrepente ahora.</p>
+            </div>
+          </article>
+
+          <article class="hud-window" data-window="bonus-langs" aria-label="Tabla de idiomas">
+            <span class="hud-flash-layer" aria-hidden="true"></span>
+            <div class="window-bar" tabindex="0" role="button" aria-label="Mover tarjeta Idiomas. Arrastra o usa flechas.">
+              <span class="window-bar-left"><span class="material-symbols-outlined" aria-hidden="true">translate</span><span data-i18n="bonusLangsBar">/// COMMS // IDIOMAS · 3 CANALES</span></span>
+              <span class="window-drag-grip" aria-hidden="true">:::</span>
+            </div>
+            <div class="window-body">
+              <div class="lang-channels">
+                <div class="lang-row">
+                  <div class="lang-row__head">
+                    <span class="lang-row__name" data-i18n="langEsName">Español</span>
+                    <span class="lang-row__level" data-i18n="langEsLevel">Nativo</span>
+                  </div>
+                  <span class="lang-bar" aria-hidden="true"><span style="width: 100%;"></span></span>
+                </div>
+                <div class="lang-row">
+                  <div class="lang-row__head">
+                    <span class="lang-row__name" data-i18n="langEnName">Inglés</span>
+                    <span class="lang-row__level" data-i18n="langEnLevel">Avanzado / Hablado y escrito</span>
+                  </div>
+                  <span class="lang-bar" aria-hidden="true"><span style="width: 85%;"></span></span>
+                </div>
+                <div class="lang-row">
+                  <div class="lang-row__head">
+                    <span class="lang-row__name" data-i18n="langFrName">Francés</span>
+                    <span class="lang-row__level" data-i18n="langFrLevel">Básico / Hablado y escrito</span>
+                  </div>
+                  <span class="lang-bar" aria-hidden="true"><span style="width: 35%;"></span></span>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- CAFÉ PA' CONVERSAR — Brutalist HUD Footer (Mail + LinkedIn + Minimalist Up) -->
+      <footer class="hud-footer" id="contacto">
+        <div class="footer-top-bar">
+          <div class="section-crumb">
+            <span class="section-crumb__pre" data-i18n="crumbFooterPre">café pa’</span>
+            <span class="section-crumb__sep">//</span>
+            <span class="section-crumb__main" data-i18n="crumbFooterMain">CONVERSAR</span>
+          </div>
+
+          <button type="button" class="footer-up-min" id="backToTop" aria-label="Volver arriba">
+            <span data-i18n="footerUp">arriba</span>
+            <span class="material-symbols-outlined" aria-hidden="true">arrow_upward</span>
+          </button>
+        </div>
+
+        <h2 class="footer-monument" data-i18n="footerMonument">Conversemos!</h2>
+
+        <div class="footer-brutal-row">
+          <p class="footer-lead" data-i18n="footerLead">Si te gustó mi trabajo y/o perfil, cuéntame qué desafío tiene tu producto o equipo y veamos cómo resolverlo juntos.</p>
+
+          <div class="footer-social">
+            <a href="mailto:enzo.nmateluna@gmail.com" class="btn-hud btn-hud--primary">
+              <span>enzo.nmateluna@gmail.com</span>
+              <span class="btn-hud__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2L15 22L11 13L2 9L22 2Z"/></svg>
+              </span>
+            </a>
+
+            <a href="https://www.linkedin.com/in/enzo-nu%C3%B1ez-mateluna-5896a3136/" target="_blank" rel="noopener noreferrer" class="btn-hud btn-hud--secondary">
+              <span>LinkedIn</span>
+              <span class="btn-hud__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+              </span>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-bottom tabular">
+          <span>ENZO NÚÑEZ // PRODUCT DESIGNER &amp; UX STRATEGIST</span>
+          <span>SYS // END_OF_FILE</span>
+        </div>
+      </footer>
+    </div>
+  </main>
+
+  <!-- FLOATING HUD SYSTEM DOCK (ES/EN Language + Soft 95% B&W High-Contrast Accessibility) -->
+  <aside class="hud-sys-dock" id="sysDock" aria-label="Controles de idioma y accesibilidad">
+    <div class="hud-sys-panel" id="sysDockPanel" data-collapsed="true">
+      <span class="hud-sys-tag" aria-hidden="true">SYS //</span>
+      <div class="hud-sys-group" role="group" aria-label="Idioma / Language">
+        <button type="button" class="hud-sys-btn" data-lang-set="es" aria-pressed="true">ES</button>
+        <button type="button" class="hud-sys-btn" data-lang-set="en" aria-pressed="false">EN</button>
+      </div>
+      <span class="hud-sys-sep" aria-hidden="true"></span>
+      <button type="button" class="hud-sys-btn" data-contrast-toggle aria-pressed="false">
+        <span class="material-symbols-outlined" aria-hidden="true">contrast</span>
+        <span data-i18n="sysContrastShort">Contraste</span>
+      </button>
+    </div>
+
+    <button type="button" class="hud-sys-fab" id="sysDockFab" aria-expanded="false" aria-controls="sysDockPanel" aria-label="Abrir opciones de idioma y alto contraste">
+      <span class="material-symbols-outlined" aria-hidden="true">tune</span>
+    </button>
+  </aside>
+
+  <script type="module" src="js/home.js"></script>
+</body>
+</html>

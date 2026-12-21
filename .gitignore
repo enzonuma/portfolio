@@ -1,0 +1,14 @@
+# Archivos locales de referencia (no se publican en GitHub)
+/Layouts Sites/
+/references/
+/*.mp4
+
+# Sistema operativo y editores
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+*.tmp
+node_modules/
+.vscode/
+.idea/

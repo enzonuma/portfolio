@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bazhars — Caso de estudio | Enzo Núñez</title>
+  <meta name="description" content="Rediseño Ecommerce Bazhars por Enzo Núñez — navegación conversacional en Magento Cloud." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inconsolata:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet" />
+
+  <link rel="stylesheet" href="../css/tokens.css" />
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/case-study.css" />
+
+  <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
+</head>
+<body id="top" class="case-page" data-case="bazhars">
+  <a href="#caseMain" class="skip-link" data-ci18n="skipLink">Saltar al caso de estudio</a>
+  <div class="scroll-rail" id="scrollRail" aria-hidden="true"></div>
+
+  <!-- TRANSPARENT FIXED HUD HEADER -->
+  <header class="hud-header is-wordmark-always" id="siteHeader">
+    <div class="shell hud-header-inner">
+      <a href="../index.html" class="brand-cluster" aria-label="Enzo Núñez — Volver al Home">
+        <span class="brand-mark">
+          <svg class="brand-mark-frame" viewBox="0 0 46 46" fill="none" aria-hidden="true">
+            <path d="M 3 1 L 34 1 L 45 12 L 45 43 Q 45 45 43 45 L 3 45 Q 1 45 1 43 L 1 3 Q 1 1 3 1 Z" stroke="#FD5800" stroke-width="1.5" fill="rgba(45,3,58,0.65)" />
+            <path d="M 1 11 L 1 3 Q 1 1 3 1 L 11 1" stroke="#FD5800" stroke-width="3" />
+            <path d="M 35 45 L 43 45 Q 45 45 45 43 L 45 35" stroke="#FD5800" stroke-width="3" />
+          </svg>
+          <img src="../assets/logo-marca.svg" alt="Logo Enzo Núñez" width="24" height="26" />
+        </span>
+        <span class="brand-wordmark" aria-hidden="true"><span>enzo</span><span>núñez</span></span>
+      </a>
+
+      <div class="case-header-right">
+        <a href="../index.html#proyectos" class="hud-link case-header-back">
+          <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+          <span data-ci18n="backProjects">proyectos</span>
+        </a>
+
+        <nav class="case-pager tabular" aria-label="Navegación entre proyectos">
+          <a href="altafid.html" class="case-pager__btn" aria-label="Proyecto anterior: Altafid">
+            <span class="material-symbols-outlined" aria-hidden="true">chevron_left</span>
+          </a>
+          <span class="case-pager__count">03 / 04</span>
+          <a href="thom.html" class="case-pager__btn" aria-label="Siguiente proyecto: The House of Marley">
+            <span class="material-symbols-outlined" aria-hidden="true">chevron_right</span>
+          </a>
+        </nav>
+
+        <a href="#contacto" class="btn-hud btn-hud--primary btn-hud--sm case-header-cta">
+          <span data-ci18n="navCta">café pa’ conversar</span>
+          <span class="btn-hud__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2L15 22L11 13L2 9L22 2Z"/></svg>
+          </span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell case-main" id="caseMain">
+    <!-- MONUMENTAL CASE HERO + PROTOTYPE CTAS + 4-COL HUD SPEC LEDGER -->
+    <section class="case-hero">
+      <div class="case-hero-head">
+        <div class="section-crumb" style="margin-bottom: 0;">
+          <span class="section-crumb__pre" data-ci18n="crumbProjectPre">proyecto</span>
+          <span class="section-crumb__sep">//</span>
+          <span class="section-crumb__main tabular" data-ci18n="crumbMain">03 DE 04</span>
+        </div>
+
+        <div class="case-hero-title-row">
+          <h1 class="case-title">Bazhars</h1>
+          <div class="case-proto-links">
+            <a href="https://www.figma.com/proto/piFiS4D6e0VMdu7pQrJVNd/My-Projects?page-id=4%3A2241&node-id=4-7062&viewport=956%2C935%2C0.2&t=jxUXZ0if4cuS3mMU-1&scaling=min-zoom&content-scaling=fixed&starting-point-node-id=4%3A7062&show-proto-sidebar=1" target="_blank" rel="noopener noreferrer" class="btn-hud btn-hud--primary">
+              <span data-ci18n="protoDesktop">Prototipo Desktop</span>
+              <span class="btn-hud__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+              </span>
+            </a>
+            <a href="https://www.figma.com/proto/piFiS4D6e0VMdu7pQrJVNd/My-Projects?page-id=4%3A2241&node-id=4-7858&viewport=956%2C935%2C0.2&t=jxUXZ0if4cuS3mMU-1&scaling=min-zoom&content-scaling=fixed&starting-point-node-id=4%3A7858&show-proto-sidebar=1" target="_blank" rel="noopener noreferrer" class="btn-hud btn-hud--secondary">
+              <span data-ci18n="protoMobile">Prototipo Mobile</span>
+              <span class="btn-hud__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+              </span>
+            </a>
+          </div>
+        </div>
+
+        <div class="case-spec-ledger tabular">
+          <div class="case-spec-cell">
+            <span class="case-spec-key" data-ci18n="specType">Tipo</span>
+            <span class="case-spec-val" data-ci18n="typeVal">Re-diseño Ecommerce</span>
+          </div>
+          <div class="case-spec-cell">
+            <span class="case-spec-key" data-ci18n="specAgency">Agencia</span>
+            <span class="case-spec-val">Tekpro Ecommerce</span>
+          </div>
+          <div class="case-spec-cell">
+            <span class="case-spec-key" data-ci18n="specYear">Año</span>
+            <span class="case-spec-val">2021</span>
+          </div>
+          <div class="case-spec-cell case-spec-cell--wide">
+            <span class="case-spec-key" data-ci18n="specRole">Mi rol</span>
+            <div class="case-spec-tags">
+              <span class="hud-tag" data-ci18n="role1">Arquitectura de información</span>
+              <span class="hud-tag" data-ci18n="role2">Experiencia de usuario</span>
+              <span class="hud-tag hud-tag--dark" data-ci18n="role3">Diseño de interfaz</span>
+              <span class="hud-tag hud-tag--dark" data-ci18n="role4">Diseño UI Kit</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="case-hero-media">
+        <img src="../assets/cases/bazhars/new11.png" alt="Mockup Ecommerce Bazhars" style="view-transition-name: bazhars-hero;" />
+        <span class="case-hero-media__hint" aria-hidden="true">
+          <span class="material-symbols-outlined">zoom_in</span>
+          <span data-ci18n="zoomHint">Ampliar</span>
+        </span>
+      </div>
+    </section>
+
+    <!-- REPLICABLE SPLIT-DOSSIER -->
+    <section class="case-dossier-grid" aria-label="Desarrollo del caso de estudio">
+      <!-- LEFT STICKY HUD FOLDER RAIL -->
+      <aside class="case-folder-rail" aria-label="Etapas del proceso">
+        <div class="case-rail-status tabular">
+          <span class="case-rail-status__tag" data-ci18n="railProcessTag">/// PROCESO</span>
+          <span id="railStageCounter">01 / 05</span>
+        </div>
+
+        <div class="folder-stack">
+          <!-- Folder 01 -->
+          <article class="hud-folder case-folder is-active" data-folder-idx="0">
+            <div class="hud-folder__box">
+              <div class="hud-folder__bg" aria-hidden="true"></div>
+              <svg class="hud-folder__svg" aria-hidden="true">
+                <path class="hud-folder__stroke" />
+                <path class="hud-folder__accent" data-accent="tl" />
+                <path class="hud-folder__accent" data-accent="tr" />
+                <path class="hud-folder__accent" data-accent="bl" />
+                <path class="hud-folder__accent" data-accent="br" />
+              </svg>
+              <span class="hud-folder__ear tabular" aria-hidden="true"><span class="hud-folder__slashes">///</span><span>01</span></span>
+              <button type="button" class="hud-folder__trigger" aria-expanded="true">
+                <span class="hud-folder__title" data-ci18n="f1Title">Contexto</span>
+              </button>
+              <div class="hud-folder__collapse">
+                <div class="hud-folder__inner">
+                  <div class="hud-folder__content">
+                    <p class="hud-folder__desc" data-ci18n="f1Desc">Bazhars, retailer chileno de alfombras, tenía una navegación saturada, falta de coherencia visual y CTAs poco claros que no guiaban al usuario hacia su alfombra ideal.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Folder 02 -->
+          <article class="hud-folder case-folder" data-folder-idx="1">
+            <div class="hud-folder__box">
+              <div class="hud-folder__bg" aria-hidden="true"></div>
+              <svg class="hud-folder__svg" aria-hidden="true">
+                <path class="hud-folder__stroke" />
+                <path class="hud-folder__accent" data-accent="tl" />
+                <path class="hud-folder__accent" data-accent="tr" />
+                <path class="hud-folder__accent" data-accent="bl" />
+                <path class="hud-folder__accent" data-accent="br" />
+              </svg>
+              <span class="hud-folder__ear tabular" aria-hidden="true"><span class="hud-folder__slashes">///</span><span>02</span></span>
+              <button type="button" class="hud-folder__trigger" aria-expanded="false">
+                <span class="hud-folder__title" data-ci18n="f2Title">Desafíos &amp; Referentes</span>
+              </button>
+              <div class="hud-folder__collapse">
+                <div class="hud-folder__inner">
+                  <div class="hud-folder__content">
+                    <div class="hud-folder__tags">
+                      <span class="hud-tag hud-tag--dark" data-ci18n="f2Chip1">Público objetivo no definido</span>
+                      <span class="hud-tag hud-tag--dark" data-ci18n="f2Chip2">Sin referencias de comportamiento</span>
+                      <span class="hud-tag hud-tag--dark" data-ci18n="f2Chip3">Magento 1 → Magento Cloud</span>
+                    </div>
+                    <p class="hud-folder__desc" data-ci18n="f2Desc">Sin público objetivo definido ni datos de comportamiento previos, y migrando de Magento 1 a Magento Cloud, estudiamos referentes globales con CTAs claros e identificables.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Folder 03 -->
+          <article class="hud-folder case-folder" data-folder-idx="2">
+            <div class="hud-folder__box">
+              <div class="hud-folder__bg" aria-hidden="true"></div>
+              <svg class="hud-folder__svg" aria-hidden="true">
+                <path class="hud-folder__stroke" />
+                <path class="hud-folder__accent" data-accent="tl" />
+                <path class="hud-folder__accent" data-accent="tr" />
+                <path class="hud-folder__accent" data-accent="bl" />
+                <path class="hud-folder__accent" data-accent="br" />
+              </svg>
+              <span class="hud-folder__ear tabular" aria-hidden="true"><span class="hud-folder__slashes">///</span><span>03</span></span>
+              <button type="button" class="hud-folder__trigger" aria-expanded="false">
+                <span class="hud-folder__title" data-ci18n="f3Title">Navegación Conversacional</span>
+              </button>
+              <div class="hud-folder__collapse">
+                <div class="hud-folder__inner">
+                  <div class="hud-folder__content">
+                    <p class="hud-folder__desc" data-ci18n="f3Desc">Miramos la conversación natural entre un cliente y un vendedor en tienda para transformar esas preguntas reales en secciones visuales y wireframes mobile first.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Folder 04 -->
+          <article class="hud-folder case-folder" data-folder-idx="3">
+            <div class="hud-folder__box">
+              <div class="hud-folder__bg" aria-hidden="true"></div>
+              <svg class="hud-folder__svg" aria-hidden="true">
+                <path class="hud-folder__stroke" />
+                <path class="hud-folder__accent" data-accent="tl" />
+                <path class="hud-folder__accent" data-accent="tr" />
+                <path class="hud-folder__accent" data-accent="bl" />
+                <path class="hud-folder__accent" data-accent="br" />
+              </svg>
+              <span class="hud-folder__ear tabular" aria-hidden="true"><span class="hud-folder__slashes">///</span><span>04</span></span>
+              <button type="button" class="hud-folder__trigger" aria-expanded="false">
+                <span class="hud-folder__title" data-ci18n="f4Title">Solución &amp; Prototipos</span>
+              </button>
+              <div class="hud-folder__collapse">
+                <div class="hud-folder__inner">
+                  <div class="hud-folder__content">
+                    <p class="hud-folder__desc" data-ci18n="f4Desc">Validamos internamente cada flujo desde la navegación por filtros hasta la visualización de productos, asegurando consistencia visual y una navegación guiada.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Folder 05 -->
+          <article class="hud-folder case-folder" data-folder-idx="4">
+            <div class="hud-folder__box">
+              <div class="hud-folder__bg" aria-hidden="true"></div>
+              <svg class="hud-folder__svg" aria-hidden="true">
+                <path class="hud-folder__stroke" />
+                <path class="hud-folder__accent" data-accent="tl" />
+                <path class="hud-folder__accent" data-accent="tr" />
+                <path class="hud-folder__accent" data-accent="bl" />
+                <path class="hud-folder__accent" data-accent="br" />
+              </svg>
+              <span class="hud-folder__ear tabular" aria-hidden="true"><span class="hud-folder__slashes">///</span><span>05</span></span>
+              <button type="button" class="hud-folder__trigger" aria-expanded="false">
+                <span class="hud-folder__title" data-ci18n="f5Title">Conclusión</span>
+              </button>
+              <div class="hud-folder__collapse">
+                <div class="hud-folder__inner">
+                  <div class="hud-folder__content">
+                    <p class="hud-folder__desc" data-ci18n="f5Desc">Sin datos de usuarios ni público definido, aprendimos de referentes globales, adaptamos al contexto local y priorizamos simplicidad visual y funcional.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </aside>
+
+      <!-- RIGHT SCROLLING EDITORIAL CANVAS -->
+      <div class="case-chapters">
+        <!-- CHAPTER 01: CONTEXTO -->
+        <article class="case-chapter" id="stage-01" data-chapter-idx="0">
+          <div class="case-chapter__head">
+            <span class="case-chapter__kicker tabular"><span>01 /</span><strong data-ci18n="f1Title">Contexto</strong></span>
+          </div>
+
+          <div class="case-mobile-dossier">
+            <div class="case-mobile-dossier__bg" aria-hidden="true"></div>
+            <svg class="case-mobile-dossier__svg" aria-hidden="true">
+              <path class="hud-folder__stroke" />
+              <path class="hud-folder__accent" data-accent="tl" />
+              <path class="hud-folder__accent" data-accent="tr" />
+              <path class="hud-folder__accent" data-accent="bl" />
+              <path class="hud-folder__accent" data-accent="br" />
+            </svg>
+            <span class="case-mobile-dossier__ear tabular" aria-hidden="true"><span class="hud-folder__slashes">///</span><span>01</span></span>
+            <div class="case-mobile-dossier__body">
+              <h2 class="case-mobile-dossier__title" data-ci18n="f1Title">Contexto</h2>
+              <p class="case-mobile-dossier__desc" data-ci18n="f1Desc">Bazhars, retailer chileno de alfombras, tenía una navegación saturada, falta de coherencia visual y CTAs poco claros que no guiaban al usuario hacia su alfombra ideal.</p>
+            </div>
+          </div>
+
+          <div class="case-prose">
+            <h2 class="case-chapter__subhead" data-ci18n="c1Subhead1">Rediseño visual</h2>
+            <p data-ci18n="c1Prose1">Bazhars, retailer chileno de alfombras, necesitaba modernizar la estética. Su sitio original tenía una navegación saturada, falta de coherencia visual y CTAs poco claros, restando fluidez a la experiencia.</p>
+          </div>
+
+          <div class="screen-grid screen-grid--2">
+            <figure class="screen-figure">
+              <div class="screen-frame"><img src="../assets/cases/bazhars/context1.png" alt="Contexto sitio original Bazhars 1" loading="lazy" /></div>
+              <figcaption class="screen-caption"><span class="screen-caption__text" data-ci18n="c1Cap1">Sitio original</span><span class="screen-caption__idx tabular">FIG 01</span></figcaption>
+            </figure>
+            <figure class="screen-figure">
+              <div class="screen-frame"><img src="../assets/cases/bazhars/context4.png" alt="Contexto sitio original Bazhars 2" loading="lazy" /></div>
+              <figcaption class="screen-caption"><span class="screen-caption__text" data-ci18n="c1Cap2">Falta de jerarquía en CTAs</span><span class="screen-caption__idx tabular">FIG 02</span></figcaption>
+            </figure>
+          </div>
+
+          <div class="case-prose">
+            <h3 class="case-chapter__subhead" data-ci18n="c1Subhead2">Re-diseño web</h3>
+            <p data-ci18n="c1Prose2">Tras analizar referentes, identificamos que el sitio no guiaba al usuario hacia su alfombra ideal, ignorando preguntas naturales del cliente.</p>
+          </div>
+        </article>
+
+        <!-- CHAPTER 02: DESAFÍOS & REFERENTES -->
+        <article class="case-chapter" id="stage-02" data-chapter-idx="1">
+          <div class="case-chapter__head">
+            <span class="case-chapter__kicker tabular"><span>02 /</span><strong data-ci18n="f2Title">Desafíos &amp; Referentes</strong></span>
+          </div>
+
+          <div class="case-mobile-dossier">
+            <div class="case-mobile-dossier__bg" aria-hidden="true"></div>
+            <svg class="case-mobile-dossier__svg" aria-hidden="true">
+              <path class="hud-folder__stroke" />
+              <path class="hud-folder__accent" data-accent="tl" />
+              <path class="hud-folder__accent" data-accent="tr" />
+              <path class="hud-folder__accent" data-accent="bl" />
+              <path class="hud-folder__accent" data-accent="br" />
+            </svg>
+            <span class="case-mobile-dossier__ear tabular" aria-hidden="true"><span class="hud-folder__slashes">///</span><span>02</span></span>
+            <div class="case-mobile-dossier__body">
+              <h2 class="case-mobile-dossier__title" data-ci18n="f2Title">Desafíos &amp; Referentes</h2>
+              <div class="hud-folder__tags">
+                <span class="hud-tag hud-tag--dark" data-ci18n="f2Chip1">Público objetivo no definido</span>
+                <span class="hud-tag hud-tag--dark" data-ci18n="f2Chip2">Sin referencias de comportamiento</span>
+                <span class="hud-tag hud-tag--dark" data-ci18n="f2Chip3">Magento 1 → Magento Cloud</span>
+              </div>
+              <p class="case-mobile-dossier__desc" data-ci18n="f2Desc">Sin público objetivo definido ni datos de comportamiento previos, y migrando de Magento 1 a Magento Cloud, estudiamos referentes globales con CTAs claros e identificables.</p>
+            </div>
+          </div>
+
+          <div class="case-signal">
+            <span class="case-signal__tag" data-ci18n="tagPrinciple">/// PRINCIPIO</span>
+            <blockquote class="case-signal__quote" data-ci18n="c2Quote">“No reinventamos la rueda”</blockquote>
+          </div>
+
+          <div class="case-prose">
+            <h2 class="case-chapter__subhead" data-ci18n="c2Subhead">Coherencia visual en CTAs</h2>
+            <p data-ci18n="c2Prose">Los referentes usaban CTAs consistentes en tipografía, tamaño y colores contrastantes. Acciones como "Comprar ahora" o "Ver detalles" eran inmediatamente identificables, a diferencia de los CTAs utilizados en Bazhars.</p>
+          </div>
+
+          <div class="screen-grid screen-grid--2">
+            <figure class="screen-figure">
+              <div class="screen-frame"><img src="../assets/cases/bazhars/ref1.png" alt="Referente 1 Bazhars" loading="lazy" /></div>
+              <figcaption class="screen-caption"><span class="screen-caption__text" data-ci18n="c2Cap1">Referente de CTAs consistentes</span><span class="screen-caption__idx tabular">FIG 01</span></figcaption>
+            </figure>
+            <figure class="screen-figure">
+              <div class="screen-frame"><img src="../assets/cases/bazhars/ref2.png" alt="Referente 2 Bazhars" loading="lazy" /></div>
+              <figcaption class="screen-caption"><span class="screen-caption__text" data-ci18n="c2Cap2">Navegación basada en preguntas</span><span class="screen-caption__idx tabular">FIG 02</span></figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <!-- CHAPTER 03: NAVEGACIÓN CONVERSACIONAL -->
+        <article class="case-chapter" id="stage-03" data-chapter-idx="2">
+          <div class="case-chapter__head">
+            <span class="case-chapter__kicker tabular"><span>03 /</span><strong data-ci18n="f3Title">Navegación Conversacional</strong></span>
+          </div>
+
+          <div class="case-mobile-dossier">
+            <div class="case-mobile-dossier__bg" aria-hidden="true"></div>
+            <svg class="case-mobile-dossier__svg" aria-hidden="true">
+              <path class="hud-folder__stroke" />
+              <path class="hud-folder__accent" data-accent="tl" />
+              <path class="hud-folder__accent" data-accent="tr" />
+              <path class="hud-folder__accent" data-accent="bl" />
+              <path class="hud-folder__accent" data-accent="br" />
+            </svg>
+            <span class="case-mobile-dossier__ear tabular" aria-hidden="true"><span class="hud-folder__slashes">///</span><span>03</span></span>
+            <div class="case-mobile-dossier__body">
+              <h2 class="case-mobile-dossier__title" data-ci18n="f3Title">Navegación Conversacional</h2>
+              <p class="case-mobile-dossier__desc" data-ci18n="f3Desc">Miramos la conversación natural entre un cliente y un vendedor en tienda para transformar esas preguntas reales en secciones visuales y wireframes mobile first.</p>
+            </div>
+          </div>
+
+          <div class="case-prose">
+            <p data-ci18n="c3Prose1">Para diseñar una experiencia realmente útil, nos hicimos preguntas claves que obtuvimos de mirar la conversación natural que tendría un cliente con un vendedor en la tienda.</p>
+          </div>
+
+          <div class="voice-grid voice-grid--3">
+            <div class="voice-card">
+              <span class="voice-card__code tabular"><span data-ci18n="tagStoreChat">/// CONVERSACIÓN_EN_TIENDA</span> · 01</span>
+              <p class="voice-card__text" data-ci18n="c3Voice1">“No sé qué busco”</p>
+            </div>
+            <div class="voice-card">
+              <span class="voice-card__code tabular"><span data-ci18n="tagStoreChat">/// CONVERSACIÓN_EN_TIENDA</span> · 02</span>
+              <p class="voice-card__text" data-ci18n="c3Voice2">“¿Cuál sería mi alfombra ideal?”</p>
+            </div>
+            <div class="voice-card">
+              <span class="voice-card__code tabular"><span data-ci18n="tagStoreChat">/// CONVERSACIÓN_EN_TIENDA</span> · 03</span>
+              <p class="voice-card__text" data-ci18n="c3Voice3">“Esta alfombra es perfecta para mi espacio”</p>
+            </div>
+          </div>
+
+          <figure class="screen-figure">
+            <div class="screen-frame"><img src="../assets/cases/bazhars/image37.png" alt="Arquitectura de navegación conversacional" loading="lazy" /></div>
+            <figcaption class="screen-caption"><span class="screen-caption__text" data-ci18n="c3Cap1">Navegación conversacional</span><span class="screen-caption__idx tabular">FIG 01</span></figcaption>
+          </figure>
+
+          <div class="case-signal">
+            <span class="case-signal__tag" data-ci18n="tagInsight">/// ENFOQUE</span>
+            <blockquote class="case-signal__quote" data-ci18n="c3Quote">Como que estuviéramos hablando con un vendedor(a)</blockquote>
+          </div>
+
+          <div class="case-prose">
+            <p data-ci18n="c3Prose2">Transformar las preguntas en secciones visuales, haciendo que la búsqueda sea natural.</p>
+          </div>
+
+          <div class="screen-grid screen-grid--2">
+            <figure class="screen-figure">
+              <div class="screen-frame"><img src="../assets/cases/bazhars/home1wire.png" alt="Wireframe Home Bazhars" loading="lazy" /></div>
+              <figcaption class="screen-caption"><span class="screen-caption__text" data-ci18n="c3Cap2">Wireframes — Home</span><span class="screen-caption__idx tabular">FIG 02</span></figcaption>
+            </figure>
+            <figure class="screen-figure">
+              <div class="screen-frame"><img src="../assets/cases/bazhars/plp1wire.png" alt="Wireframe PLP Bazhars" loading="lazy" /></div>
+              <figcaption class="screen-caption"><span class="screen-caption__text" data-ci18n="c3Cap3">Mobile first — Product List Page</span><span class="screen-caption__idx tabular">FIG 03</span></figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <!-- CHAPTER 04: SOLUCIÓN & PROTOTIPOS (PS1 DECK: DESKTOP | MOBILE | UI KIT) -->
+        <article class="case-chapter" id="stage-04" data-chapter-idx="3">
+          <div class="case-chapter__head">
+            <span class="case-chapter__kicker tabular"><span>04 /</span><strong data-ci18n="f4Title">Solución &amp; Prototipos</strong></span>
+          </div>
+
+          <div class="case-mobile-dossier">
+            <div class="case-mobile-dossier__bg" aria-hidden="true"></div>
+            <svg class="case-mobile-dossier__svg" aria-hidden="true">
+              <path class="hud-folder__stroke" />
+              <path class="hud-folder__accent" data-accent="tl" />
+              <path class="hud-folder__accent" data-accent="tr" />
+              <path class="hud-folder__accent" data-accent="bl" />
+              <path class="hud-folder__accent" data-accent="br" />
+            </svg>
+            <span class="case-mobile-dossier__ear tabular" aria-hidden="true"><span class="hud-folder__slashes">///</span><span>04</span></span>
+            <div class="case-mobile-dossier__body">
+              <h2 class="case-mobile-dossier__title" data-ci18n="f4Title">Solución &amp; Prototipos</h2>
+              <p class="case-mobile-dossier__desc" data-ci18n="f4Desc">Validamos internamente cada flujo desde la navegación por filtros hasta la visualización de productos, asegurando consistencia visual y una navegación guiada.</p>
+            </div>
+          </div>
+
+          <div class="case-signal">
+            <span class="case-signal__tag" data-ci18n="tagInsight">/// ENFOQUE</span>
+            <blockquote class="case-signal__quote" data-ci18n="c4Quote">Bazhars, una navegación conversacional y consistente visualmente.</blockquote>
+          </div>
+
+          <div class="case-prose">
+            <p data-ci18n="c4Prose">Validamos internamente cada flujo desde la navegación por filtros hasta la visualización de productos asegurando que cada interacción fuera intuitiva y coherente con los referentes estudiados.</p>
+          </div>
+
+          <div class="case-media-deck" data-media-deck="bazhars-solution">
+            <div class="case-media-tabs" role="tablist" aria-label="Vistas de Bazhars">
+              <button type="button" class="case-media-tab is-active" role="tab" aria-selected="true" data-tab="desktop">
+                <span class="hud-flash-layer" aria-hidden="true"></span>
+                <span data-ci18n="tabDesktop">Desktop</span>
+                <span class="case-media-tab__count tabular">[03]</span>
+              </button>
+              <button type="button" class="case-media-tab" role="tab" aria-selected="false" data-tab="mobile">
+                <span class="hud-flash-layer" aria-hidden="true"></span>
+                <span data-ci18n="tabMobile">Mobile</span>
+                <span class="case-media-tab__count tabular">[03]</span>
+              </button>
+              <button type="button" class="case-media-tab" role="tab" aria-selected="false" data-tab="uikit">
+                <span class="hud-flash-layer" aria-hidden="true"></span>
+                <span data-ci18n="tabUiKit">UI Kit</span>
+                <span class="case-media-tab__count tabular">[02]</span>
+              </button>
+            </div>
+
+            <!-- Desktop Panel -->
+            <div class="case-media-panel" role="tabpanel" data-panel="desktop">
+              <div class="screen-grid screen-grid--3">
+                <figure class="screen-figure">
+                  <div class="screen-frame"><img src="../assets/cases/bazhars/home1.png" alt="Bazhars desktop Home" loading="lazy" /></div>
+                  <figcaption class="screen-caption"><span class="screen-caption__text" data-ci18n="c4Home">Inicio / Home</span><span class="screen-caption__idx tabular">FIG 01</span></figcaption>
+                </figure>
+                <figure class="screen-figure">
+                  <div class="screen-frame"><img src="../assets/cases/bazhars/plp1.png" alt="Bazhars desktop PLP" loading="lazy" /></div>
+                  <figcaption class="screen-caption"><span class="screen-caption__text" data-ci18n="c4Plp">Product List Page</span><span class="screen-caption__idx tabular">FIG 02</span></figcaption>
+                </figure>
+                <figure class="screen-figure">
+                  <div class="screen-frame"><img src="../assets/cases/bazhars/pdp1.png" alt="Bazhars desktop PDP" loading="lazy" /></div>
+                  <figcaption class="screen-caption"><span class="screen-caption__text" data-ci18n="c4Pdp">Product Detail Page</span><span class="screen-caption__idx tabular">FIG 03</span></figcaption>
+                </figure>
+              </div>
+            </div>
+
+            <!-- Mobile Panel -->
+            <div class="case-media-panel" role="tabpanel" data-panel="mobile" hidden>
+              <div class="screen-grid screen-grid--3">
+                <figure class="screen-figure">
+                  <div class="screen-frame"><img src="../assets/cases/bazhars/homemock1.png" alt="Bazhars mobile Home" loading="lazy" /></div>
+                  <figcaption class="screen-caption"><span class="screen-caption__text" data-ci18n="c4Home">Inicio / Home</span><span class="screen-caption__idx tabular">FIG 01</span></figcaption>
+                </figure>
+                <figure class="screen-figure">
+                  <div class="screen-frame"><img src="../assets/cases/bazhars/plpm1.png" alt="Bazhars mobile PLP" loading="lazy" /></div>
+                  <figcaption class="screen-caption"><span class="screen-caption__text" data-ci18n="c4Plp">Product List Page</span><span class="screen-caption__idx tabular">FIG 02</span></figcaption>
+                </figure>
+                <figure class="screen-figure">
+                  <div class="screen-frame"><img src="../assets/cases/bazhars/pdpm1.png" alt="Bazhars mobile PDP" loading="lazy" /></div>
+                  <figcaption class="screen-caption"><span class="screen-caption__text" data-ci18n="c4Pdp">Product Detail Page</span><span class="screen-caption__idx tabular">FIG 03</span></figcaption>
+                </figure>
+              </div>
+            </div>
+
+            <!-- UI Kit Panel -->
+            <div class="case-media-panel" role="tabpanel" data-panel="uikit" hidden>
+              <div class="screen-grid screen-grid--2">
+                <figure class="screen-figure">
+                  <div class="screen-frame"><img src="../assets/cases/bazhars/image39.png" alt="UI Kit botones Bazhars" loading="lazy" /></div>
+                  <figcaption class="screen-caption"><span class="screen-caption__text" data-ci18n="c4Ui1">UI Kit — Botones</span><span class="screen-caption__idx tabular">FIG 01</span></figcaption>
+                </figure>
+                <figure class="screen-figure">
+                  <div class="screen-frame"><img src="../assets/cases/bazhars/image38.png" alt="UI Kit inputs y selectores Bazhars" loading="lazy" /></div>
+                  <figcaption class="screen-caption"><span class="screen-caption__text" data-ci18n="c4Ui2">UI Kit — Inputs y selectores</span><span class="screen-caption__idx tabular">FIG 02</span></figcaption>
+                </figure>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- CHAPTER 05: CONCLUSIÓN -->
+        <article class="case-chapter" id="stage-05" data-chapter-idx="4">
+          <div class="case-chapter__head">
+            <span class="case-chapter__kicker tabular"><span>05 /</span><strong data-ci18n="f5Title">Conclusión</strong></span>
+          </div>
+
+          <div class="case-mobile-dossier">
+            <div class="case-mobile-dossier__bg" aria-hidden="true"></div>
+            <svg class="case-mobile-dossier__svg" aria-hidden="true">
+              <path class="hud-folder__stroke" />
+              <path class="hud-folder__accent" data-accent="tl" />
+              <path class="hud-folder__accent" data-accent="tr" />
+              <path class="hud-folder__accent" data-accent="bl" />
+              <path class="hud-folder__accent" data-accent="br" />
+            </svg>
+            <span class="case-mobile-dossier__ear tabular" aria-hidden="true"><span class="hud-folder__slashes">///</span><span>05</span></span>
+            <div class="case-mobile-dossier__body">
+              <h2 class="case-mobile-dossier__title" data-ci18n="f5Title">Conclusión</h2>
+              <p class="case-mobile-dossier__desc" data-ci18n="f5Desc">Sin datos de usuarios ni público definido, aprendimos de referentes globales, adaptamos al contexto local y priorizamos simplicidad visual y funcional.</p>
+            </div>
+          </div>
+
+          <div class="case-prose">
+            <p data-ci18n="c5Prose">Este proyecto ejemplifica cómo enfrentar desafíos complejos con recursos limitados. Sin datos de usuarios ni público definido, optamos por aprender de los mejores: estudiamos referentes globales, adaptamos sus soluciones al contexto local y priorizamos la simplicidad visual y funcional.</p>
+          </div>
+
+          <div class="case-signal">
+            <span class="case-signal__tag" data-ci18n="tagConclusion">/// CONCLUSIÓN</span>
+            <blockquote class="case-signal__quote" data-ci18n="c5Conclusion">El resultado no fue solo un rediseño, sino una base escalable y centrada en el usuario.</blockquote>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- NEXT / PREV MISSION BAR -->
+    <nav class="next-case-bar" aria-label="Navegación de casos">
+      <a href="altafid.html" class="btn-hud btn-hud--secondary">
+        <span data-ci18n="prevLink">← Altafid</span>
+      </a>
+      <a href="thom.html" class="btn-hud btn-hud--secondary">
+        <span data-ci18n="nextLink">Siguiente: The House of Marley</span>
+        <span class="btn-hud__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
+        </span>
+      </a>
+    </nav>
+
+    <!-- BRUTALIST HUD FOOTER -->
+    <footer class="hud-footer" id="contacto">
+      <div class="footer-top-bar">
+        <div class="section-crumb">
+          <span class="section-crumb__pre" data-ci18n="crumbFooterPre">café pa’</span>
+          <span class="section-crumb__sep">//</span>
+          <span class="section-crumb__main" data-ci18n="crumbFooterMain">CONVERSAR</span>
+        </div>
+
+        <button type="button" class="footer-up-min" id="backToTop" aria-label="Volver arriba">
+          <span data-ci18n="footerUp">arriba</span>
+          <span class="material-symbols-outlined" aria-hidden="true">arrow_upward</span>
+        </button>
+      </div>
+
+      <h2 class="footer-monument" data-ci18n="footerMonument">Conversemos!</h2>
+
+      <div class="footer-brutal-row">
+        <p class="footer-lead" data-ci18n="footerLead">Si te gustó mi trabajo y/o perfil, cuéntame qué desafío tiene tu producto o equipo y veamos cómo resolverlo juntos.</p>
+
+        <div class="footer-social">
+          <a href="mailto:enzo.nmateluna@gmail.com" class="btn-hud btn-hud--primary">
+            <span>enzo.nmateluna@gmail.com</span>
+            <span class="btn-hud__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2L15 22L11 13L2 9L22 2Z"/></svg>
+            </span>
+          </a>
+
+          <a href="https://www.linkedin.com/in/enzo-nu%C3%B1ez-mateluna-5896a3136/" target="_blank" rel="noopener noreferrer" class="btn-hud btn-hud--secondary">
+            <span>LinkedIn</span>
+            <span class="btn-hud__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+            </span>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-bottom tabular">
+        <span>ENZO NÚÑEZ // PRODUCT DESIGNER &amp; UX STRATEGIST</span>
+        <span>SYS // CASE_03_END</span>
+      </div>
+    </footer>
+  </main>
+
+  <!-- UPGRADED HUD LIGHTBOX -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Vista ampliada de pantalla" hidden>
+    <div class="lightbox-topbar">
+      <span class="lightbox-counter tabular" id="lightboxCounter">FIG 01 / 01</span>
+      <button type="button" class="lightbox-close" id="lightboxClose">
+        <span data-ci18n="lightboxClose">Cerrar</span>
+        <span class="material-symbols-outlined" aria-hidden="true">close</span>
+      </button>
+    </div>
+    <div class="lightbox-stage">
+      <button type="button" class="lightbox-nav lightbox-nav--prev" id="lightboxPrev" aria-label="Imagen anterior">
+        <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+      </button>
+      <img id="lightboxImg" src="" alt="" />
+      <button type="button" class="lightbox-nav lightbox-nav--next" id="lightboxNext" aria-label="Imagen siguiente">
+        <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+      </button>
+    </div>
+    <p class="lightbox-caption" id="lightboxCap"></p>
+  </div>
+
+  <!-- FLOATING HUD SYSTEM DOCK -->
+  <aside class="hud-sys-dock" id="sysDock" aria-label="Controles de idioma y accesibilidad">
+    <div class="hud-sys-panel" id="sysDockPanel" data-collapsed="true">
+      <span class="hud-sys-tag" aria-hidden="true">SYS //</span>
+      <div class="hud-sys-group" role="group" aria-label="Idioma / Language">
+        <button type="button" class="hud-sys-btn" data-lang-set="es" aria-pressed="true">ES</button>
+        <button type="button" class="hud-sys-btn" data-lang-set="en" aria-pressed="false">EN</button>
+      </div>
+      <span class="hud-sys-sep" aria-hidden="true"></span>
+      <button type="button" class="hud-sys-btn" data-contrast-toggle aria-pressed="false">
+        <span class="material-symbols-outlined" aria-hidden="true">contrast</span>
+        <span data-ci18n="sysContrastShort">Contraste</span>
+      </button>
+    </div>
+
+    <button type="button" class="hud-sys-fab" id="sysDockFab" aria-expanded="false" aria-controls="sysDockPanel" aria-label="Abrir opciones de idioma y alto contraste">
+      <span class="material-symbols-outlined" aria-hidden="true">tune</span>
+    </button>
+  </aside>
+
+  <script type="module" src="../js/case-study.js"></script>
+</body>
+</html>

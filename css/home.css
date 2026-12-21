@@ -1,0 +1,1552 @@
+/* ==========================================================================
+   V3 HOME STYLES (v4.1 — Cinematic ASCII Zoom, Exact Continuous SVG Folders,
+   PS1/Y2K Game UI + Intentional Negative Space across Persona/Exp/Stack/Bonus)
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   PRELOADER
+   -------------------------------------------------------------------------- */
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 1500;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background-color: var(--bg-canvas-base);
+  background-image: var(--bg-canvas);
+  overflow: hidden;
+  clip-path: inset(0% 0% 0% 0%);
+}
+
+.preloader.is-done { pointer-events: none; visibility: hidden; }
+
+.preloader-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-5) var(--container-pad-x);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-caption);
+}
+
+.preloader-controls { display: flex; gap: var(--space-2); }
+
+.preloader-btn {
+  padding: 0.35rem 0.75rem;
+  border: 1px solid var(--border-signal-dim);
+  border-radius: var(--radius-xs);
+  background: var(--bg-surface-deep);
+  color: var(--text-primary);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  transition: border-color var(--duration-btn) ease, box-shadow var(--duration-btn) ease;
+}
+
+.preloader-btn:hover { border-color: var(--palette-orange-500); box-shadow: var(--glow-orange-soft); }
+
+.preloader-center { flex: 1; display: grid; place-items: center; padding: var(--space-8); }
+
+.preloader-logo-wrap {
+  position: relative;
+  width: clamp(120px, 18vw, 220px);
+  aspect-ratio: 33.23 / 36;
+  display: grid;
+  place-items: center;
+  filter: drop-shadow(0 0 18px rgba(253, 88, 0, 0.45));
+}
+
+.preloader-logo-wrap svg { width: 100%; height: 100%; overflow: visible; }
+
+.preloader-marquee {
+  width: 100%;
+  border-top: 1px solid var(--border-signal-dim);
+  padding: var(--space-3) 0;
+  overflow: hidden;
+  background: rgba(25, 2, 33, 0.45);
+}
+
+.marquee-track { display: flex; width: max-content; gap: var(--space-10); animation: marquee-scroll 14s linear infinite; }
+.preloader-marquee.is-paused .marquee-track { animation-play-state: paused; }
+
+.marquee-item {
+  font-family: var(--font-family-display);
+  font-weight: 700;
+  font-size: clamp(2.5rem, 6.5vw, 5.5rem);
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+  color: rgba(253, 88, 0, 0.92);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.marquee-sep { color: var(--text-primary); opacity: 0.4; padding-inline: var(--space-5); }
+
+@keyframes marquee-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation: none !important; }
+}
+
+/* --------------------------------------------------------------------------
+   NEW HERO — Fixed Bierman-style Tunnel Zoom (never scrolls like a flat box!)
+   -------------------------------------------------------------------------- */
+.hero-spacer {
+  position: relative;
+  height: 145svh;
+  pointer-events: none;
+}
+
+.hero-stage {
+  position: fixed;
+  inset: 0;
+  height: 100svh;
+  width: 100%;
+  z-index: 40;
+  overflow: hidden;
+  background: transparent;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  padding: calc(var(--header-height) + clamp(0.6rem, 2vh, 1.4rem)) var(--container-pad-x) clamp(4.4rem, 7vh, 5.2rem);
+  will-change: opacity;
+}
+
+@media (max-width: 959px) {
+  .hero-stage {
+    background-image: var(--bg-canvas);
+  }
+}
+
+.hero-stage.is-hidden {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.hero-ascii-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  transform-origin: 50% 42%; /* Eyes + smile center */
+  will-change: transform, opacity;
+}
+
+.hero-ascii-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: pan-y;
+}
+
+.hero-overlay {
+  position: relative;
+  z-index: 3;
+  height: 100%;
+  width: min(100%, var(--container-max));
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.hero-row-top {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+@media (min-width: 768px) {
+  .hero-row-top { flex-direction: row; align-items: flex-start; }
+}
+
+.hero-row-bottom {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+@media (min-width: 768px) {
+  .hero-row-bottom { flex-direction: row; align-items: flex-end; }
+}
+
+.hero-giant {
+  font-family: var(--font-family-display);
+  font-weight: 700;
+  font-size: clamp(5.6rem, 34vw, 8rem); /* Bold mobile display up to 128px (new-hero-portfolio-mobile.png) */
+  line-height: 0.78;
+  letter-spacing: -0.03em;
+  color: var(--palette-orange-500);
+  text-transform: lowercase;
+  user-select: none;
+  will-change: transform, opacity;
+  text-shadow: 0 4px 24px rgba(25, 2, 33, 0.35);
+}
+
+@media (min-width: 768px) {
+  .hero-giant {
+    font-size: clamp(7rem, 18.75vw, 22.5rem); /* Exact 360px at 1920x1080 */
+  }
+}
+
+.hero-giant--right { align-self: flex-end; text-align: right; }
+
+.hero-roles {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  align-self: flex-end;
+  text-align: right;
+  gap: 2px;
+  font-family: var(--font-family-mono);
+  font-size: clamp(1rem, 1.2vw, 1.35rem); /* 16px mobile */
+  font-weight: 500;
+  line-height: 1.38;
+  color: var(--palette-white);
+  opacity: 0.78;
+  will-change: transform, opacity;
+  text-shadow: 0 2px 10px rgba(25, 2, 33, 0.65);
+}
+
+/* Subtle futuristic HUD Scroll Assist Cue (ui-misclaneous-example-1.jpg reticle + cascading chevrons) */
+.hero-scroll-assist {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(1rem, 2.2vh, 1.8rem);
+  transform: translateX(-50%);
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  pointer-events: none;
+  opacity: 0.88;
+  transition: opacity 320ms ease, transform 320ms ease;
+}
+
+@media (min-width: 960px) {
+  /* Centered in the open negative-space gap between hero-bio (left) and giant "núñez" (right) */
+  .hero-scroll-assist {
+    left: 37%;
+    bottom: clamp(2.8rem, 6vh, 4.4rem);
+  }
+}
+
+.hero-scroll-assist.is-hidden {
+  opacity: 0;
+  transform: translate(-50%, 8px);
+}
+
+.hero-scroll-assist__svg {
+  width: 24px;
+  height: 54px;
+  filter: drop-shadow(0 0 8px rgba(253, 88, 0, 0.55));
+}
+
+.hero-scroll-assist__chev {
+  animation: hud-chev-cascade 1.8s var(--ease-quick) infinite;
+}
+
+.hero-scroll-assist__chev:nth-of-type(2) { animation-delay: 0.22s; }
+.hero-scroll-assist__chev:nth-of-type(3) { animation-delay: 0.44s; }
+
+@keyframes hud-chev-cascade {
+  0%, 100% { opacity: 0.22; transform: translateY(-2px); }
+  45% { opacity: 1; transform: translateY(2px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-scroll-assist__chev { animation: none; opacity: 0.8; }
+}
+
+@media (min-width: 768px) {
+  .hero-roles { align-self: flex-start; padding-top: clamp(1.2rem, 3.8vw, 3.6rem); }
+}
+
+.hero-bio {
+  max-width: 48ch;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  font-family: var(--font-family-mono);
+  font-size: clamp(1rem, 1.15vw, 1.25rem); /* 16px mobile */
+  line-height: 1.44;
+  color: var(--palette-white);
+  will-change: transform, opacity;
+  text-shadow: 0 2px 12px rgba(25, 2, 33, 0.85);
+}
+
+.hero-bio strong { color: var(--palette-white); font-weight: 700; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-spacer { height: 0; }
+  .hero-stage { position: relative; min-height: 100svh; z-index: 1; }
+}
+
+/* --------------------------------------------------------------------------
+   UNIFIED STORY STAGE (Desktop: Projects layered directly over Persona Manifesto
+   for TRUE pixel-mask dissolve! Mobile: natural vertical order Proyectos -> Persona)
+   -------------------------------------------------------------------------- */
+.story-stage {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+}
+
+.projects-section {
+  position: relative;
+  z-index: 20;
+  order: 1;
+}
+
+.persona-manifesto-layer {
+  position: relative;
+  z-index: 10;
+  order: 2;
+}
+
+@media (min-width: 960px) {
+  .story-stage {
+    display: block;
+    height: 100svh;
+    overflow: hidden;
+  }
+
+  .projects-section {
+    position: absolute;
+    inset: 0;
+    z-index: 20;
+    background-color: var(--bg-canvas-base);
+    background-image: var(--bg-canvas);
+  }
+
+  .projects-section.is-pixel-masked {
+    mask: url(#projectsPixelMask);
+    -webkit-mask: url(#projectsPixelMask);
+  }
+
+  .projects-section.is-dissolved {
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .persona-manifesto-layer {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+  }
+}
+
+/* Global hidden SVG defs container for real GPU pixel masks */
+.pixel-mask-defs {
+  position: fixed;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Scoped element-level pixel spark overlay canvas (Cards -> Experiencia & Herramientas) */
+.el-pixel-sparks {
+  position: absolute;
+  inset: -4px;
+  width: calc(100% + 8px);
+  height: calc(100% + 8px);
+  z-index: 25;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+}
+
+.el-pixel-sparks.is-active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.el-pixel-target {
+  position: relative;
+}
+
+.projects-stage {
+  padding-block: clamp(3rem, 6vh, 4.5rem);
+  will-change: transform, opacity;
+}
+
+@media (min-width: 960px) {
+  .projects-stage {
+    position: relative;
+    height: 100svh;
+    padding-block: calc(var(--header-height) + 1rem) clamp(2.5rem, 5vh, 3.75rem);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+}
+
+.projects-desktop-grid { display: none; }
+
+@media (min-width: 960px) {
+  .projects-desktop-grid {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: minmax(400px, 0.34fr) 0.66fr;
+    gap: clamp(2.5rem, 5.5vw, 6.5rem);
+    align-items: center;
+    position: relative;
+  }
+}
+
+/* Left Column: Exact Stacked HUD Folders (continuous SVG path — zero broken lines!) */
+.folder-stack {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  z-index: 4;
+}
+
+.hud-folder {
+  position: relative;
+  margin-top: -24px; /* Interlocks mathematically with the 24px bottom-left notch above */
+  transition: z-index 0s;
+}
+
+.hud-folder:first-child { margin-top: 0; }
+
+.hud-folder.is-active {
+  z-index: 6;
+}
+
+/* Continuous single-path SVG folder border + Duo Noise clip interior */
+.hud-folder__box {
+  position: relative;
+  padding-top: 24px; /* Exact height of the top-left tab ear */
+  isolation: isolate;
+}
+
+/* Duo Noise fill clipped cleanly to exact folder polygon (only visible when active) */
+.hud-folder__bg {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background-color: transparent;
+  clip-path: polygon(
+    0% 0%,
+    100px 0%,
+    118px 24px,
+    100% 24px,
+    100% 100%,
+    118px 100%,
+    100px calc(100% - 24px),
+    0% calc(100% - 24px)
+  );
+  transition: background-color var(--duration-project) var(--ease-gentle), opacity var(--duration-project) var(--ease-gentle);
+  opacity: 0;
+}
+
+.hud-folder.is-active .hud-folder__bg {
+  background-color: rgba(88, 5, 110, 0.72);
+  background-image: url("../assets/duo-noise.png");
+  background-size: 160px 160px;
+  opacity: 1;
+}
+
+/* Continuous single-path SVG outline — dynamically synced to exact pixel dimensions */
+.hud-folder__svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.hud-folder__stroke {
+  fill: rgba(40, 2, 52, 0.18);
+  stroke: rgba(253, 88, 0, 0.44);
+  stroke-width: 1.25;
+  transition: stroke var(--duration-project) var(--ease-gentle), stroke-width var(--duration-project) ease, fill var(--duration-project) ease;
+}
+
+.hud-folder.is-active .hud-folder__stroke {
+  fill: transparent;
+  stroke: #fd5800;
+  stroke-width: 1.75;
+  filter: drop-shadow(0 0 8px rgba(253, 88, 0, 0.88));
+}
+
+.hud-folder__accent {
+  fill: none;
+  stroke: #fd5800;
+  stroke-width: 3.5;
+  stroke-linecap: square;
+  opacity: 0;
+  filter: drop-shadow(0 0 9px rgba(253, 88, 0, 1));
+  transition: opacity var(--duration-project) var(--ease-gentle);
+}
+
+.hud-folder.is-active .hud-folder__accent {
+  opacity: 1;
+}
+
+/* Tab year text inside top-left ear (/// 2025) — warm legible inactive tone while clearly subordinate */
+.hud-folder__ear {
+  position: absolute;
+  top: 4px;
+  left: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  font-family: var(--font-family-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: rgba(255, 224, 208, 0.72);
+  pointer-events: none;
+  transition: color var(--duration-project) var(--ease-gentle);
+}
+
+.hud-folder__slashes {
+  color: rgba(253, 148, 92, 0.68);
+  letter-spacing: 0.14em;
+}
+
+.hud-folder.is-active .hud-folder__ear,
+.hud-folder.is-active .hud-folder__slashes {
+  color: var(--palette-white);
+}
+
+/* Inactive vs Active Trigger Header */
+.hud-folder__trigger {
+  width: 100%;
+  text-align: left;
+  /* Inactive: title sits shifted right, past the /// YEAR ear — exact match to Figma! */
+  padding: 14px 20px 18px 132px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  transition: padding var(--duration-project) var(--ease-gentle);
+}
+
+.hud-folder.is-active .hud-folder__trigger {
+  padding: 1.5rem 1.75rem 0.65rem 2.1rem;
+}
+
+.hud-folder__title {
+  font-family: var(--font-family-display);
+  font-weight: 500;
+  font-size: 1.48rem;
+  line-height: 1.04;
+  color: rgba(255, 214, 198, 0.60); /* Readable warm muted cream — clearly inactive vs glowing orange */
+  transition: color var(--duration-project) var(--ease-gentle), font-size var(--duration-project) var(--ease-gentle), font-weight var(--duration-project) ease;
+}
+
+.hud-folder:hover:not(.is-active) .hud-folder__title {
+  color: rgba(255, 240, 232, 0.90);
+}
+
+.hud-folder.is-active .hud-folder__title {
+  font-weight: 700;
+  font-size: clamp(2rem, 2.8vw, 2.75rem);
+  color: var(--palette-orange-500);
+}
+
+/* Smooth expandable content */
+.hud-folder__collapse {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--duration-project) var(--ease-gentle);
+}
+
+.hud-folder.is-active .hud-folder__collapse {
+  grid-template-rows: 1fr;
+}
+
+.hud-folder__inner { overflow: hidden; min-height: 0; }
+
+.hud-folder__content {
+  padding: 0.35rem 1.75rem 2.5rem 2.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  opacity: 0;
+  transition: opacity 420ms ease 140ms;
+}
+
+.hud-folder.is-active .hud-folder__content { opacity: 1; }
+
+.hud-folder__tags { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+
+.hud-folder__desc {
+  font-family: var(--font-family-mono);
+  font-size: 0.96rem;
+  line-height: 1.52;
+  color: var(--palette-white);
+  max-width: 34ch;
+}
+
+.hud-folder__footer {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: var(--space-2);
+}
+
+/* Right Column: 3-Slot Vertical Preview Stage */
+.preview-stage {
+  position: relative;
+  height: calc(100svh - var(--header-height) - 4.2rem);
+  width: 100%;
+  display: grid;
+  place-items: center;
+}
+
+.preview-card {
+  position: absolute;
+  width: min(100%, 1060px);
+  aspect-ratio: 16 / 10;
+  border-radius: 6px;
+  border: 2px solid var(--palette-orange-500);
+  background: var(--palette-purple-950);
+  overflow: hidden;
+  box-shadow: var(--glow-orange-strong);
+  cursor: pointer;
+  will-change: transform, opacity;
+  transition:
+    transform var(--duration-project) var(--ease-gentle),
+    opacity var(--duration-project) var(--ease-gentle),
+    filter var(--duration-project) var(--ease-gentle);
+}
+
+.preview-card img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+
+.preview-card[data-slot="active"] {
+  z-index: 4;
+  transform: translate3d(0, 0, 0) scale(1);
+  opacity: 1;
+  filter: saturate(1);
+}
+
+.preview-card[data-slot="prev"] {
+  z-index: 2;
+  transform: translate3d(6%, -106%, 0) scale(0.84);
+  opacity: 0.28;
+  filter: saturate(0.45);
+}
+
+.preview-card[data-slot="prev"]:hover {
+  opacity: 0.56;
+  transform: translate3d(6%, -102%, 0) scale(0.86);
+}
+
+.preview-card[data-slot="next"] {
+  z-index: 2;
+  transform: translate3d(6%, 106%, 0) scale(0.84);
+  opacity: 0.28;
+  filter: saturate(0.45);
+}
+
+.preview-card[data-slot="next"]:hover {
+  opacity: 0.56;
+  transform: translate3d(6%, 102%, 0) scale(0.86);
+}
+
+.preview-card[data-slot="far-up"] {
+  z-index: 1;
+  transform: translate3d(8%, -170%, 0) scale(0.7);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.preview-card[data-slot="far-down"] {
+  z-index: 1;
+  transform: translate3d(8%, 170%, 0) scale(0.7);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* End-of-scroll link (projects-section-end-scroll.png) — raised cleanly above bottom edge */
+.projects-end-link {
+  position: absolute;
+  right: var(--container-pad-x);
+  bottom: clamp(2rem, 4.2vh, 3rem);
+  z-index: 12;
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+  transition: opacity var(--duration-project) var(--ease-gentle), transform var(--duration-project) var(--ease-gentle);
+}
+
+.projects-end-link.is-visible { opacity: 1; transform: translateY(0); pointer-events: auto; }
+
+/* Full-viewport Pixel Dissolve / Materialize Transition Canvas */
+.pixel-dissolve-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 45;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+}
+
+.pixel-dissolve-canvas.is-active {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Mobile HUD Cards — Exact match to references/v4-figma/new-card-mobile.png
+   Glowing top media frame + overlapping continuous-SVG folder body with /// YEAR diagonal ear,
+   4 glowing L-corner highlights, and bottom-left stepped notch! */
+.mobile-projects-list { display: flex; flex-direction: column; gap: var(--space-10); }
+@media (min-width: 960px) { .mobile-projects-list { display: none; } }
+
+.mobile-hud-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.mobile-hud-card__media {
+  position: relative;
+  z-index: 1;
+  display: block;
+  aspect-ratio: 16 / 10;
+  border-radius: 6px 6px 0 0;
+  border: 1.5px solid var(--palette-orange-500);
+  border-bottom: none;
+  background: var(--palette-purple-950);
+  box-shadow: var(--glow-orange-soft);
+  overflow: hidden;
+}
+
+.mobile-hud-card__media img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+
+.mobile-hud-card__folder {
+  position: relative;
+  z-index: 2;
+  margin-top: -24px; /* Top-left /// YEAR ear rises cleanly onto bottom of media frame */
+  padding-top: 24px;
+  isolation: isolate;
+}
+
+.mobile-hud-card__bg {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background-color: rgba(88, 5, 110, 0.92);
+  background-image: url("../assets/duo-noise.png");
+  background-size: 160px 160px;
+  clip-path: polygon(
+    0% 0%,
+    100px 0%,
+    118px 24px,
+    100% 24px,
+    100% 100%,
+    118px 100%,
+    100px calc(100% - 24px),
+    0% calc(100% - 24px)
+  );
+}
+
+.mobile-hud-card__svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.mobile-hud-card__svg .hud-folder__stroke {
+  fill: transparent;
+  stroke: #fd5800;
+  stroke-width: 1.65;
+  filter: drop-shadow(0 0 7px rgba(253, 88, 0, 0.85));
+}
+
+.mobile-hud-card__svg .hud-folder__accent {
+  opacity: 1;
+}
+
+.mobile-hud-card__ear {
+  position: absolute;
+  top: 4px;
+  left: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  font-family: var(--font-family-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--palette-white);
+  pointer-events: none;
+}
+
+.mobile-hud-card__body {
+  padding: 1.45rem 1.35rem 2.35rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.mobile-hud-card__title {
+  font-family: var(--font-family-display);
+  font-weight: 700;
+  font-size: 2.05rem;
+  line-height: 1.04;
+  color: var(--palette-orange-500);
+}
+
+.mobile-hud-card__desc { font-size: 0.95rem; line-height: 1.52; color: var(--palette-white); }
+.mobile-hud-card__footer { display: flex; justify-content: flex-end; padding-top: var(--space-2); }
+
+/* --------------------------------------------------------------------------
+   REDESIGNED SECTIONS — PS1 / 2000s GAME UI + GENEROUS NEGATIVE SPACE
+   (No cramped 50/50 side-by-side boxes — asymmetric editorial flow!)
+   -------------------------------------------------------------------------- */
+.band {
+  position: relative;
+  z-index: 10;
+  padding-block: clamp(5rem, 11vw, 9.5rem);
+  border-top: 1px solid var(--border-subtle);
+}
+
+/* 1. PERSONA — Pinned Scroll-Fill Manifesto (sobre-mi-start/end-scroll.png) + Free Draggable Cards */
+.persona-section {
+  position: relative;
+  z-index: 10;
+}
+
+.persona-manifesto-stage {
+  position: relative;
+  min-height: 100svh;
+  padding-block: calc(var(--header-height) + 1rem) clamp(2.25rem, 4.5vh, 3.25rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.persona-manifesto-wrap {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  padding-block: clamp(2rem, 5vh, 4rem);
+}
+
+.persona-manifesto {
+  font-family: var(--font-family-display);
+  font-weight: 600;
+  font-size: clamp(2rem, 3.85vw, 4.625rem); /* Exact 74px at 1920x1080 */
+  line-height: 1.24;
+  letter-spacing: -0.015em;
+  color: var(--palette-white);
+  max-width: 28ch;
+  text-wrap: pretty;
+}
+
+.manifesto-word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.manifesto-char {
+  display: inline;
+  opacity: 0.44;
+  will-change: opacity;
+}
+
+.manifesto-accent {
+  color: var(--palette-orange-500);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .manifesto-char {
+    opacity: 1 !important;
+  }
+}
+
+.persona-manifesto-cta {
+  align-self: flex-end;
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+  transition: opacity var(--duration-project) var(--ease-gentle), transform var(--duration-project) var(--ease-gentle);
+}
+
+.persona-manifesto-cta.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .persona-manifesto-cta {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   UNIFIED CARDS -> EXPERIENCIA STAGE (Desktop: 100svh centered in-place handoff!
+   Mobile: natural vertical flow Persona Cards -> compact 2x2 Experiencia)
+   -------------------------------------------------------------------------- */
+.cards-exp-stage {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+}
+
+.persona-cards-band {
+  position: relative;
+  z-index: 20;
+  padding-block: clamp(3.5rem, 7vw, 6rem);
+}
+
+.exp-stage-layer {
+  position: relative;
+  z-index: 10;
+  padding-block: clamp(3.5rem, 7vw, 6rem);
+  border-top: 1px solid var(--border-subtle);
+}
+
+@media (min-width: 960px) {
+  .cards-exp-stage {
+    display: block;
+    height: 100svh;
+    overflow: hidden;
+    background-color: var(--bg-canvas-base);
+    z-index: 15;
+  }
+
+  .persona-cards-band {
+    position: absolute;
+    inset: 0;
+    z-index: 20;
+    padding-block: calc(var(--header-height) + 0.85rem) 1.4rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .persona-cards-band.is-dissolved {
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .exp-stage-layer {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    border-top: none;
+    padding-block: calc(var(--header-height) + 1rem) 2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+}
+
+/* Bottom full-width invitation right below cards — Desktop ONLY (hidden on mobile!) */
+.persona-play-footer {
+  display: none;
+}
+
+@media (min-width: 960px) {
+  .persona-play-footer {
+    display: block;
+    width: 100%;
+    margin-top: clamp(1.25rem, 2.5vh, 2.25rem);
+    padding-top: var(--space-3);
+    border-top: 1px dashed rgba(253, 88, 0, 0.3);
+    font-size: 0.88rem;
+    color: var(--text-caption);
+    line-height: 1.5;
+    text-align: center;
+    will-change: opacity;
+  }
+}
+
+/* Open Free Field — NO border, NO container box, NO dark backdrop! */
+.windows-free-field {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+@media (min-width: 960px) {
+  .windows-free-field {
+    flex: 1;
+    min-height: clamp(540px, 68vh, 720px);
+    display: block;
+  }
+}
+
+.hud-window {
+  position: relative;
+  border: 1.5px solid var(--border-signal-dim);
+  border-radius: 6px;
+  background-color: rgba(54, 4, 70, 0.82);
+  background-image: url("../assets/duo-noise.png");
+  background-size: 160px 160px;
+  box-shadow: var(--shadow-heap-raw);
+  overflow: hidden;
+  transition: border-color var(--duration-btn) ease, box-shadow var(--duration-btn) ease;
+}
+
+.hud-window.is-focused {
+  border-color: var(--palette-orange-500);
+  box-shadow: var(--glow-orange-soft), var(--shadow-heap-raw);
+}
+
+.hud-window.is-dragging { will-change: transform; cursor: grabbing; }
+
+@media (min-width: 960px) {
+  /* Wide descending staircase across expanded playground so all 3 are visible with ample drag room! */
+  .windows-free-field .hud-window { position: absolute; width: min(445px, 31%); }
+  .hud-window[data-window="multifacetico"] { top: 0%; left: 0.5%; z-index: 3; }
+  .hud-window[data-window="pragmatico"] { top: 15%; left: 34.5%; z-index: 2; }
+  .hud-window[data-window="involucrado"] { top: 30%; left: 68.5%; z-index: 1; }
+}
+
+/* Short one-shot ghost-hand drag micro-hint on PILAR_01 (Desktop only, cancels immediately on interaction) */
+.window-drag-ghost {
+  display: none;
+}
+
+@media (min-width: 960px) {
+  .window-drag-ghost {
+    position: absolute;
+    inset: 0;
+    z-index: 12;
+    pointer-events: none;
+    opacity: 0;
+    display: block;
+  }
+
+  .hud-window.is-hinting .window-drag-ghost {
+    animation: ghost-drag-fade 1.75s var(--ease-quick) 1 both;
+  }
+
+  .window-drag-ghost__outline {
+    position: absolute;
+    inset: 0;
+    border: 1.5px dashed rgba(255, 216, 194, 0.72);
+    border-radius: 6px;
+    background: rgba(253, 88, 0, 0.08);
+    transform: translate3d(0, 0, 0);
+  }
+
+  .hud-window.is-hinting .window-drag-ghost__outline {
+    animation: ghost-drag-box 1.75s var(--ease-quick) 1 both;
+  }
+
+  .window-drag-ghost__hand {
+    position: absolute;
+    top: 12px;
+    left: 56%;
+    width: 28px;
+    height: 28px;
+    color: #ffd8c2;
+    filter: drop-shadow(0 2px 8px rgba(25, 2, 33, 0.9)) drop-shadow(0 0 8px rgba(253, 88, 0, 0.85));
+  }
+
+  .hud-window.is-hinting .window-drag-ghost__hand {
+    animation: ghost-drag-hand 1.75s var(--ease-quick) 1 both;
+  }
+}
+
+@keyframes ghost-drag-fade {
+  0% { opacity: 0; }
+  14% { opacity: 1; }
+  80% { opacity: 0.95; }
+  100% { opacity: 0; }
+}
+
+@keyframes ghost-drag-box {
+  0%, 20% { transform: translate3d(0, 0, 0); opacity: 0; }
+  28% { opacity: 0.85; }
+  68% { transform: translate3d(28px, 20px, 0); opacity: 0.7; }
+  100% { transform: translate3d(28px, 20px, 0); opacity: 0; }
+}
+
+@keyframes ghost-drag-hand {
+  0% { transform: translate3d(-12px, -8px, 0) scale(1.06); }
+  22% { transform: translate3d(0, 0, 0) scale(0.92); }
+  68% { transform: translate3d(28px, 20px, 0) scale(0.92); }
+  100% { transform: translate3d(28px, 20px, 0) scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .window-drag-ghost { display: none !important; }
+}
+
+.window-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: 0.58rem 0.95rem;
+  background: rgba(34, 2, 44, 0.72);
+  color: var(--palette-white);
+  border-bottom: 1px solid var(--border-signal-dim);
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+  transition: background-color var(--duration-btn) ease, color var(--duration-btn) ease;
+}
+
+.hud-window.is-focused .window-bar {
+  background: var(--palette-orange-500);
+  color: var(--palette-purple-950);
+}
+
+.window-bar-left {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.window-bar-left .material-symbols-outlined { font-size: 16px; }
+.window-drag-grip { font-size: 0.7rem; letter-spacing: 0.14em; opacity: 0.75; }
+
+.window-body { padding: var(--space-5); display: flex; flex-direction: column; gap: var(--space-3); }
+.window-title { font-size: 1.65rem; color: var(--palette-orange-500); }
+.window-body p { font-size: 0.94rem; line-height: 1.56; color: var(--palette-white); }
+
+/* 2. EXPERIENCIA — PS1 / 2000s Racing Menu Select (Compact 2x2 HUD Grid on Mobile, Vertical Arcade on Desktop) */
+.exp-arcade {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-6);
+}
+
+@media (min-width: 960px) {
+  .exp-arcade {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: var(--space-10);
+    align-items: center;
+  }
+  .exp-roster { grid-column: 1 / 5; }
+  /* Wide negative space in col 5, telemetry balanced in cols 6-13 */
+  .exp-readout { grid-column: 6 / 13; margin-top: 2rem; }
+}
+
+.exp-roster {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+@media (min-width: 960px) {
+  .exp-roster {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+}
+
+.exp-slot {
+  position: relative;
+  text-align: left;
+  padding: 0.65rem 0.85rem;
+  border-left: 3px solid rgba(253, 88, 0, 0.35);
+  border-bottom: 1px solid var(--border-subtle);
+  background: rgba(34, 2, 44, 0.38);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
+  transition:
+    transform var(--duration-btn) var(--ease-quick),
+    background-color var(--duration-btn) ease,
+    border-color var(--duration-btn) ease;
+}
+
+@media (min-width: 960px) {
+  .exp-slot {
+    padding: 0.95rem 1.25rem;
+    background: transparent;
+    gap: 3px;
+    clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
+  }
+
+  .exp-slot:hover {
+    transform: translateX(8px);
+    border-left-color: var(--palette-orange-500);
+    background: rgba(253, 88, 0, 0.12);
+  }
+
+  .exp-slot.is-active {
+    transform: translateX(12px);
+  }
+}
+
+.exp-slot.is-active {
+  border-left: 4px solid var(--palette-white);
+  background: var(--palette-orange-500);
+  color: var(--palette-purple-950);
+  box-shadow: var(--glow-orange-soft);
+}
+
+.exp-slot__meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #ffd8c2;
+}
+
+/* On compact mobile 2x2 selector, hide date/role (already shown right below in readout!) */
+.exp-slot__date,
+.exp-slot__role {
+  display: none;
+}
+
+@media (min-width: 960px) {
+  .exp-slot__meta { font-size: 0.8125rem; }
+  .exp-slot__date,
+  .exp-slot__role { display: inline; }
+}
+
+.exp-slot.is-active .exp-slot__meta { color: rgba(25, 2, 33, 0.84); }
+
+.exp-slot__name {
+  font-family: var(--font-family-display);
+  font-weight: 700;
+  font-size: 1.05rem;
+  line-height: 1.08;
+  color: var(--palette-white);
+}
+
+@media (min-width: 960px) {
+  .exp-slot__name { font-size: 1.55rem; line-height: 1.04; }
+}
+
+.exp-slot.is-active .exp-slot__name { color: var(--palette-purple-950); }
+.exp-slot__role { font-size: 0.88rem; color: var(--text-secondary); }
+.exp-slot.is-active .exp-slot__role { color: var(--palette-purple-950); font-weight: 700; }
+
+/* Open Telemetry Readout (thin glowing top/bottom HUD rails, airy space) */
+.exp-readout {
+  position: relative;
+  padding: var(--space-6) 0 var(--space-5);
+  border-top: 2px solid var(--palette-orange-500);
+  border-bottom: 1px solid var(--border-signal-dim);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+@media (min-width: 960px) {
+  .exp-readout {
+    padding: var(--space-8) 0 var(--space-6);
+    gap: var(--space-5);
+  }
+}
+
+.exp-readout::before {
+  content: "MISSION LOG // ACTIVE";
+  position: absolute;
+  top: -11px;
+  right: 0;
+  padding-left: 12px;
+  background: var(--bg-canvas-base);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--palette-orange-500);
+}
+
+.exp-readout-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.exp-readout-title {
+  font-size: clamp(2.1rem, 3.6vw, 3.1rem);
+  color: var(--palette-orange-500);
+}
+
+.exp-readout-meta {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--text-caption);
+  letter-spacing: 0.04em;
+}
+
+.exp-readout-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  font-size: 1.04rem;
+  line-height: 1.66;
+  color: var(--palette-white);
+  max-width: 60ch;
+}
+
+/* 3. HERRAMIENTAS (Stack Técnico) — Staggered Loadout Strips with Negative Space */
+.loadout-rows {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(3rem, 6vw, 5.2rem);
+}
+
+.loadout-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-5);
+}
+
+@media (min-width: 960px) {
+  .loadout-row {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+  .loadout-row--left .loadout-inner { grid-column: 1 / 9; }
+  .loadout-row--right .loadout-inner { grid-column: 5 / 13; }
+  .loadout-row--mid .loadout-inner { grid-column: 3 / 11; }
+}
+
+.loadout-inner {
+  position: relative;
+  padding-top: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+/* Animated HUD top line drawn left -> right on section load */
+.loadout-line {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1.5px;
+  background: linear-gradient(90deg, var(--palette-orange-500) 0%, var(--border-signal-dim) 65%, transparent 100%);
+  transform-origin: left center;
+}
+
+.loadout-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.loadout-title {
+  font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+  color: var(--palette-orange-500);
+}
+
+.loadout-count {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--text-caption);
+}
+
+.loadout-slots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
+
+/* Complete 5-sided chamfered border (outer border + inset interior so diagonal top-right stroke is unbroken!) */
+.loadout-chip {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 0.65rem 1.15rem 0.65rem 0.7rem;
+  isolation: isolate;
+  transition: transform var(--duration-btn) var(--ease-quick), filter var(--duration-btn) ease;
+}
+
+.loadout-chip::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: var(--border-signal-dim);
+  border-radius: 4px 0 4px 4px;
+  clip-path: polygon(0 0, calc(100% - 11px) 0, 100% 11px, 100% 100%, 0 100%);
+  transition: background-color var(--duration-btn) ease;
+}
+
+.loadout-chip::after {
+  content: "";
+  position: absolute;
+  inset: 1.5px;
+  z-index: -1;
+  background-color: rgba(54, 4, 70, 0.92);
+  background-image: url("../assets/duo-noise.png");
+  background-size: 160px 160px;
+  border-radius: 3px 0 3px 3px;
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
+}
+
+.loadout-chip:hover {
+  transform: translateY(-3px);
+  filter: drop-shadow(0 0 10px rgba(253, 88, 0, 0.7));
+}
+
+.loadout-chip:hover::before {
+  background: var(--palette-orange-500);
+}
+
+.tool-icon-box {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--palette-purple-950);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.tool-icon-box.purple-bg { background: rgba(107, 6, 134, 0.72); }
+.tool-svg { width: 100%; height: 100%; object-fit: contain; }
+.tool-svg-overlay { position: absolute; width: 60%; height: 60%; object-fit: contain; }
+.tool-svg-inner { width: 26px; height: 26px; object-fit: contain; }
+
+.loadout-chip-label {
+  font-family: var(--font-family-display);
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--palette-white);
+}
+
+/* 4. BONUS — Draggable Game-Stat Cards (preserving Podium & Language Tables!) + Pixel Entrance */
+.bonus-free-field {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+@media (min-width: 960px) {
+  .bonus-free-field {
+    min-height: 760px;
+    display: block;
+  }
+
+  .bonus-free-field .hud-window { position: absolute; }
+  .hud-window[data-window="bonus-barista"] { top: 0; left: 0%; width: min(490px, 37%); z-index: 4; }
+  .hud-window[data-window="bonus-volley"] { top: 32px; right: 0%; width: min(720px, 53%); z-index: 3; }
+  .hud-window[data-window="bonus-skater"] { top: 330px; left: 6%; width: min(400px, 30%); z-index: 2; }
+  .hud-window[data-window="bonus-langs"] { top: 475px; right: 4%; width: min(580px, 44%); z-index: 1; }
+}
+
+.bonus-title { font-size: clamp(1.55rem, 2.3vw, 1.95rem); color: var(--palette-orange-500); }
+.bonus-copy { font-size: 0.95rem; line-height: 1.58; color: var(--palette-white); }
+
+/* Podium Stats Table inside Draggable Volleyball Stat Card */
+.podium-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.podium-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-4);
+  padding-block: 0.56rem;
+  border-bottom: 1px solid var(--border-subtle);
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.podium-list li:last-child { border-bottom: none; }
+.podium-list strong { color: var(--palette-white); }
+.podium-year {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: #ffd8c2;
+  background: rgba(253, 88, 0, 0.16);
+  border: 1px solid rgba(253, 88, 0, 0.52);
+  padding: 2px 8px;
+  border-radius: 3px;
+  white-space: nowrap;
+}
+
+/* Language Frequency Stats Table inside Draggable Comms Card
+   Equal-width 100% tracks on every row so levels compare cleanly on the exact same scale! */
+.lang-channels {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.lang-row {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.lang-row:last-child { border-bottom: none; padding-bottom: 0; }
+
+.lang-row__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.lang-row__name {
+  font-family: var(--font-family-display);
+  font-weight: 700;
+  font-size: 1.04rem;
+  color: var(--palette-white);
+}
+
+.lang-bar {
+  width: 100%;
+  height: 7px;
+  background: rgba(25, 2, 33, 0.72);
+  border: 1px solid var(--border-signal-dim);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.lang-bar > span {
+  display: block;
+  height: 100%;
+  background: var(--palette-orange-500);
+  box-shadow: var(--glow-orange-soft);
+}
+
+.lang-row__level { font-size: 0.78rem; color: var(--text-caption); text-align: right; }

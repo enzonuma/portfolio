@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Altafid — Caso de estudio | Enzo Núñez</title>
+  <meta name="description" content="Caso de estudio modular de Altafid (Fintech TAMP) por Enzo Núñez: Admin Side, Advisor y Usuario." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inconsolata:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet" />
+
+  <link rel="stylesheet" href="../css/tokens.css" />
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/case-study.css" />
+
+  <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
+</head>
+<body id="top" class="case-page" data-case="altafid">
+  <a href="#caseMain" class="skip-link" data-ci18n="skipLink">Saltar al caso de estudio</a>
+  <div class="scroll-rail" id="scrollRail" aria-hidden="true"></div>
+
+  <!-- TRANSPARENT FIXED HUD HEADER -->
+  <header class="hud-header is-wordmark-always" id="siteHeader">
+    <div class="shell hud-header-inner">
+      <a href="../index.html" class="brand-cluster" aria-label="Enzo Núñez — Volver al Home">
+        <span class="brand-mark">
+          <svg class="brand-mark-frame" viewBox="0 0 46 46" fill="none" aria-hidden="true">
+            <path d="M 3 1 L 34 1 L 45 12 L 45 43 Q 45 45 43 45 L 3 45 Q 1 45 1 43 L 1 3 Q 1 1 3 1 Z" stroke="#FD5800" stroke-width="1.5" fill="rgba(45,3,58,0.65)" />
+            <path d="M 1 11 L 1 3 Q 1 1 3 1 L 11 1" stroke="#FD5800" stroke-width="3" />
+            <path d="M 35 45 L 43 45 Q 45 45 45 43 L 45 35" stroke="#FD5800" stroke-width="3" />
+          </svg>
+          <img src="../assets/logo-marca.svg" alt="Logo Enzo Núñez" width="24" height="26" />
+        </span>
+        <span class="brand-wordmark" aria-hidden="true"><span>enzo</span><span>núñez</span></span>
+      </a>
+
+      <div class="case-header-right">
+        <a href="../index.html#proyectos" class="hud-link case-header-back">
+          <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+          <span data-ci18n="backProjects">proyectos</span>
+        </a>
+
+        <nav class="case-pager tabular" aria-label="Navegación entre proyectos">
+          <a href="los-rios.html" class="case-pager__btn" aria-label="Proyecto anterior: Los Rios Arquitectos">
+            <span class="material-symbols-outlined" aria-hidden="true">chevron_left</span>
+          </a>
+          <span class="case-pager__count">02 / 04</span>
+          <a href="bazhars.html" class="case-pager__btn" aria-label="Siguiente proyecto: Bazhars">
+            <span class="material-symbols-outlined" aria-hidden="true">chevron_right</span>
+          </a>
+        </nav>
+
+        <a href="#contacto" class="btn-hud btn-hud--primary btn-hud--sm case-header-cta">
+          <span data-ci18n="navCta">café pa’ conversar</span>
+          <span class="btn-hud__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2L15 22L11 13L2 9L22 2Z"/></svg>
+          </span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell case-main" id="caseMain">
+    <!-- MONUMENTAL HERO + SPEC LEDGER + REAL EXPERIENCE TAMP BRIEF -->
+    <section class="case-hero">
+      <div class="case-hero-head">
+        <div class="section-crumb" style="margin-bottom: 0;">
+          <span class="section-crumb__pre" data-ci18n="crumbProjectPre">proyecto</span>
+          <span class="section-crumb__sep">//</span>
+          <span class="section-crumb__main tabular" data-ci18n="crumbMain">02 DE 04</span>
+        </div>
+
+        <div class="case-hero-title-row">
+          <h1 class="case-title">Altafid</h1>
+        </div>
+
+        <div class="case-spec-ledger tabular">
+          <div class="case-spec-cell">
+            <span class="case-spec-key" data-ci18n="specType">Tipo</span>
+            <span class="case-spec-val" data-ci18n="typeVal">Fintech diseño</span>
+          </div>
+          <div class="case-spec-cell">
+            <span class="case-spec-key" data-ci18n="specCompany">Compañía</span>
+            <span class="case-spec-val">Altafid</span>
+          </div>
+          <div class="case-spec-cell">
+            <span class="case-spec-key" data-ci18n="specYear">Año</span>
+            <span class="case-spec-val">2023</span>
+          </div>
+          <div class="case-spec-cell case-spec-cell--wide">
+            <span class="case-spec-key" data-ci18n="specFormat">Formato</span>
+            <div class="case-spec-tags">
+              <span class="hud-tag" data-ci18n="formatVal">Modular por rol</span>
+              <span class="hud-tag" data-ci18n="role1">TAMP · 11 módulos</span>
+              <span class="hud-tag hud-tag--dark" data-ci18n="role3">QA Remoto (China)</span>
+              <span class="hud-tag hud-tag--dark" data-ci18n="role4">Liderazgo temporal UX/UI</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Real Context Briefing directly from Enzo's Experience copy -->
+      <div class="case-hero-brief">
+        <div class="case-hero-brief__label">
+          <span class="case-hero-brief__tag tabular" data-ci18n="briefTag">/// CONTEXTO // PLATAFORMA TAMP</span>
+          <h2 class="case-hero-brief__heading" data-ci18n="briefHeading">Gestión de activos de principio a fin</h2>
+        </div>
+        <div class="case-hero-brief__copy">
+          <p data-ci18n="briefP1">Lideré iniciativas de diseño para una plataforma TAMP (gestión de activos) que supera lo tradicional. Trabajé desde la investigación hasta prototipos animados, siempre alineando experiencia de usuario y objetivos de negocio.</p>
+          <p data-ci18n="briefP2">Gestioné el QA con equipos remotos (China) y aporté con conocimientos frontend (HTML/CSS/JS) para mejorar eficiencia. Además, asumí liderazgo temporal del equipo UX/UI, optimizando procesos y comunicación interna.</p>
+        </div>
+      </div>
+
+      <div class="case-hero-media">
+        <img src="../assets/cases/altafid/32.png" alt="Mockup principal de la plataforma fintech Altafid" style="view-transition-name: altafid-hero;" />
+        <span class="case-hero-media__hint" aria-hidden="true">
+          <span class="material-symbols-outlined">zoom_in</span>
+          <span data-ci18n="zoomHint">Ampliar</span>
+        </span>
+      </div>
+    </section>
+
+    <!-- REPLICABLE SPLIT-DOSSIER: 3 STICKY STACKED ROLE FOLDERS | 3 PS1 MODULAR DECKS -->
+    <section class="case-dossier-grid" aria-label="Módulos de Altafid por rol">
+      <!-- LEFT STICKY ROLE FOLDER RAIL -->
+      <aside class="case-folder-rail" aria-label="Roles de la plataforma Altafid">
+        <div class="case-rail-status tabular">
+          <span class="case-rail-status__tag" data-ci18n="railModulesTag">/// MÓDULOS</span>
+          <span id="railStageCounter">01 / 03</span>
+        </div>
+
+        <div class="folder-stack">
+          <!-- Role 01: Admin Side -->
+          <article class="hud-folder case-folder is-active" data-folder-idx="0">
+            <div class="hud-folder__box">
+              <div class="hud-folder__bg" aria-hidden="true"></div>
+              <svg class="hud-folder__svg" aria-hidden="true">
+                <path class="hud-folder__stroke" />
+                <path class="hud-folder__accent" data-accent="tl" />
+                <path class="hud-folder__accent" data-accent="tr" />
+                <path class="hud-folder__accent" data-accent="bl" />
+                <path class="hud-folder__accent" data-accent="br" />
+              </svg>
+              <span class="hud-folder__ear tabular" aria-hidden="true"><span class="hud-folder__slashes">///</span><span>01</span></span>
+              <button type="button" class="hud-folder__trigger" aria-expanded="true">
+                <span class="hud-folder__title" data-ci18n="r1Title">Admin Side</span>
+                <span class="hud-folder__badge tabular" data-ci18n="r1Badge">5 MÓDULOS</span>
+              </button>
+              <div class="hud-folder__collapse">
+                <div class="hud-folder__inner">
+                  <div class="hud-folder__content">
+                    <p class="hud-folder__desc" data-ci18n="r1Desc">Módulos operativos y de gestión financiera para administradores de la plataforma TAMP.</p>
+                    <div class="case-folder__modules">
+                      <button type="button" class="case-folder__module-pill is-active" data-deck="altafid-admin" data-tab="billing" data-chapter="0" aria-pressed="true" data-ci18n="modBilling">Billing center</button>
+                      <button type="button" class="case-folder__module-pill" data-deck="altafid-admin" data-tab="availability" data-chapter="0" aria-pressed="false" data-ci18n="modAvail">Team availability</button>
+                      <button type="button" class="case-folder__module-pill" data-deck="altafid-admin" data-tab="hhctrl" data-chapter="0" aria-pressed="false" data-ci18n="modHhCtrl">Households control</button>
+                      <button type="button" class="case-folder__module-pill" data-deck="altafid-admin" data-tab="portfolio" data-chapter="0" aria-pressed="false" data-ci18n="modPortfolio">Portfolio</button>
+                      <button type="button" class="case-folder__module-pill" data-deck="altafid-admin" data-tab="household" data-chapter="0" aria-pressed="false" data-ci18n="modHousehold">Household</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Role 02: Advisor -->
+          <article class="hud-folder case-folder" data-folder-idx="1">
+            <div class="hud-folder__box">
+              <div class="hud-folder__bg" aria-hidden="true"></div>
+              <svg class="hud-folder__svg" aria-hidden="true">
+                <path class="hud-folder__stroke" />
+                <path class="hud-folder__accent" data-accent="tl" />
+                <path class="hud-folder__accent" data-accent="tr" />
+                <path class="hud-folder__accent" data-accent="bl" />
+                <path class="hud-folder__accent" data-accent="br" />
+              </svg>
+              <span class="hud-folder__ear tabular" aria-hidden="true"><span class="hud-folder__slashes">///</span><span>02</span></span>
+              <button type="button" class="hud-folder__trigger" aria-expanded="false">
+                <span class="hud-folder__title" data-ci18n="r2Title">Advisor</span>
+                <span class="hud-folder__badge tabular" data-ci18n="r2Badge">3 MÓDULOS</span>
+              </button>
+              <div class="hud-folder__collapse">
+                <div class="hud-folder__inner">
+                  <div class="hud-folder__content">
+                    <p class="hud-folder__desc" data-ci18n="r2Desc">Flujos diarios para asesores financieros: acceso, gestión de tareas y agendamiento.</p>
+                    <div class="case-folder__modules">
+                      <button type="button" class="case-folder__module-pill is-active" data-deck="altafid-advisor" data-tab="login" data-chapter="1" aria-pressed="true" data-ci18n="modLogin">Login</button>
+                      <button type="button" class="case-folder__module-pill" data-deck="altafid-advisor" data-tab="task" data-chapter="1" aria-pressed="false" data-ci18n="modTask">Task</button>
+                      <button type="button" class="case-folder__module-pill" data-deck="altafid-advisor" data-tab="appointment" data-chapter="1" aria-pressed="false" data-ci18n="modAppt">Appointment</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Role 03: Usuario -->
+          <article class="hud-folder case-folder" data-folder-idx="2">
+            <div class="hud-folder__box">
+              <div class="hud-folder__bg" aria-hidden="true"></div>
+              <svg class="hud-folder__svg" aria-hidden="true">
+                <path class="hud-folder__stroke" />
+                <path class="hud-folder__accent" data-accent="tl" />
+                <path class="hud-folder__accent" data-accent="tr" />
+                <path class="hud-folder__accent" data-accent="bl" />
+                <path class="hud-folder__accent" data-accent="br" />
+              </svg>
+              <span class="hud-folder__ear tabular" aria-hidden="true"><span class="hud-folder__slashes">///</span><span>03</span></span>
+              <button type="button" class="hud-folder__trigger" aria-expanded="false">
+                <span class="hud-folder__title" data-ci18n="r3Title">Usuario</span>
+                <span class="hud-folder__badge tabular" data-ci18n="r3Badge">3 MÓDULOS</span>
+              </button>
+              <div class="hud-folder__collapse">
+                <div class="hud-folder__inner">
+                  <div class="hud-folder__content">
+                    <p class="hud-folder__desc" data-ci18n="r3Desc">Experiencia final de cliente: configuraciones, perfil de riesgo y dashboard principal.</p>
+                    <div class="case-folder__modules">
+                      <button type="button" class="case-folder__module-pill is-active" data-deck="altafid-user" data-tab="settings" data-chapter="2" aria-pressed="true" data-ci18n="modSettings">Configuraciones</button>
+                      <button type="button" class="case-folder__module-pill" data-deck="altafid-user" data-tab="risk" data-chapter="2" aria-pressed="false" data-ci18n="modRisk">Riesgo y tolerancia</button>
+                      <button type="button" class="case-folder__module-pill" data-deck="altafid-user" data-tab="dashboard" data-chapter="2" aria-pressed="false" data-ci18n="modDash">Dashboard</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </aside>
+
+      <!-- RIGHT SCROLLING MODULAR ROLE DECKS -->
+      <div class="case-chapters">
+        <!-- ROLE 01: ADMIN SIDE (5 MODULES / 19 SCREENS) -->
+        <article class="case-chapter" id="admin-side" data-chapter-idx="0">
+          <div class="case-chapter__head">
+            <span class="case-chapter__kicker tabular"><span>01 /</span><strong data-ci18n="r1Title">Admin Side</strong></span>
+            <span class="hud-tag hud-tag--dark tabular" data-ci18n="r1Badge">5 MÓDULOS</span>
+          </div>
+
+          <div class="case-mobile-dossier">
+            <div class="case-mobile-dossier__bg" aria-hidden="true"></div>
+            <svg class="case-mobile-dossier__svg" aria-hidden="true">
+              <path class="hud-folder__stroke" />
+              <path class="hud-folder__accent" data-accent="tl" />
+              <path class="hud-folder__accent" data-accent="tr" />
+              <path class="hud-folder__accent" data-accent="bl" />
+              <path class="hud-folder__accent" data-accent="br" />
+            </svg>
+            <span class="case-mobile-dossier__ear tabular" aria-hidden="true"><span class="hud-folder__slashes">///</span><span>01</span></span>
+            <div class="case-mobile-dossier__body">
+              <h2 class="case-mobile-dossier__title" data-ci18n="r1Title">Admin Side</h2>
+              <p class="case-mobile-dossier__desc" data-ci18n="r1Desc">Módulos operativos y de gestión financiera para administradores de la plataforma TAMP.</p>
+            </div>
+          </div>
+
+          <div class="case-media-deck" data-media-deck="altafid-admin">
+            <div class="case-media-tabs" role="tablist" aria-label="Módulos Admin Side">
+              <button type="button" class="case-media-tab is-active" role="tab" aria-selected="true" data-tab="billing">
+                <span class="hud-flash-layer" aria-hidden="true"></span>
+                <span data-ci18n="modBilling">Billing center</span>
+                <span class="case-media-tab__count tabular">[05]</span>
+              </button>
+              <button type="button" class="case-media-tab" role="tab" aria-selected="false" data-tab="availability">
+                <span class="hud-flash-layer" aria-hidden="true"></span>
+                <span data-ci18n="modAvail">Team availability</span>
+                <span class="case-media-tab__count tabular">[03]</span>
+              </button>
+              <button type="button" class="case-media-tab" role="tab" aria-selected="false" data-tab="hhctrl">
+                <span class="hud-flash-layer" aria-hidden="true"></span>
+                <span data-ci18n="modHhCtrl">Households control</span>
+                <span class="case-media-tab__count tabular">[03]</span>
+              </button>
+              <button type="button" class="case-media-tab" role="tab" aria-selected="false" data-tab="portfolio">
+                <span class="hud-flash-layer" aria-hidden="true"></span>
+                <span data-ci18n="modPortfolio">Portfolio</span>
+                <span class="case-media-tab__count tabular">[04]</span>
+              </button>
+              <button type="button" class="case-media-tab" role="tab" aria-selected="false" data-tab="household">
+                <span class="hud-flash-layer" aria-hidden="true"></span>
+                <span data-ci18n="modHousehold">Household</span>
+                <span class="case-media-tab__count tabular">[04]</span>
+              </button>
+            </div>
+
+            <!-- 1. Billing center -->
+            <div class="case-media-panel" role="tabpanel" data-panel="billing">
+              <div class="module-meta-bar">
+                <h3 class="module-meta-title" data-ci18n="modBilling">Billing center</h3>
+                <div class="case-spec-tags">
+                  <span class="hud-tag" data-ci18n="tUx">Experiencia de usuario</span>
+                  <span class="hud-tag hud-tag--dark" data-ci18n="tUi">Diseño UI</span>
+                </div>
+              </div>
+              <figure class="screen-figure">
+                <div class="screen-frame"><img src="../assets/cases/altafid/billingcenter1.png" alt="Billing center vista principal 1" loading="lazy" /></div>
+                <figcaption class="screen-caption"><span class="screen-caption__text" data-ci18n="capMain">Vista principal</span><span class="screen-caption__idx tabular">FIG 01</span></figcaption>
+              </figure>
+              <div class="screen-grid screen-grid--2">
+                <figure class="screen-figure">
+                  <div class="screen-frame"><img src="../assets/cases/altafid/billingcenter2.png" alt="Billing center vista principal 2" loading="lazy" /></div>
+                  <figcaption class="screen-caption"><span class="screen-caption__text" data-ci18n="capMainDet">Vista principal — detalle</span><span class="screen-caption__idx tabular">FIG 02</span></figcaption>
+                </figure>
+                <figure class="screen-figure">
+                  <div class="screen-frame"><img src="../assets/cases/altafid/billingcenterbills3.png" alt="Billing center facturación tab" loading="lazy" /></div>
+                  <figcaption class="screen-caption"><span class="screen-caption__text" data-ci18n="capBillTab">Facturación - Tab</span><span class="screen-caption__idx tabular">FIG 03</span></figcaption>
+                </figure>
+                <figure class="screen-figure">
+                  <div class="screen-frame"><img src="../assets/cases/altafid/billingcentercreatebilling31.png" alt="Grupo de facturación proceso de creación" loading="lazy" /></div>
+                  <figcaption class="screen-caption"><span class="screen-caption__text" data-ci18n="capBillCreate">Grupo de facturación - Proceso de creación</span><span class="screen-caption__idx tabular">FIG 04</span></figcaption>
+                </figure>
+                <figure class="screen-figure">
+                  <div class="screen-frame"><img src="../assets/cases/altafid/billingcenterpayouts3.png" alt="Historial de pago tab" loading="lazy" /></div>
+                  <figcaption class="screen-caption"><span class="screen-caption__text" data-ci18n="capPayouts">Historial de pago - Tab</span><span class="screen-caption__idx tabular">FIG 05</span></figcaption>
+                </figure>
+              </div>
+            </div>
+
+            <!-- 2. Team availability management -->
+            <div class="case-media-panel" role="tabpanel" data-panel="availability" hidden>
+              <div class="module-meta-bar">
+                <h3 class="module-meta-title" data-ci18n="modAvailFull">Team availability management</h3>
+                <div class="case-spec-tags">
+                  <span class="hud-tag" data-ci18n="tLead">Líder de diseño</span>
+                  <span class="hud-tag hud-tag--dark" data-ci18n="tUx">Experiencia de usuario</span>
+                  <span class="hud-tag hud-tag--dark" data-ci18n="tUi">Diseño UI</span>
+                  <span class="hud-tag hud-tag--dark" data-ci18n="tMicro">Microinteracciones</span>
+                </div>
+              </div>
+              <div class="screen-grid screen-grid--2">
+                <figure class="screen-figure">
+                  <div class="screen-frame"><img src="../assets/cases/altafid/availability1.png" alt="Team availability vista principal 1" loading="lazy" /></div>
+                  <figcaption class="screen-caption"><span class="screen-caption__text" data-ci18n="capMain">Vista principal</span><span class="screen-caption__idx tabular">FIG 01</span></figcaption>
+                </figure>
+                <figure class="screen-figure">
+                  <div class="screen-frame"><img src="../assets/cases/altafid/availability2.png" alt="Team availability vista principal 2" loading="lazy" /></div>
+                  <figcaption class="screen-caption"><span class="screen-caption__text" data-ci18n="capAvailCfg">Configuración de disponibilidad</span><span class="screen-caption__idx tabular">FIG 02</span></figcaption>
+                </figure>
+              </div>
+              <figure class="screen-figure">
+                <div class="screen-frame"><img src="../assets/cases/altafid/appointment3.png" alt="Flujo de agenda Appointment" loading="lazy" /></div>
+                <figcaption class="screen-caption"><span class="screen-caption__text" data-ci18n="capApptInt">Integración con agenda y horarios</span><span class="screen-caption__idx tabular">FIG 03</span></figcaption>
+              </figure>
+            </div>
+
+            <!-- 3. Households control center -->
+            <div class="case-media-panel" role="tabpanel" data-panel="hhctrl" hidden>
+              <div class="module-meta-bar">
+                <h3 class="module-meta-title" data-ci18n="modHhCtrlFull">Households control center</h3>
+                <div class="case-spec-tags">
+                  <span class="hud-tag" data-ci18n="tLead">Líder de diseño</span>
+                  <span class="hud-tag hud-tag--dark" data-ci18n="tUx">Experiencia de usuario</span>
+                  <span class="hud-tag hud-tag--dark" data-ci18n="tUi">Diseño UI</span>
+                </div>
+              </div>
+              <figure class="screen-figure">
+                <div class="screen-frame"><img src="../assets/cases/altafid/advisorhh1.png" alt="Households control center vista principal" loading="lazy" /></div>
+                <figcaption class="screen-caption"><span class="screen-caption__text" data-ci18n="capMain">Vista principal</span><span class="screen-caption__idx tabular">FIG 01</span></figcaption>
+              </figure>
+              <div class="screen-grid screen-grid--2">
+                <figure class="screen-figure">
+                  <div class="screen-frame"><img src="../assets/cases/altafid/advisorhh3.png" alt="Households control center detalle" loading="lazy" /></div>
+                  <figcaption class="screen-caption"><span class="screen-caption__text" data-ci18n="capHhMgmt">Vista principal — gestión</span><span class="screen-caption__idx tabular">FIG 02</span></figcaption>
+                </figure>
+                <figure class="screen-figure">
+                  <div class="screen-frame"><img src="../assets/cases/altafid/advisorhh4.png" alt="Proceso de cambio de household" loading="lazy" /></div>
+                  <figcaption class="screen-caption"><span class="screen-caption__text" data-ci18n="capHhSwitch">Proceso de cambio de household</span><span class="screen-caption__idx tabular">FIG 03</span></figcaption>
+                </figure>
+              </div>
+            </div>
+
+            <!-- 4. Portfolio -->
+            <div class="case-media-panel" role="tabpanel" data-panel="portfolio" hidden>
+              <div class="module-meta-bar">
+                <h3 class="module-meta-title" data-ci18n="modPortfolio">Portfolio</h3>
+                <div class="case-spec-tags">
+                  <span class="hud-tag" data-ci18n="tLead">Líder de diseño</span>
+                  <span class="hud-tag hud-tag--dark" data-ci18n="tUx">Experiencia de usuario</span>
+                  <span class="hud-tag hud-tag--dark" data-ci18n="tUi">Diseño UI</span>
+                  <span class="hud-tag hud-tag--dark" data-ci18n="tMicro">Microinteracciones</span>
+                </div>
+              </div>
+              <div class="screen-grid screen-grid--2">
+                <figure class="screen-figure">
+                  <div class="screen-frame"><img src="../assets/cases/altafid/portfolioview1.png" alt="Portfolio vista principal 1" loading="lazy" /></div>
+                  <figcaption class="screen-caption"><span class="screen-caption__text" data-ci18n="capMain">Vista principal</span><span class="screen-caption__idx tabular">FIG 01</span></figcaption>
+                </figure>
+                <figure class="screen-figure">
+                  <div class="screen-frame"><img src="../assets/cases/altafid/portfolioview2.png" alt="Portfolio vista principal 2" loading="lazy" /></div>
+                  <figcaption class="screen-caption"><span class="screen-caption__text" data-ci18n="capAssets">Detalle de activos</span><span class="screen-caption__idx tabular">FIG 02</span></figcaption>
+                </figure>
+                <figure class="screen-figure">
+                  <div class="screen-frame"><img src="../assets/cases/altafid/sankeyfundsflowcharts.png" alt="Sankey diagram variations" loading="lazy" /></div>
+                  <figcaption class="screen-caption"><span class="screen-caption__text" data-ci18n="capSankey">Sankey diagram Variations</span><span class="screen-caption__idx tabular">FIG 03</span></figcaption>
+                </figure>
+                <figure class="screen-figure">
+                  <div class="screen-frame"><img src="../assets/cases/altafid/accountmv.png" alt="Account Main View" loading="lazy" /></div>
+                  <figcaption class="screen-caption"><span class="screen-caption__text" data-ci18n="capAccounts">Vista de cuentas</span><span class="screen-caption__idx tabular">FIG 04</span></figcaption>
+                </figure>
+              </div>
+            </div>
+
+            <!-- 5. Household -->
+            <div class="case-media-panel" role="tabpanel" data-panel="household" hidden>
+              <div class="module-meta-bar">
+                <h3 class="module-meta-title" data-ci18n="modHousehold">Household</h3>
+                <div class="case-spec-tags">
+                  <span class="hud-tag" data-ci18n="tUx">Experiencia de usuario</span>
+                  <span class="hud-tag hud-tag--dark" data-ci18n="tUi">Diseño UI</span>
+                </div>
+              </div>
+              <div class="screen-grid screen-grid--2">
+                <figure class="screen-figure">
+                  <div class="screen-frame"><img src="../assets/cases/altafid/household1.png" alt="Household vista principal" loading="lazy" /></div>
+                  <figcaption class="screen-caption"><span class="screen-caption__text" data-ci18n="capMain">Vista principal</span><span class="screen-caption__idx tabular">FIG 01</span></figcaption>
+                </figure>
+                <figure class="screen-figure">
+                  <div class="screen-frame"><img src="../assets/cases/altafid/householdaccount6.png" alt="Household sección cuentas" loading="lazy" /></div>
+                  <figcaption class="screen-caption"><span class="screen-caption__text" data-ci18n="capSecAcc">Sección cuentas</span><span class="screen-caption__idx tabular">FIG 02</span></figcaption>
+                </figure>
+                <figure class="screen-figure">
+                  <div class="screen-frame"><img src="../assets/cases/altafid/householdadvisor9.png" alt="Household sección advisors" loading="lazy" /></div>
+                  <figcaption class="screen-caption"><span class="screen-caption__text" data-ci18n="capSecAdv">Sección advisors</span><span class="screen-caption__idx tabular">FIG 03</span></figcaption>
+                </figure>
+                <figure class="screen-figure">
+                  <div class="screen-frame"><img src="../assets/cases/altafid/householdclient3.png" alt="Household sección clientes" loading="lazy" /></div>
+                  <figcaption class="screen-caption"><span class="screen-caption__text" data-ci18n="capSecCli">Sección clientes</span><span class="screen-caption__idx tabular">FIG 04</span></figcaption>
+                </figure>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- ROLE 02: ADVISOR (3 MODULES / 6 SCREENS) -->
+        <article class="case-chapter" id="advisor" data-chapter-idx="1">
+          <div class="case-chapter__head">
+            <span class="case-chapter__kicker tabular"><span>02 /</span><strong data-ci18n="r2Title">Advisor</strong></span>
+            <span class="hud-tag hud-tag--dark tabular" data-ci18n="r2Badge">3 MÓDULOS</span>
+          </div>
+
+          <div class="case-mobile-dossier">
+            <div class="case-mobile-dossier__bg" aria-hidden="true"></div>
+            <svg class="case-mobile-dossier__svg" aria-hidden="true">
+              <path class="hud-folder__stroke" />
+              <path class="hud-folder__accent" data-accent="tl" />
+              <path class="hud-folder__accent" data-accent="tr" />
+              <path class="hud-folder__accent" data-accent="bl" />
+              <path class="hud-folder__accent" data-accent="br" />
+            </svg>
+            <span class="case-mobile-dossier__ear tabular" aria-hidden="true"><span class="hud-folder__slashes">///</span><span>02</span></span>
+            <div class="case-mobile-dossier__body">
+              <h2 class="case-mobile-dossier__title" data-ci18n="r2Title">Advisor</h2>
+              <p class="case-mobile-dossier__desc" data-ci18n="r2Desc">Flujos diarios para asesores financieros: acceso, gestión de tareas y agendamiento.</p>
+            </div>
+          </div>
+
+          <div class="case-media-deck" data-media-deck="altafid-advisor">
+            <div class="case-media-tabs" role="tablist" aria-label="Módulos Advisor">
+              <button type="button" class="case-media-tab is-active" role="tab" aria-selected="true" data-tab="login">
+                <span class="hud-flash-layer" aria-hidden="true"></span>
+                <span data-ci18n="modLogin">Login</span>
+                <span class="case-media-tab__count tabular">[02]</span>
+              </button>
+              <button type="button" class="case-media-tab" role="tab" aria-selected="false" data-tab="task">
+                <span class="hud-flash-layer" aria-hidden="true"></span>
+                <span data-ci18n="modTask">Task</span>
+                <span class="case-media-tab__count tabular">[02]</span>
+              </button>
+              <button type="button" class="case-media-tab" role="tab" aria-selected="false" data-tab="appointment">
+                <span class="hud-flash-layer" aria-hidden="true"></span>
+                <span data-ci18n="modAppt">Appointment</span>
+                <span class="case-media-tab__count tabular">[02]</span>
+              </button>
+            </div>
+
+            <!-- 1. Login -->
+            <div class="case-media-panel" role="tabpanel" data-panel="login">
+              <div class="module-meta-bar">
+                <h3 class="module-meta-title" data-ci18n="modLogin">Login</h3>
+                <div class="case-spec-tags">
+                  <span class="hud-tag" data-ci18n="tUx">Experiencia de usuario</span>
+                  <span class="hud-tag hud-tag--dark" data-ci18n="tUi">Diseño UI</span>
+                </div>
+              </div>
+              <div class="screen-grid screen-grid--2">
+                <figure class="screen-figure">
+                  <div class="screen-frame"><img src="../assets/cases/altafid/login1.png" alt="Advisor Login vista principal" loading="lazy" /></div>
+                  <figcaption class="screen-caption"><span class="screen-caption__text" data-ci18n="capMain">Vista principal</span><span class="screen-caption__idx tabular">FIG 01</span></figcaption>
+                </figure>
+                <figure class="screen-figure">
+                  <div class="screen-frame"><img src="../assets/cases/altafid/login2.png" alt="Advisor Login flow" loading="lazy" /></div>
+                  <figcaption class="screen-caption"><span class="screen-caption__text" data-ci18n="capFlow">Flow</span><span class="screen-caption__idx tabular">FIG 02</span></figcaption>
+                </figure>
+              </div>
+            </div>
+
+            <!-- 2. Task -->
+            <div class="case-media-panel" role="tabpanel" data-panel="task" hidden>
+              <div class="module-meta-bar">
+                <h3 class="module-meta-title" data-ci18n="modTask">Task</h3>
+                <div class="case-spec-tags">
+                  <span class="hud-tag" data-ci18n="tLead">Líder de diseño</span>
+                  <span class="hud-tag hud-tag--dark" data-ci18n="tUx">Experiencia de usuario</span>
+                  <span class="hud-tag hud-tag--dark" data-ci18n="tUi">Diseño UI</span>
+                  <span class="hud-tag hud-tag--dark" data-ci18n="tMicro">Microinteracciones</span>
+                </div>
+              </div>
+              <div class="screen-grid screen-grid--2">
+                <figure class="screen-figure">
+                  <div class="screen-frame"><img src="../assets/cases/altafid/task1.png" alt="Task vista principal 1" loading="lazy" /></div>
+                  <figcaption class="screen-caption"><span class="screen-caption__text" data-ci18n="capMain">Vista principal</span><span class="screen-caption__idx tabular">FIG 01</span></figcaption>
+                </figure>
+                <figure class="screen-figure">
+                  <div class="screen-frame"><img src="../assets/cases/altafid/task2.png" alt="Task vista principal 2" loading="lazy" /></div>
+                  <figcaption class="screen-caption"><span class="screen-caption__text" data-ci18n="capTaskDet">Detalle de tarea</span><span class="screen-caption__idx tabular">FIG 02</span></figcaption>
+                </figure>
+              </div>
+            </div>
+
+            <!-- 3. Appointment -->
+            <div class="case-media-panel" role="tabpanel" data-panel="appointment" hidden>
+              <div class="module-meta-bar">
+                <h3 class="module-meta-title" data-ci18n="modAppt">Appointment</h3>
+                <div class="case-spec-tags">
+                  <span class="hud-tag" data-ci18n="tLead">Líder de diseño</span>
+                  <span class="hud-tag hud-tag--dark" data-ci18n="tUx">Experiencia de usuario</span>
+                  <span class="hud-tag hud-tag--dark" data-ci18n="tUi">Diseño UI</span>
+                  <span class="hud-tag hud-tag--dark" data-ci18n="tMicro">Microinteracciones</span>
+                </div>
+              </div>
+              <div class="screen-grid screen-grid--2">
+                <figure class="screen-figure">
+                  <div class="screen-frame"><img src="../assets/cases/altafid/appointment11.png" alt="Appointment vista principal 1" loading="lazy" /></div>
+                  <figcaption class="screen-caption"><span class="screen-caption__text" data-ci18n="capMain">Vista principal</span><span class="screen-caption__idx tabular">FIG 01</span></figcaption>
+                </figure>
+                <figure class="screen-figure">
+                  <div class="screen-frame"><img src="../assets/cases/altafid/appointment2.png" alt="Appointment vista principal 2" loading="lazy" /></div>
+                  <figcaption class="screen-caption"><span class="screen-caption__text" data-ci18n="capApptConf">Flujo de confirmación</span><span class="screen-caption__idx tabular">FIG 02</span></figcaption>
+                </figure>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- ROLE 03: USUARIO (3 MODULES / 6 SCREENS) -->
+        <article class="case-chapter" id="usuario" data-chapter-idx="2">
+          <div class="case-chapter__head">
+            <span class="case-chapter__kicker tabular"><span>03 /</span><strong data-ci18n="r3Title">Usuario</strong></span>
+            <span class="hud-tag hud-tag--dark tabular" data-ci18n="r3Badge">3 MÓDULOS</span>
+          </div>
+
+          <div class="case-mobile-dossier">
+            <div class="case-mobile-dossier__bg" aria-hidden="true"></div>
+            <svg class="case-mobile-dossier__svg" aria-hidden="true">
+              <path class="hud-folder__stroke" />
+              <path class="hud-folder__accent" data-accent="tl" />
+              <path class="hud-folder__accent" data-accent="tr" />
+              <path class="hud-folder__accent" data-accent="bl" />
+              <path class="hud-folder__accent" data-accent="br" />
+            </svg>
+            <span class="case-mobile-dossier__ear tabular" aria-hidden="true"><span class="hud-folder__slashes">///</span><span>03</span></span>
+            <div class="case-mobile-dossier__body">
+              <h2 class="case-mobile-dossier__title" data-ci18n="r3Title">Usuario</h2>
+              <p class="case-mobile-dossier__desc" data-ci18n="r3Desc">Experiencia final de cliente: configuraciones, perfil de riesgo y dashboard principal.</p>
+            </div>
+          </div>
+
+          <div class="case-media-deck" data-media-deck="altafid-user">
+            <div class="case-media-tabs" role="tablist" aria-label="Módulos Usuario">
+              <button type="button" class="case-media-tab is-active" role="tab" aria-selected="true" data-tab="settings">
+                <span class="hud-flash-layer" aria-hidden="true"></span>
+                <span data-ci18n="modSettings">Configuraciones</span>
+                <span class="case-media-tab__count tabular">[02]</span>
+              </button>
+              <button type="button" class="case-media-tab" role="tab" aria-selected="false" data-tab="risk">
+                <span class="hud-flash-layer" aria-hidden="true"></span>
+                <span data-ci18n="modRisk">Riesgo y tolerancia</span>
+                <span class="case-media-tab__count tabular">[03]</span>
+              </button>
+              <button type="button" class="case-media-tab" role="tab" aria-selected="false" data-tab="dashboard">
+                <span class="hud-flash-layer" aria-hidden="true"></span>
+                <span data-ci18n="modDash">Dashboard</span>
+                <span class="case-media-tab__count tabular">[01]</span>
+              </button>
+            </div>
+
+            <!-- 1. Configuraciones -->
+            <div class="case-media-panel" role="tabpanel" data-panel="settings">
+              <div class="module-meta-bar">
+                <h3 class="module-meta-title" data-ci18n="modSettings">Configuraciones</h3>
+                <div class="case-spec-tags">
+                  <span class="hud-tag" data-ci18n="tUx">Experiencia de usuario</span>
+                  <span class="hud-tag hud-tag--dark" data-ci18n="tMicro">Microinteracciones</span>
+                </div>
+              </div>
+              <div class="screen-grid screen-grid--2">
+                <figure class="screen-figure">
+                  <div class="screen-frame"><img src="../assets/cases/altafid/usersettings1.png" alt="Configuraciones vista principal 1" loading="lazy" /></div>
+                  <figcaption class="screen-caption"><span class="screen-caption__text" data-ci18n="capMain">Vista principal</span><span class="screen-caption__idx tabular">FIG 01</span></figcaption>
+                </figure>
+                <figure class="screen-figure">
+                  <div class="screen-frame"><img src="../assets/cases/altafid/usersettings2.png" alt="Configuraciones vista principal 2" loading="lazy" /></div>
+                  <figcaption class="screen-caption"><span class="screen-caption__text" data-ci18n="capUserPref">Preferencias de usuario</span><span class="screen-caption__idx tabular">FIG 02</span></figcaption>
+                </figure>
+              </div>
+            </div>
+
+            <!-- 2. Cuestionario de riesgo y tolerancia -->
+            <div class="case-media-panel" role="tabpanel" data-panel="risk" hidden>
+              <div class="module-meta-bar">
+                <h3 class="module-meta-title" data-ci18n="modRiskFull">Cuestionario de riesgo y tolerancia</h3>
+                <div class="case-spec-tags">
+                  <span class="hud-tag" data-ci18n="tUx">Experiencia de usuario</span>
+                </div>
+              </div>
+              <div class="screen-grid screen-grid--3">
+                <figure class="screen-figure">
+                  <div class="screen-frame"><img src="../assets/cases/altafid/mvrisktolerance1.png" alt="Cuestionario vista principal" loading="lazy" /></div>
+                  <figcaption class="screen-caption"><span class="screen-caption__text" data-ci18n="capMain">Vista principal</span><span class="screen-caption__idx tabular">FIG 01</span></figcaption>
+                </figure>
+                <figure class="screen-figure">
+                  <div class="screen-frame"><img src="../assets/cases/altafid/risktolerance1.png" alt="Cuestionario de tolerancia" loading="lazy" /></div>
+                  <figcaption class="screen-caption"><span class="screen-caption__text" data-ci18n="capTolQuiz">Cuestionario de tolerancia</span><span class="screen-caption__idx tabular">FIG 02</span></figcaption>
+                </figure>
+                <figure class="screen-figure">
+                  <div class="screen-frame"><img src="../assets/cases/altafid/risktolerance7.png" alt="Cuestionario de riesgo" loading="lazy" /></div>
+                  <figcaption class="screen-caption"><span class="screen-caption__text" data-ci18n="capRiskQuiz">Cuestionario de riesgo</span><span class="screen-caption__idx tabular">FIG 03</span></figcaption>
+                </figure>
+              </div>
+            </div>
+
+            <!-- 3. Dashboard -->
+            <div class="case-media-panel" role="tabpanel" data-panel="dashboard" hidden>
+              <div class="module-meta-bar">
+                <h3 class="module-meta-title" data-ci18n="modDash">Dashboard</h3>
+                <div class="case-spec-tags">
+                  <span class="hud-tag" data-ci18n="tUi">Diseño UI</span>
+                </div>
+              </div>
+              <figure class="screen-figure">
+                <div class="screen-frame"><img src="../assets/cases/altafid/dashboard501.png" alt="Dashboard principal usuario Altafid" loading="lazy" /></div>
+                <figcaption class="screen-caption"><span class="screen-caption__text" data-ci18n="capMain">Vista principal</span><span class="screen-caption__idx tabular">FIG 01</span></figcaption>
+              </figure>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- NEXT / PREV MISSION BAR -->
+    <nav class="next-case-bar" aria-label="Navegación de casos">
+      <a href="los-rios.html" class="btn-hud btn-hud--secondary">
+        <span data-ci18n="prevLink">← Los Rios Arquitectos</span>
+      </a>
+      <a href="bazhars.html" class="btn-hud btn-hud--secondary">
+        <span data-ci18n="nextLink">Siguiente: Bazhars</span>
+        <span class="btn-hud__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
+        </span>
+      </a>
+    </nav>
+
+    <!-- BRUTALIST HUD FOOTER -->
+    <footer class="hud-footer" id="contacto">
+      <div class="footer-top-bar">
+        <div class="section-crumb">
+          <span class="section-crumb__pre" data-ci18n="crumbFooterPre">café pa’</span>
+          <span class="section-crumb__sep">//</span>
+          <span class="section-crumb__main" data-ci18n="crumbFooterMain">CONVERSAR</span>
+        </div>
+
+        <button type="button" class="footer-up-min" id="backToTop" aria-label="Volver arriba">
+          <span data-ci18n="footerUp">arriba</span>
+          <span class="material-symbols-outlined" aria-hidden="true">arrow_upward</span>
+        </button>
+      </div>
+
+      <h2 class="footer-monument" data-ci18n="footerMonument">Conversemos!</h2>
+
+      <div class="footer-brutal-row">
+        <p class="footer-lead" data-ci18n="footerLead">Si te gustó mi trabajo y/o perfil, cuéntame qué desafío tiene tu producto o equipo y veamos cómo resolverlo juntos.</p>
+
+        <div class="footer-social">
+          <a href="mailto:enzo.nmateluna@gmail.com" class="btn-hud btn-hud--primary">
+            <span>enzo.nmateluna@gmail.com</span>
+            <span class="btn-hud__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2L15 22L11 13L2 9L22 2Z"/></svg>
+            </span>
+          </a>
+
+          <a href="https://www.linkedin.com/in/enzo-nu%C3%B1ez-mateluna-5896a3136/" target="_blank" rel="noopener noreferrer" class="btn-hud btn-hud--secondary">
+            <span>LinkedIn</span>
+            <span class="btn-hud__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+            </span>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-bottom tabular">
+        <span>ENZO NÚÑEZ // PRODUCT DESIGNER &amp; UX STRATEGIST</span>
+        <span>SYS // CASE_02_END</span>
+      </div>
+    </footer>
+  </main>
+
+  <!-- UPGRADED HUD LIGHTBOX -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Vista ampliada de pantalla" hidden>
+    <div class="lightbox-topbar">
+      <span class="lightbox-counter tabular" id="lightboxCounter">FIG 01 / 01</span>
+      <button type="button" class="lightbox-close" id="lightboxClose">
+        <span data-ci18n="lightboxClose">Cerrar</span>
+        <span class="material-symbols-outlined" aria-hidden="true">close</span>
+      </button>
+    </div>
+    <div class="lightbox-stage">
+      <button type="button" class="lightbox-nav lightbox-nav--prev" id="lightboxPrev" aria-label="Imagen anterior">
+        <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+      </button>
+      <img id="lightboxImg" src="" alt="" />
+      <button type="button" class="lightbox-nav lightbox-nav--next" id="lightboxNext" aria-label="Imagen siguiente">
+        <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+      </button>
+    </div>
+    <p class="lightbox-caption" id="lightboxCap"></p>
+  </div>
+
+  <!-- FLOATING HUD SYSTEM DOCK -->
+  <aside class="hud-sys-dock" id="sysDock" aria-label="Controles de idioma y accesibilidad">
+    <div class="hud-sys-panel" id="sysDockPanel" data-collapsed="true">
+      <span class="hud-sys-tag" aria-hidden="true">SYS //</span>
+      <div class="hud-sys-group" role="group" aria-label="Idioma / Language">
+        <button type="button" class="hud-sys-btn" data-lang-set="es" aria-pressed="true">ES</button>
+        <button type="button" class="hud-sys-btn" data-lang-set="en" aria-pressed="false">EN</button>
+      </div>
+      <span class="hud-sys-sep" aria-hidden="true"></span>
+      <button type="button" class="hud-sys-btn" data-contrast-toggle aria-pressed="false">
+        <span class="material-symbols-outlined" aria-hidden="true">contrast</span>
+        <span data-ci18n="sysContrastShort">Contraste</span>
+      </button>
+    </div>
+
+    <button type="button" class="hud-sys-fab" id="sysDockFab" aria-expanded="false" aria-controls="sysDockPanel" aria-label="Abrir opciones de idioma y alto contraste">
+      <span class="material-symbols-outlined" aria-hidden="true">tune</span>
+    </button>
+  </aside>
+
+  <script type="module" src="../js/case-study.js"></script>
+</body>
+</html>

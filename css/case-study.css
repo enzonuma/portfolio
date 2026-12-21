@@ -1,0 +1,1427 @@
+/* ==========================================================================
+   V5.0 CASE STUDY SYSTEM — Retro PS1 / Y2K Game UI Tactical Dossier
+   - Full-width brutalist grid (40px desktop margins) matching Home v4.6
+   - Monumental Hero + 4-Column Hairline HUD Spec Ledger (Eqvista / Hamish)
+   - Sticky Interlocking Continuous-SVG HUD Folder Rail (34% / 66% split)
+   - High-impact Editorial Signals, Voice-of-User Terminals & Giant Stats
+   - PS1 Arcade Media Switcher Tabs (DESKTOP | MOBILE | UI KIT & Altafid Roles)
+   - Upgraded HUD Lightbox (Prev/Next + Counter + Keyboard)
+   - Full Soft 95% B&W High-Contrast Support (#0D0D0D + #F4F1EA)
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   CASE HEADER MISSION PAGER (Transparent fixed HUD header matching Home v4.6)
+   -------------------------------------------------------------------------- */
+.case-header-right {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.65rem, 1.8vw, 1.5rem);
+}
+
+.case-pager {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border: 1px solid var(--border-signal-dim);
+  border-radius: 4px;
+  background: rgba(25, 2, 33, 0.72);
+  backdrop-filter: blur(8px);
+  font-family: var(--font-family-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--palette-neutral-200);
+}
+
+/* Mobile frosted backdrop on Case Studies ONLY so scrolled /// 02 ears never collide under wordmark */
+@media (max-width: 959px) {
+  .case-page .hud-header {
+    background: rgba(34, 2, 44, 0.82);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(253, 88, 0, 0.24);
+  }
+
+  html[data-theme="high-contrast"] .case-page .hud-header {
+    background: rgba(13, 13, 13, 0.92);
+    border-bottom-color: rgba(244, 241, 234, 0.35);
+  }
+}
+
+.case-pager__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 3px;
+  color: var(--palette-orange-500);
+  text-decoration: none;
+  transition: background-color var(--duration-fast) ease, color var(--duration-fast) ease;
+}
+
+@media (min-width: 960px) {
+  .case-pager__btn {
+    width: 28px;
+    height: 28px;
+  }
+}
+
+.case-pager__btn:hover {
+  background: rgba(253, 88, 0, 0.22);
+  color: var(--palette-white);
+}
+
+.case-pager__btn .material-symbols-outlined {
+  font-size: 18px;
+}
+
+.case-pager__count {
+  padding-inline: 4px;
+  color: var(--palette-white);
+  white-space: nowrap;
+}
+
+.case-header-cta {
+  display: none;
+}
+
+@media (min-width: 960px) {
+  .case-header-cta {
+    display: inline-flex;
+  }
+}
+
+.case-header-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--border-signal-dim);
+  border-radius: 4px;
+  background: rgba(25, 2, 33, 0.76);
+  backdrop-filter: blur(8px);
+  font-size: 0.86rem;
+  transition: border-color var(--duration-fast) ease, background-color var(--duration-fast) ease, text-shadow var(--duration-btn) ease;
+}
+
+.case-header-back:hover {
+  border-color: var(--palette-orange-500);
+  background: rgba(34, 2, 44, 0.9);
+}
+
+@media (max-width: 520px) {
+  .case-header-back {
+    padding: 0 9px;
+  }
+  .case-header-back span:not(.material-symbols-outlined) {
+    display: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   CASE HERO — Monumental Display Title + 4-Col Hairline HUD Spec Ledger
+   -------------------------------------------------------------------------- */
+.case-main {
+  padding-top: calc(var(--header-height) + clamp(2rem, 4.5vh, 3.75rem));
+}
+
+.case-hero {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.75rem, 3.5vw, 3rem);
+  padding-bottom: clamp(3.5rem, 6.5vw, 5.5rem);
+}
+
+.case-hero-head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.case-hero-title-row {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-5);
+}
+
+@media (min-width: 960px) {
+  .case-hero-title-row {
+    flex-direction: row;
+    align-items: flex-end;
+  }
+}
+
+.case-title {
+  font-family: var(--font-family-display);
+  font-weight: 700;
+  font-size: clamp(2.75rem, 6.8vw, 6.6rem);
+  line-height: 0.91;
+  letter-spacing: -0.03em;
+  color: var(--palette-orange-500);
+  text-shadow: 0 4px 28px rgba(25, 2, 33, 0.42);
+  max-width: 14ch;
+}
+
+.case-proto-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  flex-shrink: 0;
+}
+
+/* 4-Column Hairline HUD Spec Ledger (Eqvista / Game Briefing inspired) */
+.case-spec-ledger {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 1.5px solid var(--palette-orange-500);
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+@media (min-width: 960px) {
+  .case-spec-ledger {
+    grid-template-columns: 0.95fr 0.95fr 0.55fr 1.85fr;
+  }
+}
+
+.case-spec-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: clamp(0.95rem, 1.5vw, 1.35rem) var(--space-4) clamp(0.95rem, 1.5vw, 1.35rem) 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+@media (min-width: 960px) {
+  .case-spec-cell {
+    border-bottom: none;
+    border-right: 1px solid var(--border-subtle);
+    padding: clamp(1rem, 1.6vw, 1.4rem) clamp(1rem, 1.8vw, 1.6rem);
+  }
+  .case-spec-cell:first-child {
+    padding-left: 0;
+  }
+  .case-spec-cell:last-child {
+    border-right: none;
+    padding-right: 0;
+  }
+}
+
+.case-spec-cell--wide {
+  grid-column: 1 / -1;
+  border-bottom: none;
+}
+
+@media (min-width: 960px) {
+  .case-spec-cell--wide {
+    grid-column: auto;
+  }
+}
+
+.case-spec-key {
+  font-family: var(--font-family-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #ffd8c2;
+}
+
+.case-spec-val {
+  font-family: var(--font-family-display);
+  font-weight: 600;
+  font-size: clamp(1rem, 1.35vw, 1.25rem);
+  line-height: 1.2;
+  color: var(--palette-white);
+}
+
+.case-spec-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* Concise Altafid Real-Experience Briefing Strip */
+.case-hero-brief {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-5);
+  padding: clamp(1.25rem, 2.2vw, 1.85rem);
+  border: 1px solid var(--border-signal-dim);
+  border-left: 3px solid var(--palette-orange-500);
+  border-radius: 4px;
+  background-color: rgba(44, 3, 56, 0.62);
+  background-image: url("../assets/duo-noise.png");
+  background-size: 160px 160px;
+}
+
+@media (min-width: 960px) {
+  .case-hero-brief {
+    grid-template-columns: 0.34fr 0.66fr;
+    align-items: start;
+    gap: clamp(1.5rem, 3vw, 3rem);
+  }
+}
+
+.case-hero-brief__label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.case-hero-brief__tag {
+  font-family: var(--font-family-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #ffd8c2;
+}
+
+.case-hero-brief__heading {
+  font-family: var(--font-family-display);
+  font-weight: 700;
+  font-size: clamp(1.25rem, 1.8vw, 1.55rem);
+  line-height: 1.15;
+  color: var(--palette-white);
+}
+
+.case-hero-brief__copy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  font-size: clamp(0.95rem, 1.1vw, 1.05rem);
+  line-height: 1.6;
+  color: var(--palette-neutral-200);
+  max-width: 68ch;
+}
+
+/* Full-Width Hero Showcase Plate */
+.case-hero-media {
+  position: relative;
+  border: 1.5px solid var(--palette-orange-500);
+  border-radius: var(--radius-md);
+  background: var(--case-frame-bg);
+  padding: clamp(0.75rem, 1.8vw, 1.5rem);
+  overflow: hidden;
+  box-shadow: var(--glow-orange-soft), var(--shadow-heap-raw);
+  cursor: zoom-in;
+  transition: box-shadow var(--duration-btn) var(--ease-quick), border-color var(--duration-btn) ease;
+}
+
+.case-hero-media:hover {
+  box-shadow: var(--glow-orange-strong), var(--shadow-heap-raw);
+}
+
+.case-hero-media::before,
+.case-hero-media::after {
+  content: "";
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.case-hero-media::before {
+  top: 0;
+  left: 0;
+  border-top: 3px solid var(--palette-orange-500);
+  border-left: 3px solid var(--palette-orange-500);
+}
+
+.case-hero-media::after {
+  bottom: 0;
+  right: 0;
+  border-bottom: 3px solid var(--palette-orange-500);
+  border-right: 3px solid var(--palette-orange-500);
+}
+
+.case-hero-media img {
+  width: 100%;
+  max-height: 70svh;
+  object-fit: contain;
+  border-radius: var(--radius-sm);
+  margin-inline: auto;
+}
+
+.case-hero-media__hint {
+  position: absolute;
+  right: 16px;
+  bottom: 14px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 3px;
+  background: rgba(25, 2, 33, 0.82);
+  border: 1px solid var(--border-signal-dim);
+  font-family: var(--font-family-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--palette-neutral-200);
+  pointer-events: none;
+}
+
+.case-hero-media__hint .material-symbols-outlined {
+  font-size: 15px;
+  color: var(--palette-orange-500);
+}
+
+/* --------------------------------------------------------------------------
+   CORE REPLICABLE SPLIT-DOSSIER LAYOUT (34% Sticky Stacked Folders | 66% Canvas)
+   -------------------------------------------------------------------------- */
+.case-dossier-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(3rem, 6vw, 5.5rem);
+  padding-top: clamp(2rem, 4vw, 3.5rem);
+  border-top: 1px solid var(--border-hairline);
+  align-items: start;
+}
+
+@media (min-width: 960px) {
+  .case-dossier-grid {
+    grid-template-columns: minmax(380px, 0.34fr) 0.66fr;
+    gap: clamp(2.5rem, 4.8vw, 5.5rem);
+  }
+}
+
+/* Left Sticky HUD Folder Rail (Desktop only — Mobile uses inline chapter dossiers) */
+.case-folder-rail {
+  display: none;
+}
+
+@media (min-width: 960px) {
+  .case-folder-rail {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    position: sticky;
+    top: calc(var(--header-height) + 1.15rem);
+    max-height: calc(100svh - var(--header-height) - 2rem);
+  }
+}
+
+.case-rail-status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  font-family: var(--font-family-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--palette-neutral-200);
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.case-rail-status__tag {
+  color: #ffd8c2;
+}
+
+/* Exact Interlocking Continuous-SVG HUD Folder Stack (Twin of Home v4.6!) */
+.folder-stack {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  z-index: 4;
+}
+
+.hud-folder {
+  position: relative;
+  margin-top: -24px;
+  transition: z-index 0s;
+}
+
+.hud-folder:first-child {
+  margin-top: 0;
+}
+
+.hud-folder.is-active {
+  z-index: 6;
+}
+
+.hud-folder__box {
+  position: relative;
+  padding-top: 24px;
+  isolation: isolate;
+}
+
+.hud-folder__bg {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background-color: transparent;
+  clip-path: polygon(
+    0% 0%,
+    100px 0%,
+    118px 24px,
+    100% 24px,
+    100% 100%,
+    118px 100%,
+    100px calc(100% - 24px),
+    0% calc(100% - 24px)
+  );
+  transition: background-color var(--duration-project) var(--ease-gentle), opacity var(--duration-project) var(--ease-gentle);
+  opacity: 0;
+}
+
+.hud-folder.is-active .hud-folder__bg {
+  background-color: rgba(88, 5, 110, 0.74);
+  background-image: url("../assets/duo-noise.png");
+  background-size: 160px 160px;
+  opacity: 1;
+}
+
+.hud-folder__svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.hud-folder__stroke {
+  fill: rgba(40, 2, 52, 0.18);
+  stroke: rgba(253, 88, 0, 0.44);
+  stroke-width: 1.25;
+  transition: stroke var(--duration-project) var(--ease-gentle), stroke-width var(--duration-project) ease, fill var(--duration-project) ease;
+}
+
+.hud-folder.is-active .hud-folder__stroke {
+  fill: transparent;
+  stroke: #fd5800;
+  stroke-width: 1.75;
+  filter: drop-shadow(0 0 8px rgba(253, 88, 0, 0.88));
+}
+
+.hud-folder__accent {
+  fill: none;
+  stroke: #fd5800;
+  stroke-width: 3.5;
+  stroke-linecap: square;
+  opacity: 0;
+  filter: drop-shadow(0 0 9px rgba(253, 88, 0, 1));
+  transition: opacity var(--duration-project) var(--ease-gentle);
+}
+
+.hud-folder.is-active .hud-folder__accent {
+  opacity: 1;
+}
+
+.hud-folder__ear {
+  position: absolute;
+  top: 4px;
+  left: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-family-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: rgba(255, 224, 208, 0.72);
+  pointer-events: none;
+  transition: color var(--duration-project) var(--ease-gentle);
+}
+
+.hud-folder__slashes {
+  color: rgba(253, 148, 92, 0.68);
+  letter-spacing: 0.14em;
+}
+
+.hud-folder.is-active .hud-folder__ear,
+.hud-folder.is-active .hud-folder__slashes {
+  color: var(--palette-white);
+}
+
+.hud-folder__trigger {
+  width: 100%;
+  text-align: left;
+  padding: 13px 18px 18px 130px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  transition: padding var(--duration-project) var(--ease-gentle);
+}
+
+.hud-folder.is-active .hud-folder__trigger {
+  padding: 1.2rem 1.5rem 0.5rem 1.7rem;
+}
+
+.hud-folder__title {
+  font-family: var(--font-family-display);
+  font-weight: 500;
+  font-size: 1.24rem;
+  line-height: 1.06;
+  color: rgba(255, 214, 198, 0.60);
+  transition: color var(--duration-project) var(--ease-gentle), font-size var(--duration-project) var(--ease-gentle);
+}
+
+.hud-folder:hover:not(.is-active) .hud-folder__title {
+  color: rgba(255, 240, 232, 0.90);
+}
+
+.hud-folder.is-active .hud-folder__title {
+  font-weight: 700;
+  font-size: clamp(1.55rem, 2.05vw, 2.05rem);
+  color: var(--palette-orange-500);
+}
+
+.hud-folder__badge {
+  font-family: var(--font-family-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: rgba(255, 224, 208, 0.68);
+  flex-shrink: 0;
+  transition: color var(--duration-project) ease;
+}
+
+.hud-folder.is-active .hud-folder__badge {
+  color: var(--palette-neutral-200);
+}
+
+.hud-folder__collapse {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--duration-project) var(--ease-gentle);
+}
+
+.hud-folder.is-active .hud-folder__collapse {
+  grid-template-rows: 1fr;
+}
+
+.hud-folder__inner {
+  overflow: hidden;
+  min-height: 0;
+}
+
+.hud-folder__content {
+  padding: 0.25rem 1.5rem 2.85rem 1.7rem;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  opacity: 0;
+  transition: opacity 420ms ease 140ms;
+}
+
+.hud-folder.is-active .hud-folder__content {
+  opacity: 1;
+}
+
+.hud-folder__desc {
+  font-family: var(--font-family-mono);
+  font-size: 0.92rem;
+  line-height: 1.54;
+  color: var(--palette-white);
+}
+
+.hud-folder__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* Altafid quick-jump sub-module pills inside active left folder */
+.case-folder__modules {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-top: 4px;
+}
+
+.case-folder__module-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 9px;
+  border-radius: 3px;
+  border: 1px solid var(--border-signal-dim);
+  background: rgba(25, 2, 33, 0.65);
+  font-family: var(--font-family-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--palette-neutral-200);
+  transition: background-color var(--duration-fast) ease, color var(--duration-fast) ease, border-color var(--duration-fast) ease;
+}
+
+.case-folder__module-pill:hover {
+  border-color: var(--palette-orange-500);
+  color: var(--palette-white);
+}
+
+.case-folder__module-pill.is-active {
+  background: var(--palette-orange-500);
+  border-color: var(--palette-orange-500);
+  color: var(--palette-purple-950);
+}
+
+/* --------------------------------------------------------------------------
+   RIGHT EDITORIAL CANVAS — Chapters with Intentional Negative Space
+   -------------------------------------------------------------------------- */
+.case-chapters {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(4.5rem, 8.5vw, 8rem);
+  min-width: 0;
+}
+
+.case-chapter {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.5rem, 2.8vw, 2.5rem);
+  scroll-margin-top: calc(var(--header-height) + 1.5rem);
+}
+
+/* Desktop Slash Chapter Rule (Ling Ling / HUD inspired) */
+.case-chapter__head {
+  display: none;
+}
+
+@media (min-width: 960px) {
+  .case-chapter__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-4);
+    padding-bottom: var(--space-3);
+    border-bottom: 1px solid var(--border-hairline);
+  }
+}
+
+.case-chapter__kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-family-mono);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--palette-orange-500);
+}
+
+.case-chapter__kicker strong {
+  font-family: var(--font-family-display);
+  color: var(--palette-white);
+  font-weight: 600;
+}
+
+.case-chapter__subhead {
+  font-family: var(--font-family-display);
+  font-weight: 700;
+  font-size: clamp(1.5rem, 2.5vw, 2.25rem);
+  line-height: 1.1;
+  color: var(--palette-white);
+  max-width: 28ch;
+}
+
+.case-prose {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  font-size: clamp(0.98rem, 1.12vw, 1.08rem);
+  line-height: 1.66;
+  color: var(--palette-neutral-200);
+  max-width: 62ch;
+}
+
+/* Mobile Continuous-SVG HUD Dossier Header (new-card-mobile.png geometry!) */
+.case-mobile-dossier {
+  position: relative;
+  padding-top: 24px;
+  isolation: isolate;
+}
+
+@media (min-width: 960px) {
+  .case-mobile-dossier {
+    display: none;
+  }
+}
+
+.case-mobile-dossier__bg {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background-color: rgba(88, 5, 110, 0.88);
+  background-image: url("../assets/duo-noise.png");
+  background-size: 160px 160px;
+  clip-path: polygon(
+    0% 0%,
+    100px 0%,
+    118px 24px,
+    100% 24px,
+    100% 100%,
+    118px 100%,
+    100px calc(100% - 24px),
+    0% calc(100% - 24px)
+  );
+}
+
+.case-mobile-dossier__svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.case-mobile-dossier__svg .hud-folder__stroke {
+  fill: transparent;
+  stroke: #fd5800;
+  stroke-width: 1.6;
+  filter: drop-shadow(0 0 6px rgba(253, 88, 0, 0.8));
+}
+
+.case-mobile-dossier__svg .hud-folder__accent {
+  opacity: 1;
+}
+
+.case-mobile-dossier__ear {
+  position: absolute;
+  top: 4px;
+  left: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-family-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--palette-white);
+  pointer-events: none;
+}
+
+.case-mobile-dossier__body {
+  padding: 1.15rem 1.2rem 2.25rem 1.3rem;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.case-mobile-dossier__title {
+  font-family: var(--font-family-display);
+  font-weight: 700;
+  font-size: 1.75rem;
+  line-height: 1.05;
+  color: var(--palette-orange-500);
+}
+
+.case-mobile-dossier__desc {
+  font-family: var(--font-family-mono);
+  font-size: 0.94rem;
+  line-height: 1.54;
+  color: var(--palette-white);
+}
+
+/* --------------------------------------------------------------------------
+   EDITORIAL HUD SIGNAL CALLOUTS (Personal Quotes, Voice-of-User, Giant Stats)
+   -------------------------------------------------------------------------- */
+.case-signal {
+  position: relative;
+  padding: clamp(1.25rem, 2.2vw, 1.85rem) clamp(1.25rem, 2.5vw, 2.25rem);
+  border-left: 3px solid var(--palette-orange-500);
+  background: linear-gradient(90deg, rgba(253, 88, 0, 0.1) 0%, rgba(25, 2, 33, 0.25) 100%);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.case-signal__tag {
+  font-family: var(--font-family-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #ffd8c2;
+}
+
+.case-signal__quote {
+  font-family: var(--font-family-display);
+  font-weight: 600;
+  font-size: clamp(1.35rem, 2.4vw, 2.15rem);
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  color: var(--palette-white);
+  max-width: 38ch;
+}
+
+/* Giant Brutalist Stat Callout (e.g. 70% Desktop in Los Rios) */
+.case-stat-hero {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+  align-items: center;
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  border: 1.5px solid var(--palette-orange-500);
+  border-radius: 4px;
+  background-color: rgba(44, 3, 56, 0.65);
+  background-image: url("../assets/duo-noise.png");
+  background-size: 160px 160px;
+  box-shadow: var(--glow-orange-soft);
+}
+
+@media (min-width: 720px) {
+  .case-stat-hero {
+    grid-template-columns: auto 1fr;
+    gap: clamp(1.5rem, 3.5vw, 3.25rem);
+  }
+}
+
+.case-stat-hero__num {
+  font-family: var(--font-family-display);
+  font-weight: 700;
+  font-size: clamp(4rem, 7.5vw, 6.8rem);
+  line-height: 0.86;
+  letter-spacing: -0.04em;
+  color: var(--palette-orange-500);
+  text-shadow: 0 0 22px rgba(253, 88, 0, 0.45);
+}
+
+.case-stat-hero__body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.case-stat-hero__label {
+  font-family: var(--font-family-display);
+  font-weight: 700;
+  font-size: clamp(1.25rem, 1.9vw, 1.7rem);
+  line-height: 1.15;
+  color: var(--palette-white);
+}
+
+.case-stat-hero__note {
+  font-size: 0.96rem;
+  line-height: 1.58;
+  color: var(--palette-neutral-200);
+  max-width: 48ch;
+}
+
+/* Voice-of-User / Real Questions Terminal Grid */
+.voice-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+}
+
+@media (min-width: 720px) {
+  .voice-grid--3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .voice-grid--2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.voice-card {
+  position: relative;
+  padding: var(--space-5);
+  border: 1px solid var(--border-signal-dim);
+  border-radius: 4px;
+  background: rgba(25, 2, 33, 0.56);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.voice-card__code {
+  font-family: var(--font-family-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #ffd8c2;
+}
+
+.voice-card__text {
+  font-family: var(--font-family-display);
+  font-weight: 600;
+  font-size: clamp(1.1rem, 1.4vw, 1.32rem);
+  line-height: 1.25;
+  color: var(--palette-white);
+}
+
+/* Decision / Descarte Tactical Box */
+.case-decision-box {
+  padding: clamp(1.15rem, 2vw, 1.6rem);
+  border: 1px solid var(--palette-orange-500);
+  border-radius: 4px;
+  background: rgba(25, 2, 33, 0.72);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.case-decision-box__head {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-family-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--palette-orange-500);
+}
+
+.case-decision-box__body {
+  font-size: 0.96rem;
+  line-height: 1.6;
+  color: var(--palette-neutral-200);
+  max-width: 66ch;
+}
+
+/* --------------------------------------------------------------------------
+   PS1 ARCADE MEDIA SWITCHER DECK (DESKTOP | MOBILE | UI KIT & Altafid Roles)
+   -------------------------------------------------------------------------- */
+.case-media-deck {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.case-media-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+@media (max-width: 959px) {
+  /* Reserve safe right clearance so floating bottom-right #sysDockFab never overlaps wrapped tabs */
+  .case-media-tabs {
+    padding-right: 54px;
+  }
+}
+
+.case-media-tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 0 1.05rem;
+  font-family: var(--font-family-display);
+  font-weight: 600;
+  font-size: 0.86rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--palette-neutral-200);
+  isolation: isolate;
+  transition: color var(--duration-fast) ease, filter var(--duration-btn) ease;
+}
+
+.case-media-tab::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: var(--border-signal-dim);
+  border-radius: 4px 0 4px 4px;
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
+  transition: background-color var(--duration-fast) ease;
+}
+
+.case-media-tab::after {
+  content: "";
+  position: absolute;
+  inset: 1.25px;
+  z-index: -1;
+  background: rgba(34, 2, 44, 0.86);
+  border-radius: 3px 0 3px 3px;
+  clip-path: polygon(0 0, calc(100% - 9px) 0, 100% 9px, 100% 100%, 0 100%);
+  transition: background-color var(--duration-fast) ease;
+}
+
+.case-media-tab:hover {
+  color: var(--palette-white);
+}
+
+.case-media-tab:hover::before {
+  background: var(--palette-orange-500);
+}
+
+.case-media-tab.is-active {
+  color: var(--text-on-orange-dark);
+  filter: drop-shadow(0 0 8px rgba(253, 88, 0, 0.72));
+}
+
+.case-media-tab.is-active::before,
+.case-media-tab.is-active::after {
+  background: var(--palette-orange-500);
+}
+
+.case-media-tab__count {
+  font-family: var(--font-family-mono);
+  font-size: 0.72rem;
+  opacity: 0.78;
+}
+
+.case-media-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  animation: deck-panel-in 240ms var(--ease-hud-out) both;
+}
+
+.case-media-panel[hidden] {
+  display: none;
+}
+
+@keyframes deck-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.module-meta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.module-meta-title {
+  font-family: var(--font-family-display);
+  font-weight: 700;
+  font-size: clamp(1.3rem, 2vw, 1.75rem);
+  color: var(--palette-white);
+}
+
+/* --------------------------------------------------------------------------
+   OPEN NEGATIVE-SPACE VISUAL PLATES (Crisp HUD Frames + Zoom Lightbox)
+   -------------------------------------------------------------------------- */
+.screen-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(1.1rem, 2vw, 1.75rem);
+}
+
+@media (min-width: 720px) {
+  .screen-grid--2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .screen-grid--3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .screen-grid--lead-pair {
+    grid-template-columns: 1.35fr 0.65fr;
+    align-items: start;
+  }
+}
+
+.screen-figure {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.screen-frame {
+  position: relative;
+  border: 1px solid var(--border-signal-dim);
+  border-radius: 4px;
+  background: var(--case-frame-bg);
+  padding: clamp(0.45rem, 0.9vw, 0.75rem);
+  overflow: hidden;
+  cursor: zoom-in;
+  transition: border-color var(--duration-btn) var(--ease-quick), box-shadow var(--duration-btn) var(--ease-quick), transform var(--duration-btn) var(--ease-quick);
+}
+
+.screen-frame:hover {
+  border-color: var(--palette-orange-500);
+  box-shadow: var(--glow-orange-soft);
+  transform: translateY(-2px);
+}
+
+.screen-frame img {
+  width: 100%;
+  height: auto;
+  border-radius: 2px;
+  display: block;
+}
+
+.screen-caption {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  font-family: var(--font-family-mono);
+  font-size: 0.84rem;
+  color: var(--case-caption-fg);
+  line-height: 1.4;
+}
+
+.screen-caption__idx {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #ffd8c2;
+  flex-shrink: 0;
+}
+
+.case-subblock {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  padding-top: var(--space-4);
+}
+
+.case-subblock + .case-subblock {
+  padding-top: var(--space-8);
+  border-top: 1px dashed var(--border-hairline);
+}
+
+/* --------------------------------------------------------------------------
+   NEXT / PREV MISSION BAR (Above Brutalist Footer)
+   -------------------------------------------------------------------------- */
+.next-case-bar {
+  margin-top: clamp(4.5rem, 8vw, 7rem);
+  padding-top: clamp(2rem, 4vw, 3rem);
+  border-top: 1px solid var(--border-hairline);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+/* --------------------------------------------------------------------------
+   UPGRADED HUD LIGHTBOX (Prev/Next Navigation + Counter + Keyboard)
+   -------------------------------------------------------------------------- */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 1800;
+  background: rgba(16, 1, 22, 0.95);
+  backdrop-filter: blur(8px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(4rem, 7vh, 5rem) clamp(1rem, 4vw, 4.5rem) var(--space-6);
+  gap: var(--space-4);
+}
+
+.lightbox[hidden] {
+  display: none;
+}
+
+.lightbox-topbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  padding: var(--space-4) var(--container-pad-x);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  z-index: 10;
+}
+
+.lightbox-counter {
+  font-family: var(--font-family-mono);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--palette-orange-500);
+  padding: 6px 12px;
+  border: 1px solid var(--border-signal-dim);
+  border-radius: 3px;
+  background: rgba(25, 2, 33, 0.85);
+}
+
+.lightbox-close {
+  min-height: 40px;
+  padding: 0 var(--space-4);
+  border: 1.5px solid var(--palette-orange-500);
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface-deep);
+  color: var(--palette-white);
+  font-family: var(--font-family-mono);
+  font-size: 0.84rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: background-color var(--duration-fast) ease, box-shadow var(--duration-fast) ease;
+}
+
+.lightbox-close:hover {
+  background: rgba(253, 88, 0, 0.2);
+  box-shadow: var(--glow-orange-soft);
+}
+
+.lightbox-stage {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+}
+
+.lightbox img {
+  max-width: min(86vw, 1360px);
+  max-height: 76svh;
+  object-fit: contain;
+  border: 1.5px solid var(--palette-orange-500);
+  border-radius: var(--radius-sm);
+  background: var(--palette-purple-950);
+  box-shadow: var(--glow-orange-soft), var(--shadow-heap-raw);
+}
+
+.lightbox-nav {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid var(--border-signal-dim);
+  border-radius: var(--radius-sm);
+  background: rgba(25, 2, 33, 0.85);
+  color: var(--palette-orange-500);
+  transition: border-color var(--duration-fast) ease, background-color var(--duration-fast) ease, transform var(--duration-fast) ease;
+}
+
+.lightbox-nav:hover:not(:disabled) {
+  border-color: var(--palette-orange-500);
+  background: rgba(253, 88, 0, 0.22);
+  color: var(--palette-white);
+}
+
+.lightbox-nav:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+@media (max-width: 720px) {
+  .lightbox img {
+    max-width: 94vw;
+  }
+  .lightbox-nav {
+    position: fixed;
+    bottom: 18px;
+  }
+  .lightbox-nav--prev { left: 16px; }
+  .lightbox-nav--next { right: 16px; }
+}
+
+.lightbox-caption {
+  font-family: var(--font-family-mono);
+  font-size: 0.94rem;
+  color: var(--palette-white);
+  text-align: center;
+  max-width: 72ch;
+}
+
+/* --------------------------------------------------------------------------
+   SOFT 95% B&W HIGH-CONTRAST OVERRIDES (#0D0D0D Charcoal + #F4F1EA Cream)
+   -------------------------------------------------------------------------- */
+html[data-theme="high-contrast"] .case-pager,
+html[data-theme="high-contrast"] .case-header-back,
+html[data-theme="high-contrast"] .case-hero-brief,
+html[data-theme="high-contrast"] .case-stat-hero,
+html[data-theme="high-contrast"] .voice-card,
+html[data-theme="high-contrast"] .case-decision-box,
+html[data-theme="high-contrast"] .case-hero-media__hint,
+html[data-theme="high-contrast"] .case-folder__module-pill,
+html[data-theme="high-contrast"] .lightbox-counter,
+html[data-theme="high-contrast"] .lightbox-nav,
+html[data-theme="high-contrast"] .lightbox-close {
+  background-color: #141414;
+  background-image: none;
+  border-color: rgba(244, 241, 234, 0.45);
+}
+
+html[data-theme="high-contrast"] .screen-frame,
+html[data-theme="high-contrast"] .case-hero-media {
+  background: #141414;
+  border-color: rgba(244, 241, 234, 0.45);
+}
+
+html[data-theme="high-contrast"] .case-signal {
+  background: #141414;
+  border-left-color: #f4f1ea;
+}
+
+html[data-theme="high-contrast"] .case-mobile-dossier__bg {
+  background-image: none !important;
+  background-color: #161616 !important;
+}
+
+html[data-theme="high-contrast"] .case-mobile-dossier__svg .hud-folder__stroke,
+html[data-theme="high-contrast"] .case-mobile-dossier__svg .hud-folder__accent {
+  stroke: #f4f1ea !important;
+  filter: drop-shadow(0 0 6px rgba(244, 241, 234, 0.45)) !important;
+}
+
+html[data-theme="high-contrast"] .case-media-tab::after {
+  background: #141414;
+}
+
+html[data-theme="high-contrast"] .case-media-tab.is-active {
+  color: #0d0d0d;
+  filter: drop-shadow(0 0 8px rgba(244, 241, 234, 0.45));
+}
+
+html[data-theme="high-contrast"] .case-media-tab.is-active::before,
+html[data-theme="high-contrast"] .case-media-tab.is-active::after,
+html[data-theme="high-contrast"] .case-folder__module-pill.is-active {
+  background-color: #f4f1ea;
+  background: #f4f1ea;
+  color: #0d0d0d;
+  border-color: #f4f1ea;
+}
+
+html[data-theme="high-contrast"] .case-hero-media img,
+html[data-theme="high-contrast"] .lightbox img {
+  filter: grayscale(100%) contrast(1.08);
+}
+
+html[data-theme="high-contrast"] .case-spec-key,
+html[data-theme="high-contrast"] .case-hero-brief__tag,
+html[data-theme="high-contrast"] .case-rail-status__tag,
+html[data-theme="high-contrast"] .case-signal__tag,
+html[data-theme="high-contrast"] .voice-card__code,
+html[data-theme="high-contrast"] .screen-caption__idx {
+  color: #d6d1c6;
+}
+
+html[data-theme="high-contrast"] .lightbox {
+  background: rgba(10, 10, 10, 0.96);
+}

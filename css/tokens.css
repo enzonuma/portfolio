@@ -1,0 +1,216 @@
+/* ==========================================================================
+   V3 DESIGN TOKENS (v4 Figma Evolution) — Three-Layer Architecture
+   Primitive -> Semantic -> Component
+   Source: Figma LxuHYpYhlxjSYvYl1GiMko + references/v4-figma/
+   Display: Chakra Petch (500, 600, 700) | Body/HUD: Inconsolata (400, 500, 700)
+   ========================================================================== */
+
+:root {
+  /* ------------------------------------------------------------------------
+     LAYER 1: PRIMITIVE TOKENS (Locked Figma Palette & Specs)
+     ------------------------------------------------------------------------ */
+  --palette-purple-950: #190221;
+  --palette-purple-900: #400450;
+  --palette-purple-800: #30033d;
+  --palette-purple-700: #6b0686;
+  --palette-purple-600: #55046b;
+  --palette-orange-500: #fd5800;
+  --palette-orange-400: #ff7126;
+  --palette-orange-700: #c04300;
+  --palette-white: #ffffff;
+  --palette-neutral-50: #f5f5f5;
+  --palette-neutral-200: #e6e6e6;
+  --palette-neutral-alpha-82: rgba(245, 245, 245, 0.82);
+  --palette-neutral-alpha-64: rgba(245, 245, 245, 0.64);
+  --palette-neutral-alpha-18: rgba(245, 245, 245, 0.18);
+  --palette-neutral-alpha-10: rgba(245, 245, 245, 0.1);
+  --palette-black-ascii: #0b0110;
+  --palette-success: #34d399;
+  --palette-error: #ff6b6b;
+
+  /* Raw typography */
+  --font-family-display: "Chakra Petch", sans-serif;
+  --font-family-mono: "Inconsolata", ui-monospace, monospace;
+
+  /* Spacing scale (4px base) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+
+  /* Radii & Chamfers */
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --chamfer-btn: 14px;
+  --chamfer-logo: 11px;
+
+  /* Shadows & Glows (Y2K / HUD) */
+  --shadow-heap-raw: 0 5px 15px rgba(0, 0, 0, 0.35);
+  --glow-orange-soft: 0 0 12px rgba(253, 88, 0, 0.55);
+  --glow-orange-strong: 0 0 18px rgba(253, 88, 0, 0.88), 0 0 6px rgba(255, 113, 38, 0.65);
+  --glow-link-white: 0 0 12px rgba(255, 255, 255, 0.65);
+  --glow-link-orange: 0 0 14px rgba(253, 88, 0, 0.85);
+  --noise-tile-opacity: 0.12;
+
+  /* Motion timings from Figma Prototype */
+  --duration-btn: 375ms;      /* Figma: Smart Animate / Quick / 375ms */
+  --duration-project: 800ms;  /* Figma: Smart Animate / Gentle / 800ms */
+  --duration-fast: 180ms;
+  --duration-med: 320ms;
+  --duration-slow: 560ms;
+  --ease-quick: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-gentle: cubic-bezier(0.25, 0.8, 0.25, 1);
+  --ease-hud-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-hud-in: cubic-bezier(0.4, 0, 1, 1);
+
+  /* ------------------------------------------------------------------------
+     LAYER 2: SEMANTIC TOKENS
+     ------------------------------------------------------------------------ */
+  /* Flat Main Purple canvas (removed gradient per v4.4) */
+  --bg-canvas: none;
+  --bg-canvas-base: var(--palette-purple-700);
+  --bg-surface-deep: rgba(34, 2, 44, 0.86);
+  --bg-surface-panel: rgba(52, 3, 66, 0.72);
+  --bg-surface-card-base: rgba(88, 5, 110, 0.58);
+
+  /* Text roles */
+  --text-primary: var(--palette-neutral-50);
+  --text-caption: var(--palette-neutral-200);
+  --text-secondary: var(--palette-neutral-alpha-82);
+  --text-muted: var(--palette-neutral-alpha-64);
+  --text-accent: var(--palette-orange-500);
+  --text-on-orange-dark: var(--palette-purple-950);
+  --text-on-orange-white: var(--palette-white);
+  --text-folder-dim: rgba(25, 2, 33, 0.65);
+
+  /* Borders */
+  --border-structural: var(--palette-purple-700);
+  --border-hairline: var(--palette-neutral-alpha-18);
+  --border-subtle: var(--palette-neutral-alpha-10);
+  --border-signal: var(--palette-orange-500);
+  --border-signal-dim: rgba(253, 88, 0, 0.45);
+
+  /* Focus ring (dual-ring visible on purple & orange) */
+  --focus-ring-inner: var(--palette-purple-950);
+  --focus-ring-outer: var(--palette-neutral-50);
+
+  /* Layout metrics — Brutalist full-width with 40px desktop side margins */
+  --container-max: 1920px;
+  --container-pad-x: clamp(1rem, 2.2vw, 2.5rem); /* 16px mobile -> 40px desktop */
+  --header-height: 84px;
+
+  /* ------------------------------------------------------------------------
+     LAYER 3: COMPONENT TOKENS
+     ------------------------------------------------------------------------ */
+  --header-bg: rgba(45, 3, 58, 0.55);
+  --header-bg-scrolled: rgba(36, 2, 46, 0.88);
+  --header-border: rgba(253, 88, 0, 0.16);
+
+  /* Buttons (btn.png) */
+  --btn-height: 46px;
+  --btn-primary-bg: var(--palette-orange-500);
+  --btn-primary-fg: var(--palette-white);
+  --btn-secondary-bg: rgba(25, 2, 33, 0.5);
+  --btn-secondary-fg: var(--palette-orange-500);
+
+  /* Tags (projects-section-already-scrolled.png) */
+  --tag-bg: var(--palette-orange-500);
+  --tag-fg: var(--palette-purple-950);
+  --tag-ghost-bg: rgba(45, 3, 58, 0.72);
+  --tag-ghost-fg: var(--palette-orange-500);
+  --tag-ghost-border: rgba(253, 88, 0, 0.25);
+
+  /* Folder / HUD Window Cards */
+  --card-border-active: var(--palette-orange-500);
+  --card-border-inactive: rgba(253, 88, 0, 0.48);
+  --window-bg: rgba(46, 3, 58, 0.88);
+  --window-bar-bg: rgba(107, 6, 134, 0.68);
+  --window-bar-active-bg: var(--palette-orange-500);
+  --window-bar-fg: var(--palette-neutral-50);
+  --window-bar-active-fg: var(--palette-purple-950);
+
+  /* Case Study canvas */
+  --case-divider: var(--border-hairline);
+  --case-frame-border: var(--border-signal-dim);
+  --case-frame-bg: rgba(25, 2, 33, 0.56);
+  --case-caption-fg: var(--text-caption);
+
+  /* Form controls */
+  --input-bg: var(--bg-surface-deep);
+  --input-border: var(--border-signal-dim);
+  --input-border-focus: var(--palette-orange-500);
+  --input-fg: var(--text-primary);
+  --input-placeholder: var(--text-muted);
+}
+
+/* ==========================================================================
+   ACCESSIBILITY HIGH-CONTRAST MODE (Soft 95% Charcoal #0D0D0D + 95% Warm Cream #F4F1EA)
+   Eliminates harsh 100% pure white glare while achieving >17:1 WCAG AAA contrast
+   ========================================================================== */
+html[data-theme="high-contrast"] {
+  --palette-purple-950: #0d0d0d;
+  --palette-purple-900: #141414;
+  --palette-purple-800: #1a1a1a;
+  --palette-purple-700: #0d0d0d;
+  --palette-purple-600: #1f1f1f;
+  --palette-orange-500: #f4f1ea;
+  --palette-orange-400: #e5e0d4;
+  --palette-orange-700: #c8c2b4;
+  --palette-white: #f4f1ea;
+  --palette-neutral-50: #f4f1ea;
+  --palette-neutral-200: #d6d1c6;
+  --palette-neutral-alpha-82: rgba(244, 241, 234, 0.86);
+  --palette-neutral-alpha-64: rgba(244, 241, 234, 0.68);
+  --palette-neutral-alpha-18: rgba(244, 241, 234, 0.28);
+  --palette-neutral-alpha-10: rgba(244, 241, 234, 0.16);
+  --palette-black-ascii: #f4f1ea;
+
+  --bg-canvas: none;
+  --bg-canvas-base: #0d0d0d;
+  --bg-surface-deep: #141414;
+  --bg-surface-panel: #161616;
+  --bg-surface-card-base: #161616;
+
+  --text-primary: #f4f1ea;
+  --text-caption: #d6d1c6;
+  --text-secondary: rgba(244, 241, 234, 0.86);
+  --text-muted: rgba(244, 241, 234, 0.68);
+  --text-accent: #f4f1ea;
+  --text-on-orange-dark: #0d0d0d;
+  --text-on-orange-white: #0d0d0d;
+
+  --border-structural: rgba(244, 241, 234, 0.55);
+  --border-signal: #f4f1ea;
+  --border-signal-dim: rgba(244, 241, 234, 0.45);
+  --focus-ring-inner: #0d0d0d;
+  --focus-ring-outer: #f4f1ea;
+
+  --glow-orange-soft: 0 0 10px rgba(244, 241, 234, 0.28);
+  --glow-orange-strong: 0 0 16px rgba(244, 241, 234, 0.45);
+  --glow-link-white: 0 0 10px rgba(244, 241, 234, 0.5);
+  --glow-link-orange: 0 0 12px rgba(244, 241, 234, 0.6);
+  --noise-tile-opacity: 0.04;
+
+  --btn-primary-bg: #f4f1ea;
+  --btn-primary-fg: #0d0d0d;
+  --btn-secondary-bg: #141414;
+  --btn-secondary-fg: #f4f1ea;
+
+  --tag-bg: #f4f1ea;
+  --tag-fg: #0d0d0d;
+  --tag-ghost-bg: #1c1c1c;
+  --tag-ghost-fg: #f4f1ea;
+  --tag-ghost-border: rgba(244, 241, 234, 0.48);
+
+  --card-border-active: #f4f1ea;
+  --card-border-inactive: rgba(244, 241, 234, 0.36);
+}
