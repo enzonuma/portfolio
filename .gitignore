@@ -1,4 +1,5 @@
-# Archivos locales de referencia (no se publican en GitHub)
+# Archivos locales de referencia y contexto interno (no se publican en GitHub)
+/CONTEXT.md
 /Layouts Sites/
 /references/
 /*.mp4
