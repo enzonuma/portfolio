@@ -2,7 +2,8 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#6B0686" />
   <title>Altafid — Caso de estudio | Enzo Núñez</title>
   <meta name="description" content="Caso de estudio modular de Altafid (Fintech TAMP) por Enzo Núñez: Admin Side, Advisor y Usuario." />
 
@@ -58,10 +59,16 @@
     <!-- MONUMENTAL HERO + SPEC LEDGER + REAL EXPERIENCE TAMP BRIEF -->
     <section class="case-hero">
       <div class="case-hero-head">
-        <div class="section-crumb" style="margin-bottom: 0;">
-          <span class="section-crumb__pre" data-ci18n="crumbProjectPre">proyecto</span>
-          <span class="section-crumb__sep">//</span>
-          <span class="section-crumb__main tabular" data-ci18n="crumbMain">02 DE 04</span>
+        <div class="case-hero-meta-row">
+          <div class="section-crumb" style="margin-bottom: 0;">
+            <span class="section-crumb__pre" data-ci18n="crumbProjectPre">proyecto</span>
+            <span class="section-crumb__sep">//</span>
+            <span class="section-crumb__main tabular" data-ci18n="crumbMain">02 DE 04</span>
+          </div>
+          <span class="case-status-pill case-status-pill--handoff">
+            <span class="case-status-pill__dot" aria-hidden="true"></span>
+            <span data-ci18n="statusPreLive">Módulos aprobados · Enviado a desarrollo (pre-live)</span>
+          </span>
         </div>
 
         <div class="case-hero-title-row">
@@ -223,6 +230,22 @@
 
       <!-- RIGHT SCROLLING MODULAR ROLE DECKS -->
       <div class="case-chapters">
+        <!-- Mobile Sticky 2-Level Phase Switcher (Visible < 960px: clearly separates the 3 user roles!) -->
+        <nav class="altafid-mobile-roles" aria-label="Fases por rol de Altafid">
+          <button type="button" class="altafid-mobile-role is-active" data-role-jump="0" aria-current="true">
+            <span class="altafid-mobile-role__num tabular">01 · 5 MOD</span>
+            <span class="altafid-mobile-role__name" data-ci18n="r1Title">Admin Side</span>
+          </button>
+          <button type="button" class="altafid-mobile-role" data-role-jump="1" aria-current="false">
+            <span class="altafid-mobile-role__num tabular">02 · 3 MOD</span>
+            <span class="altafid-mobile-role__name" data-ci18n="r2Title">Advisor</span>
+          </button>
+          <button type="button" class="altafid-mobile-role" data-role-jump="2" aria-current="false">
+            <span class="altafid-mobile-role__num tabular">03 · 3 MOD</span>
+            <span class="altafid-mobile-role__name" data-ci18n="r3Title">Usuario</span>
+          </button>
+        </nav>
+
         <!-- ROLE 01: ADMIN SIDE (5 MODULES / 19 SCREENS) -->
         <article class="case-chapter" id="admin-side" data-chapter-idx="0">
           <div class="case-chapter__head">
@@ -247,6 +270,10 @@
           </div>
 
           <div class="case-media-deck" data-media-deck="altafid-admin">
+            <div class="altafid-deck-bar" aria-hidden="true">
+              <span data-ci18n="altafidMobileSwipe">Módulos · desliza →</span>
+              <span class="tabular" data-deck-counter>01 / 05</span>
+            </div>
             <div class="case-media-tabs" role="tablist" aria-label="Módulos Admin Side">
               <button type="button" class="case-media-tab is-active" role="tab" aria-selected="true" data-tab="billing">
                 <span class="hud-flash-layer" aria-hidden="true"></span>
@@ -447,6 +474,10 @@
           </div>
 
           <div class="case-media-deck" data-media-deck="altafid-advisor">
+            <div class="altafid-deck-bar" aria-hidden="true">
+              <span data-ci18n="altafidMobileSwipe">Módulos · desliza →</span>
+              <span class="tabular" data-deck-counter>01 / 03</span>
+            </div>
             <div class="case-media-tabs" role="tablist" aria-label="Módulos Advisor">
               <button type="button" class="case-media-tab is-active" role="tab" aria-selected="true" data-tab="login">
                 <span class="hud-flash-layer" aria-hidden="true"></span>
@@ -558,6 +589,10 @@
           </div>
 
           <div class="case-media-deck" data-media-deck="altafid-user">
+            <div class="altafid-deck-bar" aria-hidden="true">
+              <span data-ci18n="altafidMobileSwipe">Módulos · desliza →</span>
+              <span class="tabular" data-deck-counter>01 / 03</span>
+            </div>
             <div class="case-media-tabs" role="tablist" aria-label="Módulos Usuario">
               <button type="button" class="case-media-tab is-active" role="tab" aria-selected="true" data-tab="settings">
                 <span class="hud-flash-layer" aria-hidden="true"></span>

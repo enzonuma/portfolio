@@ -135,6 +135,7 @@ function initCaseFolderObservers() {
 function initCaseFolders() {
   const folders = Array.from(document.querySelectorAll(".case-folder"));
   const chapters = Array.from(document.querySelectorAll(".case-chapter"));
+  const mobileRoleBtns = Array.from(document.querySelectorAll(".altafid-mobile-role[data-role-jump]"));
   const railCounter = document.getElementById("railStageCounter");
   if (!folders.length || !chapters.length) return;
 
@@ -148,6 +149,12 @@ function initCaseFolders() {
       folder.classList.toggle("is-active", active);
       const trigger = folder.querySelector(".hud-folder__trigger");
       if (trigger) trigger.setAttribute("aria-expanded", String(active));
+    });
+
+    mobileRoleBtns.forEach((btn, i) => {
+      const active = i === clamped;
+      btn.classList.toggle("is-active", active);
+      btn.setAttribute("aria-current", active ? "true" : "false");
     });
 
     if (railCounter) {
@@ -179,14 +186,31 @@ function initCaseFolders() {
     });
   });
 
-  // Scroll-spy syncing right canvas chapters -> sticky left stacked HUD folders
+  // Mobile sticky role switcher (Altafid): tap to jump cleanly to that role phase
+  mobileRoleBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const idx = Number(btn.dataset.roleJump);
+      if (!Number.isFinite(idx)) return;
+      lockSpyUntil = performance.now() + 950;
+      setActiveFolder(idx);
+      const chapter = chapters[idx];
+      if (chapter) {
+        const offset = 152; // Header (84px) + sticky role switcher (~60px) + breathing room
+        const targetY = Math.max(0, chapter.getBoundingClientRect().top + window.scrollY - offset);
+        smoothScrollTo(targetY, 0.75);
+      }
+    });
+  });
+
+  // Scroll-spy syncing right canvas chapters -> sticky left stacked HUD folders & mobile role bar
   let spyTicking = false;
   const updateSpy = () => {
     spyTicking = false;
-    if (window.innerWidth < 960) return;
+    const isMob = window.innerWidth < 960;
+    if (isMob && !mobileRoleBtns.length) return;
     if (performance.now() < lockSpyUntil) return;
 
-    const triggerY = window.innerHeight * 0.34;
+    const triggerY = isMob ? 190 : window.innerHeight * 0.34;
     let nextIdx = 0;
 
     // If scrolled right to the bottom of the dossier, lock cleanly onto the last chapter
@@ -240,14 +264,26 @@ function initMediaDecks(folderController) {
   const activateDeckTab = (deck, tabKey, flash = true) => {
     const tabs = Array.from(deck.querySelectorAll(".case-media-tab[data-tab]"));
     const panels = Array.from(deck.querySelectorAll(".case-media-panel[data-panel]"));
+    const counter = deck.querySelector("[data-deck-counter]");
     const deckId = deck.dataset.mediaDeck;
 
-    tabs.forEach((tab) => {
+    let activeIdx = 0;
+    tabs.forEach((tab, idx) => {
       const active = tab.dataset.tab === tabKey;
       tab.classList.toggle("is-active", active);
       tab.setAttribute("aria-selected", String(active));
-      if (active && flash) triggerFlash(tab);
+      if (active) {
+        activeIdx = idx;
+        if (flash) triggerFlash(tab);
+        if (window.innerWidth < 960 && typeof tab.scrollIntoView === "function") {
+          tab.scrollIntoView({ behavior: prefersReduced() ? "auto" : "smooth", inline: "center", block: "nearest" });
+        }
+      }
     });
+
+    if (counter && tabs.length) {
+      counter.textContent = `${String(activeIdx + 1).padStart(2, "0")} / ${String(tabs.length).padStart(2, "0")}`;
+    }
 
     panels.forEach((panel) => {
       const show = panel.dataset.panel === tabKey;

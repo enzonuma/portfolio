@@ -20,6 +20,11 @@ export function applyContrast(enabled, { notify = true } = {}) {
     delete document.documentElement.dataset.theme;
   }
 
+  const themeMeta = document.querySelector('meta[name="theme-color"]');
+  if (themeMeta) {
+    themeMeta.setAttribute("content", enabled ? "#0D0D0D" : "#6B0686");
+  }
+
   try {
     localStorage.setItem(CONTRAST_KEY, enabled ? "high" : "default");
   } catch {

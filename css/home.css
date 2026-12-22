@@ -107,14 +107,18 @@
 .hero-stage {
   position: fixed;
   inset: 0;
-  height: 100svh;
   width: 100%;
+  height: 100%;
+  min-height: 100dvh;
   z-index: 40;
   overflow: hidden;
   background: transparent;
   display: grid;
   grid-template-rows: 1fr;
-  padding: calc(var(--header-height) + clamp(0.3rem, 1vh, 0.75rem)) var(--container-pad-x) 4.8rem;
+  padding:
+    calc(var(--header-height) + env(safe-area-inset-top, 0px) + 0.35rem)
+    var(--container-pad-x)
+    calc(env(safe-area-inset-bottom, 0px) + 1.5rem);
   will-change: opacity;
 }
 
@@ -233,20 +237,23 @@
   text-shadow: 0 2px 10px rgba(25, 2, 33, 0.65);
 }
 
-/* Subtle futuristic HUD Scroll Assist Cue (ui-misclaneous-example-1.jpg reticle + cascading chevrons) */
+/* Subtle futuristic HUD Scroll Assist Cue (ui-misclaneous-example-1.jpg reticle + cascading chevrons)
+   Mobile (<960px): tucked in the open left HUD pocket directly under "enzo" (balancing right roles)
+   so it steals ZERO bottom space and lets the ASCII portrait & "núñez" breathe freely! */
 .hero-scroll-assist {
   position: absolute;
-  left: 50%;
-  bottom: 0.65rem;
-  transform: translateX(-50%) scale(0.82);
-  transform-origin: center bottom;
+  left: var(--container-pad-x);
+  top: calc(var(--header-height) + env(safe-area-inset-top, 0px) + clamp(6.6rem, 23vw, 8.8rem));
+  bottom: auto;
+  transform: scale(0.86);
+  transform-origin: left top;
   z-index: 4;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 4px;
   pointer-events: none;
-  opacity: 0.88;
+  opacity: 0.86;
   transition: opacity 320ms ease, transform 320ms ease;
 }
 
@@ -254,14 +261,22 @@
   /* Centered in the open negative-space gap between hero-bio (left) and giant "núñez" (right) */
   .hero-scroll-assist {
     left: 37%;
+    top: auto;
     bottom: clamp(2.8rem, 6vh, 4.4rem);
     transform: translateX(-50%);
+    transform-origin: center bottom;
   }
 }
 
 .hero-scroll-assist.is-hidden {
   opacity: 0;
-  transform: translate(-50%, 8px);
+  transform: translateY(8px) scale(0.86);
+}
+
+@media (min-width: 960px) {
+  .hero-scroll-assist.is-hidden {
+    transform: translate(-50%, 8px);
+  }
 }
 
 .hero-scroll-assist__svg {
@@ -296,11 +311,18 @@
   flex-direction: column;
   gap: var(--space-3);
   font-family: var(--font-family-mono);
-  font-size: clamp(1rem, 1.15vw, 1.25rem); /* 16px mobile */
+  font-size: clamp(0.95rem, 1.15vw, 1.25rem);
   line-height: 1.44;
   color: var(--palette-white);
   will-change: transform, opacity;
   text-shadow: 0 2px 12px rgba(25, 2, 33, 0.85);
+}
+
+@media (max-width: 959px) {
+  /* Leave clean right margin on mobile so bottom-right #sysDockFab never touches bio text */
+  .hero-bio {
+    padding-right: 54px;
+  }
 }
 
 @media (min-width: 960px) {

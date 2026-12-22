@@ -18,18 +18,33 @@
   gap: clamp(0.85rem, 2vw, 1.75rem);
 }
 
-/* Mobile frosted backdrop on Case Studies ONLY so scrolled /// 02 ears never collide under wordmark */
+/* Mobile frosted backdrop on Case Studies + iOS safe-area top cap so ZERO scrolled content leaks behind status bar */
 @media (max-width: 959px) {
   .case-page .hud-header {
-    background: rgba(34, 2, 44, 0.84);
+    background: rgba(34, 2, 44, 0.9);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     border-bottom: 1px solid rgba(253, 88, 0, 0.24);
   }
 
+  .case-page .hud-header::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -96px;
+    height: 96px;
+    background: rgba(34, 2, 44, 0.96);
+    pointer-events: none;
+  }
+
   html[data-theme="high-contrast"] .case-page .hud-header {
-    background: rgba(13, 13, 13, 0.92);
+    background: rgba(13, 13, 13, 0.94);
     border-bottom-color: rgba(244, 241, 234, 0.35);
+  }
+
+  html[data-theme="high-contrast"] .case-page .hud-header::before {
+    background: #0d0d0d;
   }
 }
 
@@ -75,7 +90,7 @@
    CASE HERO — Monumental Display Title + 4-Col Hairline HUD Spec Ledger
    -------------------------------------------------------------------------- */
 .case-main {
-  padding-top: calc(var(--header-height) + clamp(2rem, 4.5vh, 3.75rem));
+  padding-top: calc(var(--header-height) + env(safe-area-inset-top, 0px) + clamp(2rem, 4.5vh, 3.75rem));
 }
 
 .case-hero {
@@ -89,6 +104,47 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-5);
+}
+
+.case-hero-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 18px;
+}
+
+.case-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 11px;
+  border-radius: 3px;
+  border: 1px solid rgba(255, 216, 194, 0.28);
+  background: rgba(25, 2, 33, 0.56);
+  font-family: var(--font-family-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #ffd8c2;
+}
+
+.case-status-pill__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.case-status-pill--delivered .case-status-pill__dot {
+  background: #34d399;
+  box-shadow: 0 0 8px rgba(52, 211, 153, 0.85);
+}
+
+.case-status-pill--handoff .case-status-pill__dot {
+  background: var(--palette-orange-500);
+  box-shadow: 0 0 8px rgba(253, 88, 0, 0.9);
 }
 
 .case-hero-title-row {
@@ -1085,6 +1141,116 @@
   .case-media-tabs {
     padding-right: 54px;
   }
+
+  /* Altafid Mobile 2-Level Module Architecture (ui-ux-pro-max):
+     Level 1: Sticky 3-Role Phase Switcher | Level 2: Single-Row Horizontal Swipeable Module Rail */
+  .altafid-mobile-roles {
+    position: sticky;
+    top: calc(var(--header-height) + env(safe-area-inset-top, 0px));
+    z-index: 420;
+    margin: 0 calc(var(--container-pad-x) * -1) var(--space-5);
+    padding: 8px var(--container-pad-x);
+    background: rgba(25, 2, 33, 0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-top: 1px solid var(--border-subtle);
+    border-bottom: 1px solid var(--border-signal-dim);
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .altafid-mobile-role {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1px;
+    min-height: 44px;
+    padding: 4px 6px;
+    border: 1px solid rgba(255, 216, 194, 0.24);
+    border-radius: 4px;
+    background: rgba(54, 4, 70, 0.45);
+    color: var(--palette-neutral-200);
+    font-family: var(--font-family-display);
+    text-align: center;
+    transition: background-color var(--duration-fast) ease, border-color var(--duration-fast) ease, color var(--duration-fast) ease;
+  }
+
+  .altafid-mobile-role__num {
+    font-family: var(--font-family-mono);
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #ffd8c2;
+    opacity: 0.85;
+  }
+
+  .altafid-mobile-role__name {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    line-height: 1.1;
+    white-space: nowrap;
+  }
+
+  .altafid-mobile-role.is-active {
+    background: var(--palette-orange-500);
+    border-color: var(--palette-orange-500);
+    color: var(--palette-purple-950);
+    box-shadow: 0 0 10px rgba(253, 88, 0, 0.55);
+  }
+
+  .altafid-mobile-role.is-active .altafid-mobile-role__num {
+    color: var(--palette-purple-950);
+    opacity: 0.9;
+  }
+
+  .altafid-deck-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-family: var(--font-family-mono);
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #ffd8c2;
+    margin-bottom: -8px;
+  }
+
+  body[data-case="altafid"] .case-media-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-right: 18px;
+    padding-bottom: 10px;
+  }
+
+  body[data-case="altafid"] .case-media-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  body[data-case="altafid"] .case-media-tab {
+    flex-shrink: 0;
+    white-space: nowrap;
+    scroll-snap-align: start;
+    min-height: 40px;
+    padding: 0 0.9rem;
+    font-size: 0.82rem;
+  }
+}
+
+@media (min-width: 960px) {
+  .altafid-mobile-roles,
+  .altafid-deck-bar {
+    display: none;
+  }
 }
 
 .case-media-tab {
@@ -1274,10 +1440,52 @@
 }
 
 /* --------------------------------------------------------------------------
+   CLOSING INTERACTIVE PROTOTYPE BAR (Bazhars & THOM — Desktop + Mobile)
+   -------------------------------------------------------------------------- */
+.case-proto-closing {
+  margin-top: clamp(3rem, 6vw, 4.5rem);
+  padding: clamp(1.15rem, 2.2vw, 1.65rem) clamp(1.25rem, 2.5vw, 2rem);
+  border: 1px solid var(--border-signal-dim);
+  border-left: 3px solid var(--palette-orange-500);
+  border-radius: 5px;
+  background-color: rgba(44, 3, 56, 0.56);
+  background-image: url("../assets/duo-noise.png");
+  background-size: 160px 160px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.case-proto-closing__copy {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.case-proto-closing__tag {
+  font-family: var(--font-family-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #ffd8c2;
+}
+
+.case-proto-closing__lead {
+  font-family: var(--font-family-display);
+  font-weight: 600;
+  font-size: clamp(1.05rem, 1.5vw, 1.3rem);
+  line-height: 1.25;
+  color: var(--palette-white);
+}
+
+/* --------------------------------------------------------------------------
    NEXT / PREV MISSION BAR (Above Brutalist Footer)
    -------------------------------------------------------------------------- */
 .next-case-bar {
-  margin-top: clamp(4.5rem, 8vw, 7rem);
+  margin-top: clamp(3rem, 6vw, 5.5rem);
   padding-top: clamp(2rem, 4vw, 3rem);
   border-top: 1px solid var(--border-hairline);
   display: flex;
@@ -1285,6 +1493,44 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-4);
+}
+
+/* Approved M1 Mobile Thumb-Zone Layout: Compact 50/50 single row (42px height, 10px gap) */
+@media (max-width: 959px) {
+  .next-case-bar {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 2.25rem;
+    padding-top: 1.5rem;
+  }
+
+  .next-case-bar .btn-hud {
+    width: 100%;
+    min-width: 0;
+    height: 42px;
+    padding: 0 10px;
+    font-size: 0.84rem;
+    --chamfer-btn: 10px;
+  }
+
+  .next-case-bar .btn-hud > span:not(.btn-hud__icon) {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .next-case-bar .btn-hud__icon--lead {
+    margin-right: 6px;
+  }
+
+  .next-case-bar .btn-hud__icon--trail {
+    margin-left: 6px;
+  }
+
+  .next-case-bar .btn-hud__icon .material-symbols-outlined {
+    font-size: 17px;
+  }
 }
 
 /* --------------------------------------------------------------------------
@@ -1424,6 +1670,8 @@
    SOFT 95% B&W HIGH-CONTRAST OVERRIDES (#0D0D0D Charcoal + #F4F1EA Cream)
    -------------------------------------------------------------------------- */
 html[data-theme="high-contrast"] .case-hero-brief,
+html[data-theme="high-contrast"] .case-proto-closing,
+html[data-theme="high-contrast"] .case-status-pill,
 html[data-theme="high-contrast"] .case-stat-hero,
 html[data-theme="high-contrast"] .voice-card,
 html[data-theme="high-contrast"] .case-decision-box,
@@ -1484,12 +1732,42 @@ html[data-theme="high-contrast"] .lightbox img {
 
 html[data-theme="high-contrast"] .case-spec-key,
 html[data-theme="high-contrast"] .case-proto-label,
+html[data-theme="high-contrast"] .case-proto-closing__tag,
+html[data-theme="high-contrast"] .case-status-pill,
+html[data-theme="high-contrast"] .altafid-deck-bar,
 html[data-theme="high-contrast"] .case-hero-brief__tag,
 html[data-theme="high-contrast"] .case-rail-status__tag,
 html[data-theme="high-contrast"] .case-signal__tag,
 html[data-theme="high-contrast"] .voice-card__code,
 html[data-theme="high-contrast"] .screen-caption__idx {
   color: #d6d1c6;
+}
+
+html[data-theme="high-contrast"] .case-status-pill__dot {
+  background: #f4f1ea;
+  box-shadow: none;
+}
+
+html[data-theme="high-contrast"] .altafid-mobile-roles {
+  background: rgba(13, 13, 13, 0.94);
+  border-color: rgba(244, 241, 234, 0.35);
+}
+
+html[data-theme="high-contrast"] .altafid-mobile-role {
+  background: #141414;
+  border-color: rgba(244, 241, 234, 0.35);
+  color: #f4f1ea;
+}
+
+html[data-theme="high-contrast"] .altafid-mobile-role.is-active {
+  background: #f4f1ea;
+  border-color: #f4f1ea;
+  color: #0d0d0d;
+  box-shadow: none;
+}
+
+html[data-theme="high-contrast"] .altafid-mobile-role.is-active .altafid-mobile-role__num {
+  color: #0d0d0d;
 }
 
 html[data-theme="high-contrast"] .btn-hud--tertiary-icon {

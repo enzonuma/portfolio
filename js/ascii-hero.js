@@ -30,8 +30,9 @@ export function initAsciiHero() {
 
   function samplePortrait() {
     const stageEl = document.getElementById("heroStage");
-    width = Math.max(320, Math.round(stageEl ? stageEl.clientWidth : window.innerWidth));
-    height = Math.max(420, Math.round(stageEl ? stageEl.clientHeight : window.innerHeight));
+    const rect = stageEl ? stageEl.getBoundingClientRect() : null;
+    width = Math.max(320, Math.round(rect && rect.width ? rect.width : window.innerWidth));
+    height = Math.max(420, Math.round(Math.max(rect && rect.height ? rect.height : 0, window.innerHeight)));
     dpr = Math.min(window.devicePixelRatio || 1, 2);
 
     canvas.width = Math.round(width * dpr);
@@ -212,12 +213,16 @@ export function initAsciiHero() {
   }, { passive: true });
 
   let resizeTimer = null;
-  window.addEventListener("resize", () => {
+  const scheduleResample = () => {
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(() => {
       if (img.complete && img.naturalWidth) samplePortrait();
     }, 150);
-  });
+  };
+  window.addEventListener("resize", scheduleResample, { passive: true });
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener("resize", scheduleResample, { passive: true });
+  }
 
   window.addEventListener("portfolio:themechange", () => {
     if (cells.length) drawFrame(true);
