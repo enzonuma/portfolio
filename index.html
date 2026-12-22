@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inconsolata:wght@400;500;700&display=swap" rel="stylesheet" />
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..24,300..500,0,0" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
 
   <link rel="stylesheet" href="css/tokens.css" />
@@ -21,7 +21,7 @@
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/Flip.min.js"></script>
 </head>
-<body id="top">
+<body id="top" class="home-page">
   <a href="#proyectos" class="skip-link" data-i18n="skipLink">Saltar al contenido principal</a>
   <div class="scroll-rail" id="scrollRail" aria-hidden="true"></div>
 
@@ -85,9 +85,7 @@
         <a href="#contacto" class="btn-hud btn-hud--primary">
           <span data-i18n="navCta">café pa’ conversar</span>
           <span class="btn-hud__icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M22 2L11 13" /><path d="M22 2L15 22L11 13L2 9L22 2Z" />
-            </svg>
+            <span class="material-symbols-outlined">send</span>
           </span>
         </a>
       </div>
@@ -139,7 +137,7 @@
 
     <div class="hero-overlay">
       <div class="hero-row-top">
-        <h1 class="hero-giant" id="heroEnzo">enzo<span class="sr-only"> Núñez — Product Designer</span></h1>
+        <h1 class="hero-giant" id="heroEnzo"><span class="hero-giant__tilt">enzo</span><span class="sr-only"> Núñez — Product Designer</span></h1>
         <div class="hero-roles" id="heroRoles">
           <span>Product Designer</span>
           <span>UX Strategist</span>
@@ -152,7 +150,7 @@
           <p data-i18n="heroBio1">Diseño y construyo soluciones digitales que equilibran objetivos comerciales, capacidad técnica y experiencia de usuario.</p>
           <p><strong data-i18n="heroBio2">Resumen: hago el trabajo fácil y eficiente.</strong></p>
         </div>
-        <span class="hero-giant hero-giant--right" id="heroNunez" aria-hidden="true">núñez</span>
+        <span class="hero-giant hero-giant--right" id="heroNunez" aria-hidden="true"><span class="hero-giant__tilt">núñez</span></span>
       </div>
     </div>
 
@@ -242,7 +240,7 @@
                         <a href="proyectos/los-rios.html" class="btn-hud btn-hud--primary btn-hud--sm">
                           <span data-i18n="btnOpenProject">abrir proyecto</span>
                           <span class="btn-hud__icon" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 5l7 7-7 7"/></svg>
+                            <span class="material-symbols-outlined">arrow_forward</span>
                           </span>
                         </a>
                       </div>
@@ -282,7 +280,7 @@
                         <a href="proyectos/altafid.html" class="btn-hud btn-hud--primary btn-hud--sm">
                           <span data-i18n="btnOpenProject">abrir proyecto</span>
                           <span class="btn-hud__icon" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 5l7 7-7 7"/></svg>
+                            <span class="material-symbols-outlined">arrow_forward</span>
                           </span>
                         </a>
                       </div>
@@ -322,7 +320,7 @@
                         <a href="proyectos/bazhars.html" class="btn-hud btn-hud--primary btn-hud--sm">
                           <span data-i18n="btnOpenProject">abrir proyecto</span>
                           <span class="btn-hud__icon" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 5l7 7-7 7"/></svg>
+                            <span class="material-symbols-outlined">arrow_forward</span>
                           </span>
                         </a>
                       </div>
@@ -362,7 +360,7 @@
                         <a href="proyectos/thom.html" class="btn-hud btn-hud--primary btn-hud--sm">
                           <span data-i18n="btnOpenProject">abrir proyecto</span>
                           <span class="btn-hud__icon" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 5l7 7-7 7"/></svg>
+                            <span class="material-symbols-outlined">arrow_forward</span>
                           </span>
                         </a>
                       </div>
@@ -803,14 +801,14 @@
             <a href="mailto:enzo.nmateluna@gmail.com" class="btn-hud btn-hud--primary">
               <span>enzo.nmateluna@gmail.com</span>
               <span class="btn-hud__icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2L15 22L11 13L2 9L22 2Z"/></svg>
+                <span class="material-symbols-outlined">send</span>
               </span>
             </a>
 
             <a href="https://www.linkedin.com/in/enzo-nu%C3%B1ez-mateluna-5896a3136/" target="_blank" rel="noopener noreferrer" class="btn-hud btn-hud--secondary">
               <span>LinkedIn</span>
               <span class="btn-hud__icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+                <span class="material-symbols-outlined">north_east</span>
               </span>
             </a>
           </div>
@@ -823,6 +821,40 @@
       </footer>
     </div>
   </main>
+
+  <!-- RIGHT-SIDE FUTURISTIC TELEMETRY NODE TRACK (Option A — Projects downward on Desktop) -->
+  <nav class="hud-telemetry-track" id="hudTelemetryTrack" aria-label="Progreso de secciones">
+    <a href="#proyectos" class="hud-telemetry__node is-active" data-track-node="proyectos" aria-label="Ir a Proyectos">
+      <span class="hud-telemetry__label tabular" data-i18n="trackProj">01 PROY</span>
+      <span class="hud-telemetry__ring" aria-hidden="true"><span class="hud-telemetry__dot"></span></span>
+    </a>
+    <div class="hud-telemetry__subpips" aria-label="Proyectos destacados 1 a 4">
+      <button type="button" class="hud-telemetry__pip is-active" data-proj-pip="0" aria-label="Proyecto 1: Los Rios Arquitectos"></button>
+      <button type="button" class="hud-telemetry__pip" data-proj-pip="1" aria-label="Proyecto 2: Altafid"></button>
+      <button type="button" class="hud-telemetry__pip" data-proj-pip="2" aria-label="Proyecto 3: Bazhars"></button>
+      <button type="button" class="hud-telemetry__pip" data-proj-pip="3" aria-label="Proyecto 4: The House of Marley"></button>
+    </div>
+    <span class="hud-telemetry__filament" aria-hidden="true"></span>
+    <a href="#persona" class="hud-telemetry__node" data-track-node="persona" aria-label="Ir a Persona">
+      <span class="hud-telemetry__label tabular" data-i18n="trackPers">02 PERS</span>
+      <span class="hud-telemetry__ring" aria-hidden="true"><span class="hud-telemetry__dot"></span></span>
+    </a>
+    <span class="hud-telemetry__filament" aria-hidden="true"></span>
+    <a href="#experiencia" class="hud-telemetry__node" data-track-node="experiencia" aria-label="Ir a Experiencia">
+      <span class="hud-telemetry__label tabular" data-i18n="trackExp">03 EXP</span>
+      <span class="hud-telemetry__ring" aria-hidden="true"><span class="hud-telemetry__dot"></span></span>
+    </a>
+    <span class="hud-telemetry__filament" aria-hidden="true"></span>
+    <a href="#herramientas" class="hud-telemetry__node" data-track-node="herramientas" aria-label="Ir a Herramientas">
+      <span class="hud-telemetry__label tabular" data-i18n="trackStack">04 STCK</span>
+      <span class="hud-telemetry__ring" aria-hidden="true"><span class="hud-telemetry__dot"></span></span>
+    </a>
+    <span class="hud-telemetry__filament" aria-hidden="true"></span>
+    <a href="#bonus" class="hud-telemetry__node" data-track-node="bonus" aria-label="Ir a Bonus">
+      <span class="hud-telemetry__label tabular" data-i18n="trackBonus">05 BNS</span>
+      <span class="hud-telemetry__ring" aria-hidden="true"><span class="hud-telemetry__dot"></span></span>
+    </a>
+  </nav>
 
   <!-- FLOATING HUD SYSTEM DOCK (ES/EN Language + Soft 95% B&W High-Contrast Accessibility) -->
   <aside class="hud-sys-dock" id="sysDock" aria-label="Controles de idioma y accesibilidad">

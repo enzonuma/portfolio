@@ -45,6 +45,8 @@ const STORY_MARKS = (() => {
   const sProjInEnd = sHeroEnd + SCROLL_CONFIG.projectsEaseInPx;
   const sProjBeatsEnd = sProjInEnd + SCROLL_CONFIG.projectsPerItemPx * 4;
   const sMaskEnd = sProjBeatsEnd + SCROLL_CONFIG.projectsToPersonaMaskPx;
+  // Start illuminating Manifesto during the final 35% of the pixel-mask (organic scroll cue, zero extra HUD)
+  const sManifestoStart = sMaskEnd - Math.round(SCROLL_CONFIG.projectsToPersonaMaskPx * 0.35);
   const sFillEnd = sMaskEnd + SCROLL_CONFIG.personaManifestoFillPx;
   const total = sFillEnd + SCROLL_CONFIG.personaHoldCtaPx;
   return {
@@ -53,6 +55,7 @@ const STORY_MARKS = (() => {
     projInEnd: sProjInEnd / total,
     projBeatLen: SCROLL_CONFIG.projectsPerItemPx / total,
     projBeatsEnd: sProjBeatsEnd / total,
+    manifestoStart: sManifestoStart / total,
     maskEnd: sMaskEnd / total,
     fillEnd: sFillEnd / total
   };
@@ -347,9 +350,20 @@ export function initGsapMotion(onProjectScrollIndex) {
   const herramientasSection = document.getElementById("herramientas");
   const bonusSection = document.getElementById("bonus");
   const navLinks = Array.from(document.querySelectorAll(".hud-nav a[data-nav]"));
+  const telemetryTrack = document.getElementById("hudTelemetryTrack");
+  const trackNodes = Array.from(document.querySelectorAll(".hud-telemetry__node[data-track-node]"));
+  const trackOrder = ["proyectos", "persona", "experiencia", "herramientas", "bonus"];
 
   const setActiveNav = (id) => {
     navLinks.forEach((l) => l.classList.toggle("is-active", l.dataset.nav === id));
+    const activeIdx = trackOrder.indexOf(id);
+    if (activeIdx !== -1 && trackNodes.length) {
+      trackNodes.forEach((node) => {
+        const nIdx = trackOrder.indexOf(node.dataset.trackNode);
+        node.classList.toggle("is-active", nIdx === activeIdx);
+        node.classList.toggle("is-passed", nIdx < activeIdx);
+      });
+    }
   };
 
   // Trigger cyber-scramble write-in on header "enzo / núñez" whenever Hero finishes exiting
@@ -358,6 +372,7 @@ export function initGsapMotion(onProjectScrollIndex) {
   const setHeroGoneState = (gone) => {
     if (heroStage) heroStage.classList.toggle("is-hidden", gone);
     if (header) header.classList.toggle("is-hero-gone", gone);
+    if (telemetryTrack) telemetryTrack.classList.toggle("is-visible", gone);
     if (gone && !wasHeroGone && wordmarkLines.length) {
       scrambleText(wordmarkLines[0], 420);
       if (wordmarkLines[1]) {
@@ -382,13 +397,13 @@ export function initGsapMotion(onProjectScrollIndex) {
 
     const syncManifestoCharsForProgress = (p) => {
       if (!chars.length) return;
-      const fillSpan = Math.max(0.001, STORY_MARKS.fillEnd - STORY_MARKS.maskEnd);
-      const localP = Math.max(0, Math.min(1, (p - STORY_MARKS.maskEnd) / fillSpan));
+      const fillSpan = Math.max(0.001, STORY_MARKS.fillEnd - STORY_MARKS.manifestoStart);
+      const localP = Math.max(0, Math.min(1, (p - STORY_MARKS.manifestoStart) / fillSpan));
       const total = chars.length;
+      // Crisp hard step per character (terminal / brutalist switch, no soft gradient ramp)
+      const filledCount = Math.floor(localP * total + 0.0001);
       for (let i = 0; i < total; i++) {
-        const threshold = i / total;
-        const charP = Math.max(0, Math.min(1, (localP - threshold) / 0.06));
-        chars[i].style.opacity = String(0.44 + charP * 0.56);
+        chars[i].style.opacity = i < filledCount ? "1" : "0.44";
       }
     };
 
@@ -768,10 +783,10 @@ export function initGsapMotion(onProjectScrollIndex) {
     const syncMobManifesto = (p) => {
       const total = mobManifestoChars.length;
       if (!total) return;
+      const clamped = Math.max(0, Math.min(1, p));
+      const filledCount = Math.floor(clamped * total + 0.0001);
       for (let i = 0; i < total; i++) {
-        const th = i / total;
-        const cP = Math.max(0, Math.min(1, (p - th) / 0.1));
-        mobManifestoChars[i].style.opacity = String(0.44 + cP * 0.56);
+        mobManifestoChars[i].style.opacity = i < filledCount ? "1" : "0.44";
       }
     };
     let mobManifestoSt = null;

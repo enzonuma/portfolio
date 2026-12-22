@@ -7,7 +7,7 @@
 const COMMON = {
   es: {
     skipLink: "Saltar al caso de estudio",
-    backProjects: "proyectos",
+    backHomeHeader: "volver al inicio",
     navCta: "café pa’ conversar",
     crumbProjectPre: "proyecto",
     specType: "Tipo",
@@ -19,8 +19,13 @@ const COMMON = {
     zoomHint: "Ampliar",
     railProcessTag: "/// PROCESO",
     railModulesTag: "/// MÓDULOS",
+    protoLabel: "Prototipo:",
     protoDesktop: "Prototipo Desktop",
     protoMobile: "Prototipo Mobile",
+    protoDesktopTip: "Prototipo Desktop ↗",
+    protoMobileTip: "Prototipo Mobile ↗",
+    protoDesktopAria: "Abrir prototipo Desktop en Figma",
+    protoMobileAria: "Abrir prototipo Mobile en Figma",
     tabDesktop: "Desktop",
     tabMobile: "Mobile",
     tabUiKit: "UI Kit",
@@ -44,7 +49,7 @@ const COMMON = {
   },
   en: {
     skipLink: "Skip to case study",
-    backProjects: "projects",
+    backHomeHeader: "back home",
     navCta: "coffee & chat",
     crumbProjectPre: "project",
     specType: "Type",
@@ -56,8 +61,13 @@ const COMMON = {
     zoomHint: "Zoom",
     railProcessTag: "/// PROCESS",
     railModulesTag: "/// MODULES",
+    protoLabel: "Prototype:",
     protoDesktop: "Desktop Prototype",
     protoMobile: "Mobile Prototype",
+    protoDesktopTip: "Desktop Prototype ↗",
+    protoMobileTip: "Mobile Prototype ↗",
+    protoDesktopAria: "Open Desktop prototype in Figma",
+    protoMobileAria: "Open Mobile prototype in Figma",
     tabDesktop: "Desktop",
     tabMobile: "Mobile",
     tabUiKit: "UI Kit",
@@ -162,7 +172,7 @@ const CASES = {
       c5Cap6: "Comentarios antes de firma",
       c5Conclusion:
         "El resultado no fue solo un rediseño estético, sino una plataforma que transformó la claridad de uso en una clara oportunidad de negocio.",
-      nextLink: "Siguiente: Altafid"
+      nextLink: "Altafid"
     },
     en: {
       pageTitle: "Los Rios Arquitectos — Case Study | Enzo Núñez",
@@ -243,7 +253,7 @@ const CASES = {
       c5Cap6: "Pre-signature review comments",
       c5Conclusion:
         "The outcome wasn't just a visual refresh — it turned everyday clarity into a concrete business opportunity.",
-      nextLink: "Next: Altafid"
+      nextLink: "Altafid"
     }
   },
 
@@ -319,8 +329,8 @@ const CASES = {
       capTolQuiz: "Cuestionario de tolerancia",
       capRiskQuiz: "Cuestionario de riesgo",
 
-      prevLink: "← Los Rios Arquitectos",
-      nextLink: "Siguiente: Bazhars"
+      prevLink: "Los Rios Arquitectos",
+      nextLink: "Bazhars"
     },
     en: {
       pageTitle: "Altafid — Case Study | Enzo Núñez",
@@ -393,8 +403,8 @@ const CASES = {
       capTolQuiz: "Tolerance questionnaire",
       capRiskQuiz: "Risk questionnaire",
 
-      prevLink: "← Los Rios Arquitectos",
-      nextLink: "Next: Bazhars"
+      prevLink: "Los Rios Arquitectos",
+      nextLink: "Bazhars"
     }
   },
 
@@ -467,8 +477,8 @@ const CASES = {
         "Este proyecto ejemplifica cómo enfrentar desafíos complejos con recursos limitados. Sin datos de usuarios ni público definido, optamos por aprender de los mejores: estudiamos referentes globales, adaptamos sus soluciones al contexto local y priorizamos la simplicidad visual y funcional.",
       c5Conclusion:
         "El resultado no fue solo un rediseño, sino una base escalable y centrada en el usuario.",
-      prevLink: "← Altafid",
-      nextLink: "Siguiente: The House of Marley"
+      prevLink: "Altafid",
+      nextLink: "The House of Marley"
     },
     en: {
       pageTitle: "Bazhars — Case Study | Enzo Núñez",
@@ -538,8 +548,8 @@ const CASES = {
         "This project shows how to tackle complex challenges under tight constraints. Without user data or a defined audience, we learned from the best: studying global benchmarks, adapting them to the local market, and prioritizing visual and functional clarity.",
       c5Conclusion:
         "The result wasn't just a redesign, but a scalable, user-centered foundation.",
-      prevLink: "← Altafid",
-      nextLink: "Next: The House of Marley"
+      prevLink: "Altafid",
+      nextLink: "The House of Marley"
     }
   },
 
@@ -603,7 +613,7 @@ const CASES = {
         "Incluso con restricciones de un nuevo CMS y sin datos iniciales de reseñas, logramos una experiencia fiel a la marca global.",
       c5Conclusion:
         "Este proyecto demostró que, incluso con restricciones técnicas por un nuevo CMS y sin datos iniciales de reseñas, es posible crear una experiencia digital que refleje la esencia de una marca global.",
-      prevLink: "← Bazhars"
+      prevLink: "Bazhars"
     },
     en: {
       pageTitle: "The House of Marley — Case Study | Enzo Núñez",
@@ -664,7 +674,7 @@ const CASES = {
         "Even under new CMS constraints and zero starting reviews, we delivered an experience worthy of a global brand.",
       c5Conclusion:
         "This project proved that even with technical constraints from a new CMS and no starting review data, it's possible to craft a digital experience true to a global brand's essence.",
-      prevLink: "← Bazhars"
+      prevLink: "Bazhars"
     }
   }
 };
@@ -700,6 +710,20 @@ export function applyCaseLanguage(lang, { notify = true } = {}) {
     const key = el.dataset.ci18nHtml;
     if (key && dict[key] !== undefined) {
       el.innerHTML = dict[key];
+    }
+  });
+
+  document.querySelectorAll("[data-ci18n-aria]").forEach((el) => {
+    const key = el.dataset.ci18nAria;
+    if (key && dict[key] !== undefined) {
+      el.setAttribute("aria-label", dict[key]);
+    }
+  });
+
+  document.querySelectorAll("[data-ci18n-tooltip]").forEach((el) => {
+    const key = el.dataset.ci18nTooltip;
+    if (key && dict[key] !== undefined) {
+      el.setAttribute("data-tooltip", dict[key]);
     }
   });
 

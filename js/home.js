@@ -12,6 +12,7 @@ import { initAsciiHero } from "./ascii-hero.js";
 import { initDraggableWindows, triggerFlash, prefersReduced } from "./windows.js";
 import { initLanguage, getExperienceItem } from "./i18n.js";
 import { initAccessibilityDock } from "./a11y.js";
+import { initLookAt3D } from "./lookat-3d.js";
 import {
   initPreloader,
   initSmoothScroll,
@@ -172,6 +173,13 @@ function updateProjectUI(idx) {
   if (endLink) {
     endLink.classList.toggle("is-visible", idx === projectsData.length - 1);
   }
+
+  // 4. Sync right-side Telemetry Track project sub-pips (1..4)
+  document.querySelectorAll(".hud-telemetry__pip[data-proj-pip]").forEach((pip) => {
+    const pIdx = Number(pip.dataset.projPip);
+    pip.classList.toggle("is-active", pIdx === idx);
+    pip.setAttribute("aria-current", pIdx === idx ? "true" : "false");
+  });
 }
 
 function jumpToProject(idx) {
@@ -188,6 +196,14 @@ function initProjectsInteractions() {
   // Clicking a folder selects & scrolls to that pinned project beat
   document.querySelectorAll(".hud-folder__trigger").forEach((btn, idx) => {
     btn.addEventListener("click", () => jumpToProject(idx));
+  });
+
+  // Clicking right-side Telemetry sub-pips jumps straight to that pinned project
+  document.querySelectorAll(".hud-telemetry__pip[data-proj-pip]").forEach((pip) => {
+    pip.addEventListener("click", () => {
+      const idx = Number(pip.dataset.projPip);
+      if (Number.isFinite(idx)) jumpToProject(idx);
+    });
   });
 
   // Clicking right-column previews: prev/next navigates smoothly, active opens case study
@@ -258,7 +274,20 @@ function renderExperience(key, flash = false) {
 function initNavHighlight() {
   const sections = Array.from(document.querySelectorAll("main section[id], footer[id]"));
   const links = Array.from(document.querySelectorAll(".hud-nav a[data-nav]"));
+  const trackNodes = Array.from(document.querySelectorAll(".hud-telemetry__node[data-track-node]"));
+  const trackOrder = ["proyectos", "persona", "experiencia", "herramientas", "bonus"];
   if (!sections.length || !links.length) return;
+
+  const syncTrack = (id) => {
+    const mapped = id === "contacto" ? "bonus" : (id === "personaCards" ? "persona" : id);
+    const activeIdx = trackOrder.indexOf(mapped);
+    if (activeIdx === -1) return;
+    trackNodes.forEach((node) => {
+      const nIdx = trackOrder.indexOf(node.dataset.trackNode);
+      node.classList.toggle("is-active", nIdx === activeIdx);
+      node.classList.toggle("is-passed", nIdx < activeIdx);
+    });
+  };
 
   const obs = new IntersectionObserver(
     (entries) => {
@@ -266,6 +295,7 @@ function initNavHighlight() {
         if (entry.isIntersecting) {
           const id = entry.target.id;
           links.forEach((l) => l.classList.toggle("is-active", l.dataset.nav === id));
+          syncTrack(id);
         }
       });
     },
@@ -307,6 +337,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initProjectsInteractions();
   initDraggableWindows("windowsCanvas");
   initDraggableWindows("bonusCanvas");
+  initLookAt3D();
   initNavHighlight();
   initMobileMenu();
   renderExperience(activeExpKey, false);

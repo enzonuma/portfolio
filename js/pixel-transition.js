@@ -1,32 +1,83 @@
 /* ==========================================================================
-   V3 PIXEL MASK & CYBER-SCRAMBLE ENGINE (v4.3 — 60fps GPU SVG Mask + Sparks)
+   V3 PIXEL MASK & CYBER-SCRAMBLE ENGINE (v5.5 — Option P3: Phosphor Bloom +
+   Sub-Pixel Glitch at 60fps via Pre-Rendered Offscreen Additive Glow Sprites)
    - True transparent SVG pixel masking (reveals underlying content in place!)
-   - Element-scoped pixel dissolve/assemble (Cards -> Experiencia & Herramientas)
-   - White (#FFFFFF) + Orange (#FD5800) + Dark Purple (#190221) pixel sparks
-   - Cyber-glyph text scramble for Herramientas headers
+   - Element-scoped pixel dissolve/assemble (Cards -> Experiencia, Stack, Bonus)
+   - Option P3: Phosphor light halo + 2x2 sub-pixel shatter + glitch light streaks
+   - Full Soft 95% B&W High Contrast monochrome glow support
+   - Cyber-glyph text scramble for Header wordmark & Herramientas headers
    ========================================================================== */
 
 /**
- * CONFIGURACIÓN DE PÍXELES (ajusta aquí el tamaño de los cuadrados y colores)
+ * ============================================================================
+ * CONFIGURACIÓN DE PÍXELES, LUCES Y GLITCH (ajusta aquí para probar en local!)
+ * ============================================================================
+ * - glowIntensity: controla el brillo de los halos de luz (0.0 = sin luz,
+ *   0.50 = mitad de la intensidad del laboratorio, 1.0 = intensidad completa).
+ * - subPixelOpacity: intensidad de los sub-píxeles cuadrados fragmentados.
+ * - glitchStreakOpacity: intensidad de las líneas horizontales de señal/glitch.
  */
 export const PIXEL_CONFIG = {
-  viewportTileSize: 48, // Tamaño (px) de cuadrados en transición Proyectos -> Persona
-  elementTileSize: 28,  // Tamaño (px) de cuadrados en Cards y Experiencia
-  chipTileSize: 16,     // Tamaño (px) de cuadrados en chips de Herramientas
+  viewportTileSize: 48,      // Tamaño (px) de cuadrados en transición Proyectos -> Persona
+  elementTileSize: 28,       // Tamaño (px) de cuadrados en Cards, Experiencia y Bonus
+  chipTileSize: 16,          // Tamaño (px) de cuadrados en chips de Herramientas
+
+  glowIntensity: 0.50,       // <-- CAMBIA AQUÍ LA INTENSIDAD DE LAS LUCES (ej: 0.30 | 0.50 | 0.85 | 1.0)
+  subPixelOpacity: 0.82,     // Visibilidad de los sub-píxeles cuadrados (0.0 a 1.0)
+  glitchStreakOpacity: 0.70, // Visibilidad de las rayas horizontales de glitch (0.0 a 1.0)
+
   sparkColors: [
-    "#FFFFFF", // Blanco (destello)
-    "#FD5800", // Naranja marca
-    "#FF7126", // Naranja brillante
-    "#190221"  // Morado oscuro HUD
+    "#FFFFFF", // 0: Blanco destello núcleo
+    "#FD5800", // 1: Naranja marca
+    "#FF7933", // 2: Naranja luminoso
+    "#FFD8C2"  // 3: Crema cálido HUD
   ]
 };
 
-const HIGH_CONTRAST_SPARKS = ["#F4F1EA", "#B8B3A8", "#5E5A52", "#0D0D0D"];
+const HIGH_CONTRAST_SPARKS = ["#F4F1EA", "#D6D1C6", "#A9A49A", "#FFFFFF"];
+
+function isHighContrast() {
+  return document.documentElement.dataset.theme === "high-contrast";
+}
 
 function getActiveSparkColors() {
-  return document.documentElement.dataset.theme === "high-contrast"
-    ? HIGH_CONTRAST_SPARKS
-    : PIXEL_CONFIG.sparkColors;
+  return isHighContrast() ? HIGH_CONTRAST_SPARKS : PIXEL_CONFIG.sparkColors;
+}
+
+/* Pre-rendered additive radial glow sprites — zero ctx.shadowBlur = locked 60fps! */
+function makeGlowSprite(innerColor, midColor, outerRgba, size = 64) {
+  const c = document.createElement("canvas");
+  c.width = size;
+  c.height = size;
+  const g = c.getContext("2d");
+  if (!g) return c;
+  const half = size / 2;
+  const grad = g.createRadialGradient(half, half, 2, half, half, half);
+  grad.addColorStop(0, innerColor);
+  grad.addColorStop(0.32, midColor);
+  grad.addColorStop(1, outerRgba);
+  g.fillStyle = grad;
+  g.fillRect(0, 0, size, size);
+  return c;
+}
+
+let cachedSprites = null;
+function getGlowSprites() {
+  if (!cachedSprites) {
+    cachedSprites = {
+      brand: {
+        white: makeGlowSprite("rgba(255, 255, 255, 0.95)", "rgba(255, 216, 194, 0.48)", "rgba(255, 216, 194, 0)"),
+        orange: makeGlowSprite("rgba(255, 236, 214, 0.90)", "rgba(253, 88, 0, 0.58)", "rgba(253, 88, 0, 0)"),
+        magenta: makeGlowSprite("rgba(255, 210, 255, 0.78)", "rgba(218, 66, 255, 0.40)", "rgba(107, 6, 134, 0)")
+      },
+      hc: {
+        white: makeGlowSprite("rgba(244, 241, 234, 0.92)", "rgba(244, 241, 234, 0.42)", "rgba(244, 241, 234, 0)"),
+        orange: makeGlowSprite("rgba(244, 241, 234, 0.80)", "rgba(214, 209, 198, 0.36)", "rgba(214, 209, 198, 0)"),
+        magenta: makeGlowSprite("rgba(214, 209, 198, 0.70)", "rgba(170, 165, 155, 0.28)", "rgba(170, 165, 155, 0)")
+      }
+    };
+  }
+  return isHighContrast() ? cachedSprites.hc : cachedSprites.brand;
 }
 
 const SVG_NS = "http://www.w3.org/2000/svg";
@@ -49,6 +100,56 @@ function getDefsContainer() {
     document.body.appendChild(svg);
   }
   return svg.querySelector("defs");
+}
+
+/**
+ * Shared Option P3 Renderer (Phosphor Bloom + Sub-Pixel Shatter + Glitch Streak)
+ */
+function drawOptionP3Tile(ctx, x, y, tw, th, intensity, tile, colors, sprites, jitterFrame, compact = false) {
+  const cx = x + tw * 0.5;
+  const cy = y + th * 0.5;
+  const glowScale = Math.max(0, Math.min(1.5, PIXEL_CONFIG.glowIntensity));
+  const subAlpha = Math.max(0, Math.min(1, PIXEL_CONFIG.subPixelOpacity));
+  const streakAlpha = Math.max(0, Math.min(1, PIXEL_CONFIG.glitchStreakOpacity));
+
+  ctx.save();
+  ctx.globalCompositeOperation = "lighter";
+
+  // 1. Soft Phosphor Light Bloom (exact 50% of lab intensity by default via glowIntensity: 0.50)
+  if (glowScale > 0.01) {
+    const pulse = 0.84 + 0.16 * Math.sin(jitterFrame * 0.65 + tile.c * 2.4 + tile.r * 1.7);
+    const baseHaloAlpha = compact ? 0.62 : 0.78;
+    ctx.globalAlpha = Math.min(1, intensity * pulse * baseHaloAlpha * glowScale);
+    const spr = tile.sparkPick > 0.80 ? sprites.white : (tile.sparkPick > 0.48 ? sprites.orange : sprites.magenta);
+    const hs = Math.max(tw, th) * (compact ? 1.45 : 1.65 + intensity * 0.55);
+    ctx.drawImage(spr, cx - hs / 2, cy - hs / 2, hs, hs);
+  }
+
+  // 2. Fragmented Luminous Sub-Pixels (2x2 shatter inside tile)
+  const subW = Math.max(3, tw * 0.46);
+  const subH = Math.max(3, th * 0.46);
+  const shiftRange = compact ? 3.5 : 6.5;
+  const shift = (hash(tile.c + jitterFrame, tile.r, 61) - 0.5) * shiftRange * intensity;
+
+  ctx.globalAlpha = intensity * subAlpha;
+  ctx.fillStyle = tile.sparkPick > 0.80 ? colors[0] : colors[1];
+  ctx.fillRect(x + shift, y + 1, subW, subH);
+
+  if (tile.glitchSeed > 0.38) {
+    ctx.fillStyle = tile.sparkPick > 0.60 ? colors[3] : colors[2];
+    ctx.fillRect(x + subW - shift * 0.8, y + subH + 1, Math.max(2.5, subW * 0.82), Math.max(2.5, subH * 0.82));
+  }
+
+  // 3. Crisp Horizontal Glitch Light-Needle
+  if (tile.glitchSeed > (compact ? 0.76 : 0.70) && streakAlpha > 0.01) {
+    ctx.globalAlpha = intensity * streakAlpha;
+    ctx.fillStyle = colors[0];
+    const extra = compact ? 5 : 14;
+    const streakH = compact ? 1.5 : 2;
+    ctx.fillRect(x - extra * 0.5 + shift * 1.8, cy - streakH * 0.5, tw + extra, streakH);
+  }
+
+  ctx.restore();
 }
 
 /**
@@ -100,7 +201,6 @@ export function createViewportPixelMask(targetEl, sparkCanvasId = "pixelDissolve
 
     const cellW = 1 / cols;
     const cellH = 1 / rows;
-    // Slight overlap prevents hairline seams between masked squares
     const overlapX = cellW * 0.04;
     const overlapY = cellH * 0.04;
     const frag = document.createDocumentFragment();
@@ -117,19 +217,18 @@ export function createViewportPixelMask(targetEl, sparkCanvasId = "pixelDissolve
         rect.setAttribute("fill", "#fff");
         frag.appendChild(rect);
 
-        // Spatial clustered dissolve threshold (0.02..0.96)
         const cluster = hash(Math.floor(c / 2), Math.floor(r / 2), 17) * 0.42;
         const fine = hash(c, r, 43) * 0.42;
         const diagBias = (nx * 0.08 + (1 - ny) * 0.08);
         const threshold = Math.min(0.96, Math.max(0.02, cluster + fine + diagBias));
-        const sparkPick = hash(c, r, 97);
 
         tiles.push({
           rect,
           c,
           r,
           threshold,
-          sparkPick,
+          sparkPick: hash(c, r, 97),
+          glitchSeed: hash(c, r, 151),
           hidden: false
         });
       }
@@ -187,8 +286,8 @@ export function createViewportPixelMask(targetEl, sparkCanvasId = "pixelDissolve
       targetEl.classList.add("is-pixel-masked");
     }
 
-    const sweep = t * 1.14;
-    const band = 0.14;
+    const sweep = t * 1.15;
+    const band = 0.16;
 
     if (ctx && canvas) {
       if (!sparksActive) {
@@ -199,12 +298,13 @@ export function createViewportPixelMask(targetEl, sparkCanvasId = "pixelDissolve
     }
 
     const colors = getActiveSparkColors();
+    const sprites = getGlowSprites();
+    const jitterFrame = Math.floor(t * 28 + performance.now() / 110);
 
     for (let i = 0; i < tiles.length; i++) {
       const tile = tiles[i];
       const shouldHide = tile.threshold < sweep - band * 0.35;
 
-      // Only mutate SVG DOM attribute when tile crosses threshold (keeps 60fps!)
       if (shouldHide !== tile.hidden) {
         tile.hidden = shouldHide;
         tile.rect.setAttribute("fill", shouldHide ? "#000" : "#fff");
@@ -212,20 +312,9 @@ export function createViewportPixelMask(targetEl, sparkCanvasId = "pixelDissolve
 
       if (ctx) {
         const dist = Math.abs(tile.threshold - sweep);
-        if (dist < band && tile.sparkPick > 0.36) {
-          const x = tile.c * tileW;
-          const y = tile.r * tileH;
-          if (tile.sparkPick > 0.84) {
-            ctx.fillStyle = colors[0]; // Crisp White (#FFFFFF)
-          } else if (tile.sparkPick > 0.64) {
-            ctx.fillStyle = colors[1]; // Brand Orange (#FD5800)
-          } else if (tile.sparkPick > 0.50) {
-            ctx.fillStyle = colors[2]; // Bright Orange (#FF7126)
-          } else {
-            ctx.fillStyle = colors[3]; // Deep HUD Purple (#190221)
-          }
-          const inset = tile.sparkPick > 0.84 ? 3 : 1;
-          ctx.fillRect(x + inset, y + inset, Math.max(4, tileW - inset * 2), Math.max(4, tileH - inset * 2));
+        if (dist < band && tile.sparkPick > 0.30) {
+          const intensity = 1 - dist / band;
+          drawOptionP3Tile(ctx, tile.c * tileW, tile.r * tileH, tileW, tileH, intensity, tile, colors, sprites, jitterFrame, false);
         }
       }
     }
@@ -249,7 +338,7 @@ export function createViewportPixelMask(targetEl, sparkCanvasId = "pixelDissolve
 
 /**
  * Element-scoped pixel dissolve / assemble controller (ONLY the element itself — NOT the whole screen!)
- * Uses lightweight SVG objectBoundingBox mask + scoped spark canvas inside the element.
+ * Uses lightweight SVG objectBoundingBox mask + Option P3 phosphor glow & sub-pixel glitch canvas.
  */
 export function createElementPixelMask(element, { mode = "dissolve", tileSize = PIXEL_CONFIG.elementTileSize, seed = 31 } = {}) {
   const defs = getDefsContainer();
@@ -277,6 +366,7 @@ export function createElementPixelMask(element, { mode = "dissolve", tileSize = 
   let tiles = [];
   let maskApplied = false;
   let sparksOn = false;
+  const isCompact = tileSize <= 20;
 
   function build() {
     const w = Math.max(80, Math.round(element.clientWidth || 240));
@@ -315,6 +405,7 @@ export function createElementPixelMask(element, { mode = "dissolve", tileSize = 
           r,
           threshold: th,
           sparkPick: hash(c, r, seed + 53),
+          glitchSeed: hash(c, r, seed + 109),
           visible: mode === "dissolve"
         });
       }
@@ -373,6 +464,8 @@ export function createElementPixelMask(element, { mode = "dissolve", tileSize = 
     const tw = sparkCanvas.width / cols;
     const thPx = sparkCanvas.height / rows;
     const colors = getActiveSparkColors();
+    const sprites = getGlowSprites();
+    const jitterFrame = Math.floor(t * 24 + performance.now() / 110);
 
     if (ctx) {
       if (!sparksOn) {
@@ -396,12 +489,9 @@ export function createElementPixelMask(element, { mode = "dissolve", tileSize = 
 
       if (ctx) {
         const dist = Math.abs(tile.threshold - sweep);
-        if (dist < band && tile.sparkPick > 0.34) {
-          if (tile.sparkPick > 0.82) ctx.fillStyle = colors[0];      // White
-          else if (tile.sparkPick > 0.58) ctx.fillStyle = colors[1]; // Orange
-          else if (tile.sparkPick > 0.44) ctx.fillStyle = colors[2]; // Light orange
-          else ctx.fillStyle = colors[3];                            // Deep purple
-          ctx.fillRect(tile.c * tw + 1, tile.r * thPx + 1, Math.max(3, tw - 2), Math.max(3, thPx - 2));
+        if (dist < band && tile.sparkPick > 0.32) {
+          const intensity = 1 - dist / band;
+          drawOptionP3Tile(ctx, tile.c * tw, tile.r * thPx, tw, thPx, intensity, tile, colors, sprites, jitterFrame, isCompact);
         }
       }
     }
@@ -424,7 +514,7 @@ export function createElementPixelMask(element, { mode = "dissolve", tileSize = 
 }
 
 /**
- * Cyber-glyph scramble decode effect for HUD titles (Herramientas)
+ * Cyber-glyph scramble decode effect for HUD titles (Header wordmark & Herramientas)
  * Cycles retro symbols then locks real characters left-to-right at 60fps.
  */
 const SCRAMBLE_GLYPHS = "!@#$%/\\<>[]{}01XY*+=-";

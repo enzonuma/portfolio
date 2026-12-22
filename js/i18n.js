@@ -95,7 +95,12 @@ export const I18N_DICT = {
     footerMonument: "Conversemos!",
     footerLead: "Si te gustó mi trabajo y/o perfil, cuéntame qué desafío tiene tu producto o equipo y veamos cómo resolverlo juntos.",
     sysContrastLabel: "Alto contraste",
-    sysContrastShort: "Contraste"
+    sysContrastShort: "Contraste",
+    trackProj: "01 PROY",
+    trackPers: "02 PERS",
+    trackExp: "03 EXP",
+    trackStack: "04 STCK",
+    trackBonus: "05 BNS"
   },
   en: {
     pageTitle: "Enzo Núñez — Product Designer & UX Strategist",
@@ -188,7 +193,12 @@ export const I18N_DICT = {
     footerMonument: "Let's talk!",
     footerLead: "If you liked my work or profile, tell me about the challenge your product or team is facing and let's solve it together.",
     sysContrastLabel: "High contrast",
-    sysContrastShort: "Contrast"
+    sysContrastShort: "Contrast",
+    trackProj: "01 PROJ",
+    trackPers: "02 PERS",
+    trackExp: "03 EXP",
+    trackStack: "04 STCK",
+    trackBonus: "05 BNS"
   }
 };
 

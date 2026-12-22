@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inconsolata:wght@400;500;700&display=swap" rel="stylesheet" />
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..24,300..500,0,0" rel="stylesheet" />
 
   <link rel="stylesheet" href="../css/tokens.css" />
   <link rel="stylesheet" href="../css/base.css" />
@@ -39,25 +39,15 @@
       </a>
 
       <div class="case-header-right">
-        <a href="../index.html#proyectos" class="hud-link case-header-back">
+        <a href="../index.html" class="hud-link case-header-back">
           <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
-          <span data-ci18n="backProjects">proyectos</span>
+          <span data-ci18n="backHomeHeader">volver al inicio</span>
         </a>
-
-        <nav class="case-pager tabular" aria-label="Navegación entre proyectos">
-          <a href="los-rios.html" class="case-pager__btn" aria-label="Proyecto anterior: Los Rios Arquitectos">
-            <span class="material-symbols-outlined" aria-hidden="true">chevron_left</span>
-          </a>
-          <span class="case-pager__count">02 / 04</span>
-          <a href="bazhars.html" class="case-pager__btn" aria-label="Siguiente proyecto: Bazhars">
-            <span class="material-symbols-outlined" aria-hidden="true">chevron_right</span>
-          </a>
-        </nav>
 
         <a href="#contacto" class="btn-hud btn-hud--primary btn-hud--sm case-header-cta">
           <span data-ci18n="navCta">café pa’ conversar</span>
           <span class="btn-hud__icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2L15 22L11 13L2 9L22 2Z"/></svg>
+            <span class="material-symbols-outlined">send</span>
           </span>
         </a>
       </div>
@@ -116,7 +106,7 @@
       </div>
 
       <div class="case-hero-media">
-        <img src="../assets/cases/altafid/32.png" alt="Mockup principal de la plataforma fintech Altafid" style="view-transition-name: altafid-hero;" />
+        <img src="../assets/c28e1.png" alt="Captura principal de la plataforma fintech Altafid" style="view-transition-name: altafid-hero;" />
         <span class="case-hero-media__hint" aria-hidden="true">
           <span class="material-symbols-outlined">zoom_in</span>
           <span data-ci18n="zoomHint">Ampliar</span>
@@ -652,12 +642,15 @@
     <!-- NEXT / PREV MISSION BAR -->
     <nav class="next-case-bar" aria-label="Navegación de casos">
       <a href="los-rios.html" class="btn-hud btn-hud--secondary">
-        <span data-ci18n="prevLink">← Los Rios Arquitectos</span>
+        <span class="btn-hud__icon btn-hud__icon--static btn-hud__icon--lead" aria-hidden="true">
+          <span class="material-symbols-outlined">arrow_back</span>
+        </span>
+        <span data-ci18n="prevLink">Los Rios Arquitectos</span>
       </a>
       <a href="bazhars.html" class="btn-hud btn-hud--secondary">
-        <span data-ci18n="nextLink">Siguiente: Bazhars</span>
-        <span class="btn-hud__icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
+        <span data-ci18n="nextLink">Bazhars</span>
+        <span class="btn-hud__icon btn-hud__icon--static btn-hud__icon--trail" aria-hidden="true">
+          <span class="material-symbols-outlined">arrow_forward</span>
         </span>
       </a>
     </nav>
@@ -686,14 +679,14 @@
           <a href="mailto:enzo.nmateluna@gmail.com" class="btn-hud btn-hud--primary">
             <span>enzo.nmateluna@gmail.com</span>
             <span class="btn-hud__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2L15 22L11 13L2 9L22 2Z"/></svg>
+              <span class="material-symbols-outlined">send</span>
             </span>
           </a>
 
           <a href="https://www.linkedin.com/in/enzo-nu%C3%B1ez-mateluna-5896a3136/" target="_blank" rel="noopener noreferrer" class="btn-hud btn-hud--secondary">
             <span>LinkedIn</span>
             <span class="btn-hud__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+              <span class="material-symbols-outlined">north_east</span>
             </span>
           </a>
         </div>

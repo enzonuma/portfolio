@@ -113,9 +113,15 @@
   overflow: hidden;
   background: transparent;
   display: grid;
-  grid-template-rows: 1fr auto;
-  padding: calc(var(--header-height) + clamp(0.6rem, 2vh, 1.4rem)) var(--container-pad-x) clamp(4.4rem, 7vh, 5.2rem);
+  grid-template-rows: 1fr;
+  padding: calc(var(--header-height) + clamp(0.3rem, 1vh, 0.75rem)) var(--container-pad-x) 4.8rem;
   will-change: opacity;
+}
+
+@media (min-width: 960px) {
+  .hero-stage {
+    padding: calc(var(--header-height) + 0.15rem) var(--container-pad-x) clamp(2rem, 3.6vh, 2.85rem);
+  }
 }
 
 @media (max-width: 959px) {
@@ -197,6 +203,15 @@
   .hero-giant {
     font-size: clamp(7rem, 18.75vw, 22.5rem); /* Exact 360px at 1920x1080 */
   }
+  /* Compensate Chakra Petch lowercase ascender whitespace so "enzo" aligns high near header (new-hero-portfolio.png) */
+  #heroEnzo {
+    margin-top: -0.14em;
+  }
+}
+
+.hero-giant__tilt {
+  display: inline-block;
+  will-change: transform;
 }
 
 .hero-giant--right { align-self: flex-end; text-align: right; }
@@ -222,8 +237,9 @@
 .hero-scroll-assist {
   position: absolute;
   left: 50%;
-  bottom: clamp(1rem, 2.2vh, 1.8rem);
-  transform: translateX(-50%);
+  bottom: 0.65rem;
+  transform: translateX(-50%) scale(0.82);
+  transform-origin: center bottom;
   z-index: 4;
   display: flex;
   flex-direction: column;
@@ -239,6 +255,7 @@
   .hero-scroll-assist {
     left: 37%;
     bottom: clamp(2.8rem, 6vh, 4.4rem);
+    transform: translateX(-50%);
   }
 }
 
@@ -270,7 +287,7 @@
 }
 
 @media (min-width: 768px) {
-  .hero-roles { align-self: flex-start; padding-top: clamp(1.2rem, 3.8vw, 3.6rem); }
+  .hero-roles { align-self: flex-start; padding-top: clamp(0.6rem, 2.2vw, 2rem); }
 }
 
 .hero-bio {
@@ -284,6 +301,13 @@
   color: var(--palette-white);
   will-change: transform, opacity;
   text-shadow: 0 2px 12px rgba(25, 2, 33, 0.85);
+}
+
+@media (min-width: 960px) {
+  /* Keep bottom-left bio comfortably clear of floating #hudSysDock while letting "núñez" sit near bottom-right */
+  .hero-bio {
+    margin-bottom: clamp(2.4rem, 4.4vh, 3.2rem);
+  }
 }
 
 .hero-bio strong { color: var(--palette-white); font-weight: 700; }
@@ -387,10 +411,19 @@
   .projects-stage {
     position: relative;
     height: 100svh;
-    padding-block: calc(var(--header-height) + 1rem) clamp(2.5rem, 5vh, 3.75rem);
+    padding-block: 0;
     display: flex;
     flex-direction: column;
     overflow: hidden;
+  }
+
+  /* Anchor breadcrumb directly beneath header so desktop grid centers optically at true 50% viewport (matching Telemetry Track) */
+  .projects-stage > .section-crumb {
+    position: absolute;
+    top: calc(var(--header-height) + 0.5rem);
+    left: var(--container-pad-x);
+    margin-bottom: 0;
+    z-index: 8;
   }
 }
 
@@ -399,10 +432,12 @@
 @media (min-width: 960px) {
   .projects-desktop-grid {
     flex: 1;
+    height: 100%;
     min-height: 0;
     display: grid;
     grid-template-columns: minmax(400px, 0.34fr) 0.66fr;
     gap: clamp(2.5rem, 5.5vw, 6.5rem);
+    padding-right: clamp(56px, 4.8vw, 92px);
     align-items: center;
     position: relative;
   }
@@ -603,10 +638,10 @@
   padding-top: var(--space-2);
 }
 
-/* Right Column: 3-Slot Vertical Preview Stage */
+/* Right Column: 3-Slot Vertical Preview Stage (exact 100% height so active card locks to true 50% viewport!) */
 .preview-stage {
   position: relative;
-  height: calc(100svh - var(--header-height) - 4.2rem);
+  height: 100%;
   width: 100%;
   display: grid;
   place-items: center;
@@ -955,10 +990,18 @@
     inset: 0;
     z-index: 10;
     border-top: none;
-    padding-block: calc(var(--header-height) + 1rem) 2rem;
+    padding-block: 0;
     display: flex;
     flex-direction: column;
     justify-content: center;
+  }
+
+  .exp-stage-layer .section-crumb {
+    position: absolute;
+    top: calc(var(--header-height) + 0.5rem);
+    left: var(--container-pad-x);
+    margin-bottom: 0;
+    z-index: 8;
   }
 }
 
@@ -1018,6 +1061,16 @@
 .hud-window.is-dragging { will-change: transform; cursor: grabbing; }
 
 @media (min-width: 960px) {
+  /* Composes drag offset (windows.js) + 3D Cockpit Look-At tilt (lookat-3d.js) with zero conflict */
+  .hud-window {
+    transform:
+      translate3d(var(--drag-x, 0px), var(--drag-y, 0px), 0)
+      perspective(1150px)
+      rotateX(var(--tilt-rx, 0deg))
+      rotateY(var(--tilt-ry, 0deg));
+    will-change: transform;
+  }
+
   /* Wide descending staircase across expanded playground so all 3 are visible with ample drag room! */
   .windows-free-field .hud-window { position: absolute; width: min(445px, 31%); }
   .hud-window[data-window="multifacetico"] { top: 0%; left: 0.5%; z-index: 3; }
@@ -1145,11 +1198,12 @@
   .exp-arcade {
     grid-template-columns: repeat(12, minmax(0, 1fr));
     gap: var(--space-10);
+    padding-right: clamp(56px, 4.8vw, 92px);
     align-items: center;
   }
   .exp-roster { grid-column: 1 / 5; }
-  /* Wide negative space in col 5, telemetry balanced in cols 6-13 */
-  .exp-readout { grid-column: 6 / 13; margin-top: 2rem; }
+  /* Wide negative space in col 5, telemetry balanced on the same optical centerline in cols 6-13 */
+  .exp-readout { grid-column: 6 / 13; margin-top: 0; }
 }
 
 .exp-roster {
@@ -1550,3 +1604,151 @@
 }
 
 .lang-row__level { font-size: 0.78rem; color: var(--text-caption); text-align: right; }
+
+/* --------------------------------------------------------------------------
+   RIGHT-SIDE FUTURISTIC TELEMETRY NODE TRACK (Option A — ui-misclaneous-example-1.jpg)
+   Desktop ONLY (>= 960px), appears smoothly from Projects downward (hidden in Hero)
+   -------------------------------------------------------------------------- */
+.hud-telemetry-track {
+  display: none;
+}
+
+@media (min-width: 960px) {
+  .hud-telemetry-track {
+    position: fixed;
+    right: clamp(0.85rem, 1.45vw, 1.5rem);
+    top: 50%;
+    transform: translate(14px, -50%);
+    z-index: 520;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 5px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 420ms var(--ease-quick), transform 420ms var(--ease-quick);
+  }
+
+  .hud-telemetry-track.is-visible {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translate(0, -50%);
+  }
+}
+
+.hud-telemetry__node {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 2px;
+  text-decoration: none;
+  font-family: var(--font-family-mono);
+  cursor: pointer;
+}
+
+.hud-telemetry__label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255, 224, 208, 0.36);
+  opacity: 0;
+  transform: translateX(4px);
+  transition: opacity 220ms ease, transform 220ms ease, color 220ms ease;
+  text-shadow: 0 2px 8px rgba(25, 2, 33, 0.85);
+}
+
+.hud-telemetry__node.is-active .hud-telemetry__label,
+.hud-telemetry__node:hover .hud-telemetry__label,
+.hud-telemetry__node:focus-visible .hud-telemetry__label {
+  opacity: 1;
+  transform: translateX(0);
+  color: #ffd8c2;
+}
+
+.hud-telemetry__ring {
+  position: relative;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 216, 194, 0.45);
+  background: rgba(25, 2, 33, 0.55);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: border-color 260ms ease, box-shadow 260ms ease, transform 220ms ease;
+}
+
+.hud-telemetry__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--palette-orange-500);
+  transform: scale(0);
+  opacity: 0;
+  transition: transform 260ms var(--ease-quick), opacity 260ms ease;
+}
+
+.hud-telemetry__node.is-passed .hud-telemetry__dot {
+  transform: scale(0.65);
+  opacity: 0.65;
+  background: #ffd8c2;
+}
+
+.hud-telemetry__node.is-active .hud-telemetry__ring {
+  border-color: var(--palette-orange-500);
+  box-shadow: var(--glow-orange-soft);
+  transform: scale(1.12);
+}
+
+.hud-telemetry__node.is-active .hud-telemetry__dot {
+  transform: scale(1);
+  opacity: 1;
+  background: var(--palette-orange-500);
+  box-shadow: 0 0 8px rgba(253, 88, 0, 0.9);
+}
+
+.hud-telemetry__node:hover .hud-telemetry__ring {
+  border-color: var(--palette-orange-500);
+}
+
+.hud-telemetry__filament {
+  width: 1px;
+  height: 16px;
+  margin-right: 6.5px;
+  border-right: 1px dashed rgba(255, 216, 194, 0.34);
+  pointer-events: none;
+}
+
+/* 4 Interactive Project Sub-Pips directly under Node 01 (Proyectos) */
+.hud-telemetry__subpips {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  margin-right: 3px;
+  padding-block: 3px;
+}
+
+.hud-telemetry__pip {
+  width: 8px;
+  height: 10px;
+  padding: 0;
+  border-radius: 2px;
+  background: rgba(255, 216, 194, 0.24);
+  border: 1px solid rgba(255, 216, 194, 0.25);
+  transition: background-color 260ms ease, height 260ms var(--ease-quick), box-shadow 260ms ease, border-color 260ms ease;
+}
+
+.hud-telemetry__pip:hover {
+  background: rgba(253, 88, 0, 0.65);
+  border-color: var(--palette-orange-500);
+}
+
+.hud-telemetry__pip.is-active {
+  height: 16px;
+  background: var(--palette-orange-500);
+  border-color: var(--palette-orange-500);
+  box-shadow: 0 0 8px rgba(253, 88, 0, 0.9);
+}

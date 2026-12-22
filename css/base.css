@@ -121,6 +121,13 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
 @keyframes vt-out { from { opacity: 1; } to { opacity: 0; } }
 @keyframes vt-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 
+/* Hide top 2px scroll rail on Home Desktop (replaced by right-side Telemetry Node Track from Projects down) */
+@media (min-width: 960px) {
+  .home-page .scroll-rail {
+    display: none;
+  }
+}
+
 /* Scroll Progress Rail */
 .scroll-rail {
   position: fixed;
@@ -489,7 +496,7 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
   --chamfer-btn: 11px;
 }
 
-/* Clean icon slide-in (Quick / 375ms, zero animation inside icon) */
+/* Clean icon slide-in for action CTAs (Quick / 375ms, Material Symbols Outlined) */
 .btn-hud__icon {
   display: inline-flex;
   align-items: center;
@@ -506,6 +513,13 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
     transform var(--duration-btn) var(--ease-quick);
 }
 
+.btn-hud__icon .material-symbols-outlined {
+  font-size: 19px;
+  line-height: 1;
+  font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 20;
+  flex-shrink: 0;
+}
+
 .btn-hud__icon svg {
   width: 20px;
   height: 20px;
@@ -518,6 +532,39 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
   margin-left: 10px;
   opacity: 1;
   transform: translateX(0);
+}
+
+/* Always-visible directional icon for navigation buttons (Prev/Next/Back — unambiguous on desktop & touch) */
+.btn-hud__icon--static {
+  max-width: 24px;
+  opacity: 0.92;
+  overflow: visible;
+  transform: translateX(0);
+  transition: transform var(--duration-btn) var(--ease-quick), opacity var(--duration-fast) ease;
+}
+
+.btn-hud__icon--lead {
+  margin-left: 0;
+  margin-right: 9px;
+}
+
+.btn-hud__icon--trail {
+  margin-left: 9px;
+  margin-right: 0;
+}
+
+.btn-hud:hover .btn-hud__icon--lead,
+.btn-hud:focus-visible .btn-hud__icon--lead {
+  margin-left: 0;
+  opacity: 1;
+  transform: translateX(-3px);
+}
+
+.btn-hud:hover .btn-hud__icon--trail,
+.btn-hud:focus-visible .btn-hud__icon--trail {
+  margin-left: 9px;
+  opacity: 1;
+  transform: translateX(3px);
 }
 
 /* Alias .btn / .btn-primary / .btn-secondary so case-study pages inherit seamlessly */
@@ -1132,6 +1179,41 @@ html[data-theme="high-contrast"] .hero-scroll-assist path,
 html[data-theme="high-contrast"] .hero-scroll-assist rect,
 html[data-theme="high-contrast"] .hero-scroll-assist line {
   stroke: #f4f1ea !important;
+}
+
+html[data-theme="high-contrast"] .hud-telemetry__ring {
+  background: #0d0d0d !important;
+  border-color: rgba(244, 241, 234, 0.5) !important;
+}
+
+html[data-theme="high-contrast"] .hud-telemetry__node.is-active .hud-telemetry__ring {
+  border-color: #f4f1ea !important;
+  box-shadow: 0 0 10px rgba(244, 241, 234, 0.55) !important;
+}
+
+html[data-theme="high-contrast"] .hud-telemetry__filament {
+  border-right-color: rgba(244, 241, 234, 0.35) !important;
+}
+
+html[data-theme="high-contrast"] .hud-telemetry__pip {
+  background: rgba(244, 241, 234, 0.22) !important;
+  border-color: rgba(244, 241, 234, 0.35) !important;
+}
+
+html[data-theme="high-contrast"] .hud-telemetry__dot,
+html[data-theme="high-contrast"] .hud-telemetry__pip.is-active {
+  background: #f4f1ea !important;
+  border-color: #f4f1ea !important;
+  box-shadow: 0 0 8px rgba(244, 241, 234, 0.55) !important;
+}
+
+html[data-theme="high-contrast"] .hud-telemetry__label {
+  color: rgba(244, 241, 234, 0.55);
+}
+
+html[data-theme="high-contrast"] .hud-telemetry__node.is-active .hud-telemetry__label,
+html[data-theme="high-contrast"] .hud-telemetry__node:hover .hud-telemetry__label {
+  color: #f4f1ea;
 }
 
 /* Tiered Reduced Motion (WCAG 2.3.3) */

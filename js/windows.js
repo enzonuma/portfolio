@@ -32,7 +32,8 @@ export function initDraggableWindows(canvasId = "windowsCanvas") {
 
   function applyOffset(win, x, y) {
     offsets.set(win.dataset.window, { x, y });
-    win.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+    win.style.setProperty("--drag-x", `${x}px`);
+    win.style.setProperty("--drag-y", `${y}px`);
   }
 
   function clampOffset(win, targetX, targetY) {
@@ -80,6 +81,8 @@ export function initDraggableWindows(canvasId = "windowsCanvas") {
       if (!isDesktop()) return;
       dragging = true;
       focusWindow(win, true);
+      win.style.setProperty("--tilt-rx", "0deg");
+      win.style.setProperty("--tilt-ry", "0deg");
       startX = e.clientX;
       startY = e.clientY;
       origin = { ...(offsets.get(win.dataset.window) || { x: 0, y: 0 }) };
@@ -138,7 +141,10 @@ export function initDraggableWindows(canvasId = "windowsCanvas") {
   window.addEventListener("resize", () => {
     if (!isDesktop()) {
       windows.forEach((w) => {
-        w.style.transform = "";
+        w.style.removeProperty("--drag-x");
+        w.style.removeProperty("--drag-y");
+        w.style.removeProperty("--tilt-rx");
+        w.style.removeProperty("--tilt-ry");
       });
     } else {
       windows.forEach((w) => {
