@@ -59,7 +59,9 @@ export const I18N_DICT = {
       "Siempre ando aprendiendo y buscando cosas nuevas, interesantes y modernas porque me mueve encontrar y dominar herramientas que le hagan la vida más fácil tanto a los míos como a cualquiera que se cruce con lo que diseño.",
     playFooterNote:
       "/// MÓDULOS LIBRES — Te invito a jugar: arrastra las ventanas desde su barra superior, apílalas o muévelas con las flechas del teclado.",
-    expDate1: "Feb ‘24 - Actualidad",
+    expDate0: "May ‘26 - Actualidad",
+    expRole0: "Digital Product Onsite",
+    expDate1: "Feb ‘24 - May ‘26",
     expRole1: "Diseñador Web",
     expDate2: "Jun ‘22 - Sep ‘23",
     expRole2: "Diseñador UX/UI",
@@ -157,7 +159,9 @@ export const I18N_DICT = {
       "I'm constantly learning and hunting for fresh, smart, modern tools because what drives me is finding and mastering ways to make life easier for my team and anyone interacting with what I design.",
     playFooterNote:
       "/// FREE MODULES — Feel free to play: drag windows from their top bar, stack them, or nudge them with arrow keys.",
-    expDate1: "Feb ‘24 - Present",
+    expDate0: "May ‘26 - Present",
+    expRole0: "Digital Product Onsite",
+    expDate1: "Feb ‘24 - May ‘26",
     expRole1: "Web Designer",
     expDate2: "Jun ‘22 - Sep ‘23",
     expRole2: "UX/UI Designer",
@@ -204,9 +208,16 @@ export const I18N_DICT = {
 
 export const EXPERIENCE_I18N = {
   es: {
+    falabella: {
+      company: "Banco Falabella",
+      meta: "Digital Product Onsite · May ‘26 - Actualidad",
+      paragraphs: [
+        "En progreso..."
+      ]
+    },
     tucango: {
       company: "Tucango",
-      meta: "Diseñador Web · Feb ‘24 - Actualidad",
+      meta: "Diseñador Web · Feb ‘24 - May ‘26",
       paragraphs: [
         "Agencia de marketing del sur de Chile, trabajo 100% remoto diseñando sitios web únicos para PYMES de la región.",
         "Mi enfoque está en crear experiencias a medida, donde ningún proyecto es igual: desde webs corporativas hasta ecommerce con flujos de compra optimizados bajo mejores prácticas de UX.",
@@ -239,9 +250,16 @@ export const EXPERIENCE_I18N = {
     }
   },
   en: {
+    falabella: {
+      company: "Banco Falabella",
+      meta: "Digital Product Onsite · May ‘26 - Present",
+      paragraphs: [
+        "In progress..."
+      ]
+    },
     tucango: {
       company: "Tucango",
-      meta: "Web Designer · Feb ‘24 - Present",
+      meta: "Web Designer · Feb ‘24 - May ‘26",
       paragraphs: [
         "Marketing agency from southern Chile, working 100% remotely designing tailored websites for regional SMBs.",
         "My focus is crafting bespoke experiences where no two projects look alike — from corporate sites to e-commerce stores with checkout flows optimized using UX best practices.",

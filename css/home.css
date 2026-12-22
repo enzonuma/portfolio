@@ -1234,6 +1234,12 @@
   gap: 8px;
 }
 
+@media (max-width: 959px) {
+  .exp-roster .exp-slot:first-child {
+    grid-column: 1 / -1;
+  }
+}
+
 @media (min-width: 960px) {
   .exp-roster {
     display: flex;
