@@ -238,12 +238,12 @@
                       </div>
                       <p class="hud-folder__desc" data-i18n="projLosRiosDesc">Transformando una estética descontinuada a una intuitiva y contemporánea.</p>
                       <div class="hud-folder__footer">
-                        <a href="proyectos/los-rios.html" class="btn-hud btn-hud--primary btn-hud--sm">
-                          <span data-i18n="btnOpenProject">abrir proyecto</span>
-                          <span class="btn-hud__icon" aria-hidden="true">
-                            <span class="material-symbols-outlined">arrow_forward</span>
+                        <span class="btn-hud btn-hud--secondary btn-hud--sm btn-hud--locked" aria-disabled="true">
+                          <span class="btn-hud__icon btn-hud__icon--static btn-hud__icon--lead" aria-hidden="true">
+                            <span class="material-symbols-outlined">lock</span>
                           </span>
-                        </a>
+                          <span data-i18n="btnComingSoon">próximamente</span>
+                        </span>
                       </div>
                     </div>
                   </div>
@@ -374,8 +374,13 @@
 
           <!-- Right 3-Slot Vertical Preview Stage (prev / active / next peeks) -->
           <div class="preview-stage" aria-label="Vista previa de proyectos">
-            <div class="preview-card" data-preview-idx="0" data-slot="active" tabindex="0" role="button" aria-label="Ver proyecto Los Rios Arquitectos">
-              <img src="assets/771f0.png" alt="Captura del proyecto Los Rios Arquitectos" style="view-transition-name: los-rios-hero;" />
+            <div class="preview-card preview-card--locked" data-preview-idx="0" data-slot="active" data-locked="true" tabindex="0" role="button" aria-label="Los Rios Arquitectos — Próximamente">
+              <div class="locked-preview-screen">
+                <span class="locked-preview-screen__icon material-symbols-outlined" aria-hidden="true">lock</span>
+                <span class="locked-preview-screen__tag tabular" data-i18n="lockedTag">/// ACCESO RESTRINGIDO</span>
+                <strong class="locked-preview-screen__title" data-i18n="lockedTitle">Caso en preparación</strong>
+                <span class="locked-preview-screen__sub tabular">LOS RIOS ARQUITECTOS · 2025</span>
+              </div>
             </div>
             <div class="preview-card" data-preview-idx="1" data-slot="next" tabindex="0" role="button" aria-label="Ver proyecto Altafid">
               <img src="assets/c28e1.png" alt="Captura del proyecto Altafid Fintech" style="view-transition-name: altafid-hero;" />
@@ -400,9 +405,13 @@
         <!-- Mobile HUD Cards — Exact match to new-card-mobile.png (continuous SVG folder + bottom notch + 4 glowing corners!) -->
         <div class="mobile-projects-list">
           <article class="mobile-hud-card">
-            <a href="proyectos/los-rios.html" class="mobile-hud-card__media">
-              <img src="assets/771f0.png" alt="Captura del proyecto Los Rios Arquitectos" loading="lazy" />
-            </a>
+            <div class="mobile-hud-card__media mobile-hud-card__locked" aria-label="Vista previa bloqueada — Próximamente">
+              <div class="locked-preview-screen locked-preview-screen--compact">
+                <span class="locked-preview-screen__icon material-symbols-outlined" aria-hidden="true">lock</span>
+                <span class="locked-preview-screen__tag tabular" data-i18n="lockedTag">/// ACCESO RESTRINGIDO</span>
+                <strong class="locked-preview-screen__title" data-i18n="lockedTitle">Caso en preparación</strong>
+              </div>
+            </div>
             <div class="mobile-hud-card__folder">
               <div class="mobile-hud-card__bg" aria-hidden="true"></div>
               <svg class="mobile-hud-card__svg" aria-hidden="true" focusable="false">
@@ -421,7 +430,12 @@
                 </div>
                 <p class="mobile-hud-card__desc" data-i18n="projLosRiosDesc">Transformando una estética descontinuada a una intuitiva y contemporánea.</p>
                 <div class="mobile-hud-card__footer">
-                  <a href="proyectos/los-rios.html" class="btn-hud btn-hud--primary btn-hud--sm"><span data-i18n="btnOpenProject">abrir proyecto</span></a>
+                  <span class="btn-hud btn-hud--secondary btn-hud--sm btn-hud--locked" aria-disabled="true">
+                    <span class="btn-hud__icon btn-hud__icon--static btn-hud__icon--lead" aria-hidden="true">
+                      <span class="material-symbols-outlined">lock</span>
+                    </span>
+                    <span data-i18n="btnComingSoon">próximamente</span>
+                  </span>
                 </div>
               </div>
             </div>

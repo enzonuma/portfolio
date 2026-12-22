@@ -210,6 +210,7 @@ function initProjectsInteractions() {
   document.querySelectorAll(".preview-card").forEach((card, idx) => {
     card.addEventListener("click", () => {
       if (idx === activeProjectIdx) {
+        if (card.dataset.locked === "true") return;
         const href = projectsData[idx]?.href;
         if (href) window.location.href = href;
       } else {
