@@ -520,8 +520,18 @@ function initMobileMenu() {
     else open();
   });
 
-  drawer.querySelectorAll("a[href]").forEach((a) => {
-    a.addEventListener("click", () => close(false));
+  drawer.querySelectorAll('a[href^="#"]').forEach((a) => {
+    a.addEventListener("click", (e) => {
+      const href = a.getAttribute("href");
+      if (!href || href === "#") return;
+      e.preventDefault();
+      e.stopPropagation();
+      close(false);
+      // Wait 1 frame so body overflow & Lenis are unlocked before scrolling to the target section
+      requestAnimationFrame(() => {
+        smoothScrollTo(href, 0.85);
+      });
+    }, true); // Capture phase so it runs before motion.js's bubble-phase listener while Lenis is still stopped
   });
 
   window.addEventListener("keydown", (e) => {

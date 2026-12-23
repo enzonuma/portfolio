@@ -131,6 +131,14 @@
 @media (max-width: 959px) {
   .hero-stage {
     background-image: var(--bg-canvas);
+    overflow-x: clip;
+    overflow-y: visible;
+  }
+
+  /* Option A: Full-bleed ASCII canvas extends behind iOS Dynamic Island & floating bottom Safari bar */
+  .hero-ascii-wrap {
+    top: -96px;
+    bottom: -116px;
   }
 }
 

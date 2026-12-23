@@ -190,7 +190,8 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
   gap: var(--space-4);
 }
 
-/* Mobile Progressive Top Edge Blur (strongest behind camera/clock, tapering cleanly to 0 right at logo level) */
+/* Mobile Progressive Top Edge Blur (strongest behind camera/clock, tapering cleanly to 0 right at logo level;
+   faded out on Home Hero at y=0 so zero dark shadow appears over the Hero) */
 @media (max-width: 959px) {
   .hud-header::before {
     content: "";
@@ -203,14 +204,15 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
     pointer-events: none;
     background: linear-gradient(
       to bottom,
-      rgba(34, 2, 44, 0.86) 0%,
-      rgba(34, 2, 44, 0.68) 76%,
-      rgba(34, 2, 44, 0) 100%
+      rgba(107, 6, 134, 0.72) 0%,
+      rgba(107, 6, 134, 0.45) 76%,
+      rgba(107, 6, 134, 0) 100%
     );
-    backdrop-filter: blur(18px) saturate(1.1);
-    -webkit-backdrop-filter: blur(18px) saturate(1.1);
+    backdrop-filter: blur(18px) saturate(1.08);
+    -webkit-backdrop-filter: blur(18px) saturate(1.08);
     mask-image: linear-gradient(to bottom, #000 0%, #000 76%, transparent 100%);
     -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 76%, transparent 100%);
+    transition: opacity 240ms ease;
   }
 
   .hud-header::after {
@@ -224,13 +226,19 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
     pointer-events: none;
     background: linear-gradient(
       to bottom,
-      rgba(34, 2, 44, 0.34) 0%,
-      rgba(34, 2, 44, 0) 100%
+      rgba(107, 6, 134, 0.24) 0%,
+      rgba(107, 6, 134, 0) 100%
     );
     backdrop-filter: blur(7px);
     -webkit-backdrop-filter: blur(7px);
     mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.55) 48%, transparent 100%);
     -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.55) 48%, transparent 100%);
+    transition: opacity 240ms ease;
+  }
+
+  .home-page .hud-header:not(.is-hero-gone)::before,
+  .home-page .hud-header:not(.is-hero-gone)::after {
+    opacity: 0;
   }
 
   html[data-theme="high-contrast"] .hud-header::before {
