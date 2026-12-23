@@ -318,13 +318,6 @@
   text-shadow: 0 2px 12px rgba(25, 2, 33, 0.85);
 }
 
-@media (max-width: 959px) {
-  /* Leave clean right margin on mobile so bottom-right #sysDockFab never touches bio text */
-  .hero-bio {
-    padding-right: 54px;
-  }
-}
-
 @media (min-width: 960px) {
   /* Keep bottom-left bio comfortably clear of floating #hudSysDock while letting "núñez" sit near bottom-right */
   .hero-bio {

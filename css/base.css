@@ -465,11 +465,26 @@ body.is-mobile-menu-open .hud-sys-dock {
   }
 }
 
-/* Audited Hybrid M2xM3 Full-Screen Game-UI Mobile Menu */
+/* Audited Hybrid M2xM3 Full-Screen Game-UI Mobile Menu
+   Over-extends -120px top & -140px bottom to natively seal behind iOS Safari Dynamic Island & Liquid Glass URL bar */
+html.is-mobile-menu-open,
+body.is-mobile-menu-open {
+  background-color: var(--palette-purple-900);
+}
+
+html[data-theme="high-contrast"].is-mobile-menu-open,
+html[data-theme="high-contrast"] body.is-mobile-menu-open {
+  background-color: #0d0d0d;
+}
+
 .mobile-hud-menu {
   position: fixed;
-  inset: 0;
+  top: -120px;
+  bottom: -140px;
+  left: 0;
+  right: 0;
   z-index: 700;
+  overflow: hidden;
   pointer-events: none;
 }
 
@@ -492,7 +507,7 @@ body.is-mobile-menu-open .hud-sys-dock {
   position: absolute;
   left: 0;
   right: 0;
-  height: 50.6%;
+  height: 51%;
   background-color: var(--palette-purple-900);
   background-image:
     linear-gradient(rgba(253, 88, 0, 0.08) 1px, transparent 1px),
@@ -528,7 +543,8 @@ body.is-mobile-menu-open .hud-sys-dock {
 }
 
 .mobile-hud-menu__content {
-  position: relative;
+  position: fixed;
+  inset: 0;
   z-index: 2;
   height: 100%;
   height: 100dvh;
@@ -1329,7 +1345,13 @@ body.is-mobile-menu-open .hud-sys-dock {
   }
 
   .footer-deck-chassis {
-    padding-bottom: calc(4.75rem + env(safe-area-inset-bottom, 0px));
+    padding-bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  /* Hide floating SYS dock on Home Mobile (language & high-contrast already live inside the Hybrid M2xM3 mobile menu);
+     kept active on Case Studies Mobile where there is no hamburger menu */
+  .home-page .hud-sys-dock {
+    display: none;
   }
 }
 

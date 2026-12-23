@@ -289,7 +289,7 @@
 
 @media (min-width: 960px) {
   .case-spec-ledger {
-    grid-template-columns: 0.95fr 0.95fr 0.55fr 1.85fr;
+    grid-template-columns: 0.9fr 0.9fr 0.52fr 1.08fr 1.75fr;
   }
 }
 

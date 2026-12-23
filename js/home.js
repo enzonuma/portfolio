@@ -446,6 +446,17 @@ function initMobileMenu() {
   const getFocusables = () =>
     [btn, ...Array.from(drawer.querySelectorAll('a[href], button:not([disabled])'))];
 
+  const syncSafariThemeColor = (menuOpen) => {
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (!meta) return;
+    const isHC = document.documentElement.getAttribute("data-theme") === "high-contrast";
+    if (isHC) {
+      meta.setAttribute("content", "#0D0D0D");
+    } else {
+      meta.setAttribute("content", menuOpen ? "#30033D" : "#6B0686");
+    }
+  };
+
   const open = () => {
     if (isOpen) return;
     if (hideTimer) {
@@ -457,8 +468,10 @@ function initMobileMenu() {
     drawer.setAttribute("aria-hidden", "false");
     btn.setAttribute("aria-expanded", "true");
     btn.setAttribute("aria-label", "Cerrar menú");
+    document.documentElement.classList.add("is-mobile-menu-open");
     document.body.classList.add("is-mobile-menu-open");
     document.body.style.overflow = "hidden";
+    syncSafariThemeColor(true);
     const lenis = getLenis();
     if (lenis) lenis.stop();
 
@@ -484,8 +497,10 @@ function initMobileMenu() {
     drawer.setAttribute("aria-hidden", "true");
     btn.setAttribute("aria-expanded", "false");
     btn.setAttribute("aria-label", "Abrir menú");
+    document.documentElement.classList.remove("is-mobile-menu-open");
     document.body.classList.remove("is-mobile-menu-open");
     document.body.style.overflow = "";
+    syncSafariThemeColor(false);
     const lenis = getLenis();
     if (lenis) lenis.start();
 
