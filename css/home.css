@@ -1662,6 +1662,13 @@
     pointer-events: auto;
     transform: translate(0, -50%);
   }
+
+  /* Fade telemetry track cleanly out over the orange F2 Footer so 05 BNS never collides with ARRIBA ↑ */
+  .hud-telemetry-track.is-at-footer {
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(12px, -50%);
+  }
 }
 
 .hud-telemetry__node {
@@ -1774,11 +1781,19 @@
   border-color: var(--palette-orange-500);
 }
 
-.hud-telemetry__pip.is-active {
+.hud-telemetry-track.is-in-projects .hud-telemetry__pip.is-active {
   height: 16px;
   background: var(--palette-orange-500);
   border-color: var(--palette-orange-500);
   box-shadow: 0 0 8px rgba(253, 88, 0, 0.9);
+}
+
+/* Once the user leaves Projects (02 PERS+), clear the active orange highlight on sub-pips */
+.hud-telemetry-track:not(.is-in-projects) .hud-telemetry__pip.is-active {
+  height: 10px;
+  background: rgba(255, 216, 194, 0.24);
+  border-color: rgba(255, 216, 194, 0.25);
+  box-shadow: none;
 }
 
 /* --------------------------------------------------------------------------

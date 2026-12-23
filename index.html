@@ -92,42 +92,95 @@
       </div>
 
       <div class="hud-mobile-actions">
-        <a href="#contacto" class="btn-hud btn-hud--primary btn-hud--sm">
+        <a href="#contacto" class="btn-hud btn-hud--primary btn-hud--sm hud-mobile-cta">
           <span data-i18n="navCta">café pa’ conversar</span>
         </a>
         <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Abrir menú">
           <svg class="mobile-menu-btn__frame" viewBox="0 0 48 46" fill="none" aria-hidden="true">
-            <path d="M 14 1 L 44 1 Q 47 1 47 4 L 47 42 Q 47 45 44 45 L 4 45 Q 1 45 1 42 L 1 14 L 14 1 Z" stroke="#FD5800" stroke-width="1.5" fill="rgba(45,3,58,0.45)" />
+            <path d="M 14 1 L 44 1 Q 47 1 47 4 L 47 42 Q 47 45 44 45 L 4 45 Q 1 45 1 42 L 1 14 L 14 1 Z" stroke="#FD5800" stroke-width="1.5" fill="rgba(48,3,61,0.58)" />
           </svg>
-          <svg class="mobile-menu-btn__bars" viewBox="0 0 20 14" fill="none" aria-hidden="true">
-            <line x1="0" y1="1.5" x2="20" y2="1.5" stroke="#FD5800" stroke-width="1.8" stroke-linecap="round" />
-            <line x1="0" y1="7" x2="20" y2="7" stroke="#FD5800" stroke-width="1.8" stroke-linecap="round" />
-            <line x1="0" y1="12.5" x2="20" y2="12.5" stroke="#FD5800" stroke-width="1.8" stroke-linecap="round" />
-          </svg>
+          <span class="mobile-menu-btn__bars" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+          </span>
         </button>
       </div>
     </div>
   </header>
 
-  <!-- Mobile Navigation Drawer -->
-  <nav class="mobile-drawer" id="mobileDrawer" aria-label="Navegación móvil" hidden>
-    <a href="#proyectos" class="hud-link" data-i18n="navProjects">proyectos</a>
-    <a href="#persona" class="hud-link" data-i18n="navPersona">persona</a>
-    <a href="#experiencia" class="hud-link" data-i18n="navExperience">experiencia</a>
-    <a href="#herramientas" class="hud-link" data-i18n="navTools">herramientas</a>
-    <a href="#bonus" class="hud-link" data-i18n="navBonus">bonus</a>
-    <a href="#contacto" class="hud-link hud-link--orange" data-i18n="navCta">café pa’ conversar</a>
-    <div class="mobile-drawer-sys">
-      <div class="hud-sys-group" role="group" aria-label="Idioma / Language">
-        <button type="button" class="hud-sys-btn" data-lang-set="es" aria-pressed="true">ES</button>
-        <button type="button" class="hud-sys-btn" data-lang-set="en" aria-pressed="false">EN</button>
+  <!-- Hybrid M2xM3 Full-Screen Game-UI Mobile Menu (Dual Blast-Doors + Tactical Grid + Thumb-Zone Telemetry Spine) -->
+  <canvas class="mobile-menu-pixels" id="mobileMenuPixels" aria-hidden="true"></canvas>
+  <div class="mobile-hud-menu" id="mobileDrawer" role="dialog" aria-modal="true" aria-label="Navegación móvil" aria-hidden="true" hidden>
+    <div class="mobile-hud-menu__door mobile-hud-menu__door--top" aria-hidden="true"></div>
+    <div class="mobile-hud-menu__door mobile-hud-menu__door--bot" aria-hidden="true"></div>
+
+    <nav class="mobile-hud-menu__content" aria-label="Navegación móvil">
+      <div class="mobile-hud-menu__status tabular">
+        <span>/// PAUSE_MENU</span>
+        <span class="mobile-hud-menu__loc" id="mobileMenuLoc">LOC: 01 PROY</span>
       </div>
-      <button type="button" class="hud-sys-btn" data-contrast-toggle aria-pressed="false">
-        <span class="material-symbols-outlined" aria-hidden="true">contrast</span>
-        <span data-i18n="sysContrastLabel">Alto contraste</span>
-      </button>
-    </div>
-  </nav>
+
+      <div class="mobile-hud-menu__thumb">
+        <div class="mobile-hud-menu__grid">
+          <div class="mobile-hud-menu__spine" aria-hidden="true">
+            <span class="mobile-hud-menu__node is-current" data-mnode="proyectos"></span>
+            <span class="mobile-hud-menu__wire"></span>
+            <span class="mobile-hud-menu__node" data-mnode="persona"></span>
+            <span class="mobile-hud-menu__wire"></span>
+            <span class="mobile-hud-menu__node" data-mnode="experiencia"></span>
+            <span class="mobile-hud-menu__wire"></span>
+            <span class="mobile-hud-menu__node" data-mnode="herramientas"></span>
+            <span class="mobile-hud-menu__wire"></span>
+            <span class="mobile-hud-menu__node" data-mnode="bonus"></span>
+          </div>
+
+          <div class="mobile-hud-menu__links">
+            <a href="#proyectos" class="mobile-hud-menu__link is-current" data-mnav="proyectos">
+              <span class="mobile-hud-menu__name" data-i18n="navProjects">proyectos</span>
+              <span class="mobile-hud-menu__idx tabular" data-i18n="trackProj">01 PROY</span>
+            </a>
+            <a href="#persona" class="mobile-hud-menu__link" data-mnav="persona">
+              <span class="mobile-hud-menu__name" data-i18n="navPersona">persona</span>
+              <span class="mobile-hud-menu__idx tabular" data-i18n="trackPers">02 PERS</span>
+            </a>
+            <a href="#experiencia" class="mobile-hud-menu__link" data-mnav="experiencia">
+              <span class="mobile-hud-menu__name" data-i18n="navExperience">experiencia</span>
+              <span class="mobile-hud-menu__idx tabular" data-i18n="trackExp">03 EXP</span>
+            </a>
+            <a href="#herramientas" class="mobile-hud-menu__link" data-mnav="herramientas">
+              <span class="mobile-hud-menu__name" data-i18n="navTools">herramientas</span>
+              <span class="mobile-hud-menu__idx tabular" data-i18n="trackStack">04 STCK</span>
+            </a>
+            <a href="#bonus" class="mobile-hud-menu__link" data-mnav="bonus">
+              <span class="mobile-hud-menu__name" data-i18n="navBonus">bonus</span>
+              <span class="mobile-hud-menu__idx tabular" data-i18n="trackBonus">05 BNS</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="mobile-hud-menu__foot">
+          <div class="mobile-hud-menu__sys">
+            <div class="hud-sys-group" role="group" aria-label="Idioma / Language">
+              <button type="button" class="hud-sys-btn" data-lang-set="es" aria-pressed="true">ES</button>
+              <button type="button" class="hud-sys-btn" data-lang-set="en" aria-pressed="false">EN</button>
+            </div>
+            <button type="button" class="hud-sys-btn" data-contrast-toggle aria-pressed="false">
+              <span class="material-symbols-outlined" aria-hidden="true">contrast</span>
+              <span data-i18n="sysContrastLabel">Alto contraste</span>
+            </button>
+          </div>
+
+          <a href="#contacto" class="btn-hud btn-hud--primary mobile-hud-menu__cta">
+            <span data-i18n="navCta">café pa’ conversar</span>
+            <span class="btn-hud__icon btn-hud__icon--static btn-hud__icon--trail" aria-hidden="true">
+              <span class="material-symbols-outlined">send</span>
+            </span>
+          </a>
+        </div>
+      </div>
+    </nav>
+  </div>
 
   <!-- NEW HERO SECTION — Fixed Bierman-style ASCII Tunnel Zoom + Side Exit -->
   <div class="hero-spacer" id="heroSpacer" aria-hidden="true"></div>
@@ -796,50 +849,56 @@
           </article>
         </div>
       </section>
-
-      <!-- CAFÉ PA' CONVERSAR — Brutalist HUD Footer (Mail + LinkedIn + Minimalist Up) -->
-      <footer class="hud-footer" id="contacto">
-        <div class="footer-top-bar">
-          <div class="section-crumb">
-            <span class="section-crumb__pre" data-i18n="crumbFooterPre">café pa’</span>
-            <span class="section-crumb__sep">//</span>
-            <span class="section-crumb__main" data-i18n="crumbFooterMain">CONVERSAR</span>
-          </div>
-
-          <button type="button" class="footer-up-min" id="backToTop" aria-label="Volver arriba">
-            <span data-i18n="footerUp">arriba</span>
-            <span class="material-symbols-outlined" aria-hidden="true">arrow_upward</span>
-          </button>
-        </div>
-
-        <h2 class="footer-monument" data-i18n="footerMonument">Conversemos!</h2>
-
-        <div class="footer-brutal-row">
-          <p class="footer-lead" data-i18n="footerLead">Si te gustó mi trabajo y/o perfil, cuéntame qué desafío tiene tu producto o equipo y veamos cómo resolverlo juntos.</p>
-
-          <div class="footer-social">
-            <a href="mailto:enzo.nmateluna@gmail.com" class="btn-hud btn-hud--primary">
-              <span>enzo.nmateluna@gmail.com</span>
-              <span class="btn-hud__icon" aria-hidden="true">
-                <span class="material-symbols-outlined">send</span>
-              </span>
-            </a>
-
-            <a href="https://www.linkedin.com/in/enzo-nu%C3%B1ez-mateluna-5896a3136/" target="_blank" rel="noopener noreferrer" class="btn-hud btn-hud--secondary">
-              <span>LinkedIn</span>
-              <span class="btn-hud__icon" aria-hidden="true">
-                <span class="material-symbols-outlined">north_east</span>
-              </span>
-            </a>
-          </div>
-        </div>
-
-        <div class="footer-bottom tabular">
-          <span>ENZO NÚÑEZ // PRODUCT DESIGNER &amp; UX STRATEGIST</span>
-          <span>SYS // END_OF_FILE</span>
-        </div>
-      </footer>
     </div>
+
+    <!-- CAFÉ PA' CONVERSAR — F2 Dual-Deck Cartridge Footer (Orange #FD5800 + #190221 Terminal Chassis) -->
+    <footer class="hud-footer hud-footer--dual-deck" id="contacto">
+      <div class="footer-deck-main">
+        <div class="shell">
+          <div class="footer-top-bar">
+            <div class="section-crumb">
+              <span class="section-crumb__pre" data-i18n="crumbFooterPre">café pa’</span>
+              <span class="section-crumb__sep">//</span>
+              <span class="section-crumb__main" data-i18n="crumbFooterMain">CONVERSAR</span>
+            </div>
+
+            <button type="button" class="footer-up-min" id="backToTop" aria-label="Volver arriba">
+              <span data-i18n="footerUp">arriba</span>
+              <span class="material-symbols-outlined" aria-hidden="true">arrow_upward</span>
+            </button>
+          </div>
+
+          <h2 class="footer-monument" data-i18n="footerMonument">Conversemos!</h2>
+
+          <div class="footer-brutal-row">
+            <p class="footer-lead" data-i18n="footerLead">Si te gustó mi trabajo y/o perfil, cuéntame qué desafío tiene tu producto o equipo y veamos cómo resolverlo juntos.</p>
+
+            <div class="footer-social">
+              <a href="https://calendar.app.google/aRTGWkPwQe4bPgnn8" target="_blank" rel="noopener noreferrer" class="btn-hud btn-hud--dark-primary" id="footerCoffeeCta">
+                <span data-i18n="navCta">café pa’ conversar</span>
+                <span class="btn-hud__icon" aria-hidden="true">
+                  <span class="material-symbols-outlined">calendar_month</span>
+                </span>
+              </a>
+
+              <a href="https://www.linkedin.com/in/enzo-nu%C3%B1ez-mateluna-5896a3136/" target="_blank" rel="noopener noreferrer" class="btn-hud btn-hud--dark-secondary">
+                <span>LinkedIn</span>
+                <span class="btn-hud__icon" aria-hidden="true">
+                  <span class="material-symbols-outlined">north_east</span>
+                </span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-deck-chassis">
+        <div class="shell footer-deck-chassis__inner tabular">
+          <span class="footer-deck-brand">ENZO NÚÑEZ // PRODUCT DESIGNER &amp; UX STRATEGIST</span>
+          <span class="footer-deck-eof"><span class="footer-eof-dot" aria-hidden="true"></span>SYS // END_OF_FILE</span>
+        </div>
+      </div>
+    </footer>
   </main>
 
   <!-- RIGHT-SIDE FUTURISTIC TELEMETRY NODE TRACK (Option A — Projects downward on Desktop) -->

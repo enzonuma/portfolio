@@ -13,11 +13,13 @@ import { initDraggableWindows, triggerFlash, prefersReduced } from "./windows.js
 import { initLanguage, getExperienceItem } from "./i18n.js";
 import { initAccessibilityDock } from "./a11y.js";
 import { initLookAt3D } from "./lookat-3d.js";
+import { scrambleText } from "./pixel-transition.js";
 import {
   initPreloader,
   initSmoothScroll,
   initScrollProgress,
   initGsapMotion,
+  getLenis,
   smoothScrollTo,
   scrollToProjectIndex,
   isInPinnedProjects
@@ -175,10 +177,13 @@ function updateProjectUI(idx) {
   }
 
   // 4. Sync right-side Telemetry Track project sub-pips (1..4)
+  const telemetryTrack = document.getElementById("hudTelemetryTrack");
+  const inProjects = telemetryTrack ? telemetryTrack.classList.contains("is-in-projects") : false;
   document.querySelectorAll(".hud-telemetry__pip[data-proj-pip]").forEach((pip) => {
     const pIdx = Number(pip.dataset.projPip);
-    pip.classList.toggle("is-active", pIdx === idx);
-    pip.setAttribute("aria-current", pIdx === idx ? "true" : "false");
+    const active = pIdx === idx;
+    pip.classList.toggle("is-active", active);
+    pip.setAttribute("aria-current", inProjects && active ? "true" : "false");
   });
 }
 
@@ -275,12 +280,25 @@ function renderExperience(key, flash = false) {
 function initNavHighlight() {
   const sections = Array.from(document.querySelectorAll("main section[id], footer[id]"));
   const links = Array.from(document.querySelectorAll(".hud-nav a[data-nav]"));
+  const telemetryTrack = document.getElementById("hudTelemetryTrack");
   const trackNodes = Array.from(document.querySelectorAll(".hud-telemetry__node[data-track-node]"));
   const trackOrder = ["proyectos", "persona", "experiencia", "herramientas", "bonus"];
+  const pinnedOwnedIds = new Set(["proyectos", "persona", "personaCards", "experiencia"]);
   if (!sections.length || !links.length) return;
 
   const syncTrack = (id) => {
-    const mapped = id === "contacto" ? "bonus" : (id === "personaCards" ? "persona" : id);
+    const atFooter = id === "contacto";
+    const mapped = atFooter ? "bonus" : (id === "personaCards" ? "persona" : id);
+    const inProjects = mapped === "proyectos";
+    if (telemetryTrack) {
+      telemetryTrack.classList.toggle("is-in-projects", inProjects);
+      telemetryTrack.classList.toggle("is-at-footer", atFooter);
+    }
+    document.querySelectorAll(".hud-telemetry__pip[data-proj-pip]").forEach((pip) => {
+      const isCurrent = inProjects && pip.classList.contains("is-active");
+      pip.setAttribute("aria-current", isCurrent ? "true" : "false");
+    });
+
     const activeIdx = trackOrder.indexOf(mapped);
     if (activeIdx === -1) return;
     trackNodes.forEach((node) => {
@@ -288,22 +306,133 @@ function initNavHighlight() {
       node.classList.toggle("is-active", nIdx === activeIdx);
       node.classList.toggle("is-passed", nIdx < activeIdx);
     });
+    syncMobileMenuLocation(mapped);
   };
 
   const obs = new IntersectionObserver(
     (entries) => {
+      const header = document.getElementById("siteHeader");
+      const heroStillVisible = header && !header.classList.contains("is-hero-gone");
+      const desktopPinned =
+        window.innerWidth >= 960 &&
+        !prefersReduced() &&
+        Boolean(window.ScrollTrigger && window.ScrollTrigger.getById("storyPin"));
+
       entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          const id = entry.target.id;
-          links.forEach((l) => l.classList.toggle("is-active", l.dataset.nav === id));
-          syncTrack(id);
+        if (!entry.isIntersecting) return;
+        const id = entry.target.id;
+
+        // Never mark any nav link active while the user is still inside the Hero
+        if (heroStillVisible) {
+          links.forEach((l) => l.classList.remove("is-active"));
+          return;
         }
+
+        // On Desktop, ScrollTrigger owns exact pinned progress for proyectos/persona/experiencia
+        if (desktopPinned && pinnedOwnedIds.has(id)) return;
+
+        links.forEach((l) => l.classList.toggle("is-active", l.dataset.nav === id));
+        syncTrack(id);
       });
     },
     { rootMargin: "-35% 0px -45% 0px" }
   );
 
   sections.forEach((s) => obs.observe(s));
+
+  // Dedicated footer observer so #hudTelemetryTrack reliably fades out over the orange F2 Footer at any viewport height
+  const footerEl = document.getElementById("contacto");
+  if (footerEl && telemetryTrack) {
+    const footerObs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          telemetryTrack.classList.toggle("is-at-footer", entry.isIntersecting);
+        });
+      },
+      { threshold: 0.15 }
+    );
+    footerObs.observe(footerEl);
+  }
+}
+
+function syncMobileMenuLocation(sectionId) {
+  const mapped = ["proyectos", "persona", "experiencia", "herramientas", "bonus"].includes(sectionId)
+    ? sectionId
+    : "proyectos";
+
+  document.querySelectorAll(".mobile-hud-menu__link[data-mnav]").forEach((link) => {
+    link.classList.toggle("is-current", link.dataset.mnav === mapped);
+  });
+  document.querySelectorAll(".mobile-hud-menu__node[data-mnode]").forEach((node) => {
+    node.classList.toggle("is-current", node.dataset.mnode === mapped);
+  });
+
+  const locEl = document.getElementById("mobileMenuLoc");
+  const activeIdxEl = document.querySelector(`.mobile-hud-menu__link[data-mnav="${mapped}"] .mobile-hud-menu__idx`);
+  if (locEl && activeIdxEl) {
+    locEl.textContent = `LOC: ${activeIdxEl.textContent.trim()}`;
+  }
+}
+
+function runMobileMenuPixelSweep(opening) {
+  if (prefersReduced()) return;
+  const canvas = document.getElementById("mobileMenuPixels");
+  if (!canvas) return;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
+
+  const w = window.innerWidth;
+  const h = window.innerHeight;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = Math.round(w * dpr);
+  canvas.height = Math.round(h * dpr);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+  const isHC = document.documentElement.getAttribute("data-theme") === "high-contrast";
+  const colors = isHC
+    ? ["#F4F1EA", "#CFCBC2", "#FFFFFF"]
+    : ["#FD5800", "#FF7A33", "#FFD8C2", "#FFFFFF"];
+
+  const tile = 16;
+  const cols = Math.ceil(w / tile);
+  const rows = Math.ceil(h / tile);
+  const duration = opening ? 340 : 210;
+  const start = performance.now();
+
+  const draw = (now) => {
+    const p = Math.min(1, (now - start) / duration);
+    ctx.clearRect(0, 0, w, h);
+    if (p >= 1) return;
+
+    const front = opening ? 1 - p : p; // Meets at center seam (0) on open, splits outward on close
+    const band = 0.24;
+
+    for (let r = 0; r < rows; r++) {
+      const axis = Math.abs(r / rows - 0.5) * 2;
+      const dist = Math.abs(axis - front);
+      if (dist >= band) continue;
+
+      for (let c = 0; c < cols; c++) {
+        const hash = Math.sin(c * 12.9898 + r * 78.233) * 43758.5453;
+        const rand = hash - Math.floor(hash);
+        if (rand <= 0.48) continue;
+
+        const alpha = (1 - dist / band) * (1 - p * 0.45) * 0.82;
+        ctx.globalAlpha = alpha;
+        ctx.fillStyle = colors[Math.floor(rand * colors.length) % colors.length];
+        const size = rand > 0.78 ? tile * 0.5 : tile - 2;
+        ctx.fillRect(c * tile + 1, r * tile + 1, size, size);
+
+        if (rand > 0.92) {
+          ctx.fillRect(c * tile - 10, r * tile + tile * 0.4, tile * 2.2, 2);
+        }
+      }
+    }
+    ctx.globalAlpha = 1;
+    requestAnimationFrame(draw);
+  };
+
+  requestAnimationFrame(draw);
 }
 
 function initMobileMenu() {
@@ -311,21 +440,101 @@ function initMobileMenu() {
   const drawer = document.getElementById("mobileDrawer");
   if (!btn || !drawer) return;
 
-  const close = () => {
-    drawer.hidden = true;
+  let isOpen = false;
+  let hideTimer = 0;
+
+  const getFocusables = () =>
+    [btn, ...Array.from(drawer.querySelectorAll('a[href], button:not([disabled])'))];
+
+  const open = () => {
+    if (isOpen) return;
+    if (hideTimer) {
+      clearTimeout(hideTimer);
+      hideTimer = 0;
+    }
+    isOpen = true;
+    drawer.hidden = false;
+    drawer.setAttribute("aria-hidden", "false");
+    btn.setAttribute("aria-expanded", "true");
+    btn.setAttribute("aria-label", "Cerrar menú");
+    document.body.classList.add("is-mobile-menu-open");
+    document.body.style.overflow = "hidden";
+    const lenis = getLenis();
+    if (lenis) lenis.stop();
+
+    // Sync active section indicator before opening
+    const activeDesktopNav = document.querySelector(".hud-nav a.is-active")?.dataset.nav || "proyectos";
+    syncMobileMenuLocation(activeDesktopNav);
+
+    requestAnimationFrame(() => {
+      drawer.classList.add("is-open");
+      runMobileMenuPixelSweep(true);
+      if (!prefersReduced()) {
+        drawer.querySelectorAll(".mobile-hud-menu__name").forEach((el, i) => {
+          setTimeout(() => scrambleText(el, 260), 130 + i * 38);
+        });
+      }
+    });
+  };
+
+  const close = (returnFocus = false) => {
+    if (!isOpen) return;
+    isOpen = false;
+    drawer.classList.remove("is-open");
+    drawer.setAttribute("aria-hidden", "true");
     btn.setAttribute("aria-expanded", "false");
+    btn.setAttribute("aria-label", "Abrir menú");
+    document.body.classList.remove("is-mobile-menu-open");
+    document.body.style.overflow = "";
+    const lenis = getLenis();
+    if (lenis) lenis.start();
+
+    runMobileMenuPixelSweep(false);
+
+    const delay = prefersReduced() ? 0 : 230;
+    hideTimer = setTimeout(() => {
+      if (!isOpen) drawer.hidden = true;
+      hideTimer = 0;
+    }, delay);
+
+    if (returnFocus) btn.focus();
   };
 
   btn.addEventListener("click", () => {
-    const nextOpen = drawer.hidden;
-    drawer.hidden = !nextOpen;
-    btn.setAttribute("aria-expanded", String(nextOpen));
+    if (isOpen) close(false);
+    else open();
   });
 
-  drawer.querySelectorAll("a").forEach((a) => a.addEventListener("click", close));
-  window.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && !drawer.hidden) close();
+  drawer.querySelectorAll("a[href]").forEach((a) => {
+    a.addEventListener("click", () => close(false));
   });
+
+  window.addEventListener("keydown", (e) => {
+    if (!isOpen) return;
+    if (e.key === "Escape") {
+      e.preventDefault();
+      close(true);
+      return;
+    }
+    if (e.key === "Tab") {
+      const focusables = getFocusables();
+      if (!focusables.length) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
+  });
+
+  // Close cleanly if viewport resizes to desktop
+  window.addEventListener("resize", () => {
+    if (isOpen && window.innerWidth >= 960) close(false);
+  }, { passive: true });
 }
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -350,6 +559,8 @@ document.addEventListener("DOMContentLoaded", () => {
   window.addEventListener("portfolio:langchange", () => {
     renderExperience(activeExpKey, false);
     syncAllFolderSVGs();
+    const cur = document.querySelector(".mobile-hud-menu__link.is-current")?.dataset.mnav || "proyectos";
+    syncMobileMenuLocation(cur);
   });
 
   document.querySelectorAll(".exp-slot").forEach((btn) => {

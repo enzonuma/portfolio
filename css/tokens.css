@@ -10,10 +10,10 @@
      LAYER 1: PRIMITIVE TOKENS (Locked Figma Palette & Specs)
      ------------------------------------------------------------------------ */
   --palette-purple-950: #190221;
-  --palette-purple-900: #400450;
-  --palette-purple-800: #30033d;
-  --palette-purple-700: #6b0686;
-  --palette-purple-600: #55046b;
+  --palette-purple-900: #30033d;  /* Corrected monotonic dark purple (5.45:1 AA on #FD5800 / 17.41:1 AAA vs #FFF) */
+  --palette-purple-800: #400450;  /* Rich dark purple (4.86:1 AA on #FD5800) */
+  --palette-purple-700: #6b0686;  /* Locked Main Purple canvas */
+  --palette-purple-600: #7f149c;  /* Lighter purple step */
   --palette-orange-500: #fd5800;
   --palette-orange-400: #ff7126;
   --palette-orange-700: #c04300;

@@ -18,33 +18,15 @@
   gap: clamp(0.85rem, 2vw, 1.75rem);
 }
 
-/* Mobile frosted backdrop on Case Studies + iOS safe-area top cap so ZERO scrolled content leaks behind status bar */
+/* Mobile progressive top blur on Case Studies (harmonized with base.css graduated blur; zero hard seam) */
 @media (max-width: 959px) {
   .case-page .hud-header {
-    background: rgba(34, 2, 44, 0.9);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border-bottom: 1px solid rgba(253, 88, 0, 0.24);
+    background: transparent;
+    border-bottom: none;
   }
 
-  .case-page .hud-header::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: -96px;
-    height: 96px;
-    background: rgba(34, 2, 44, 0.96);
-    pointer-events: none;
-  }
-
-  html[data-theme="high-contrast"] .case-page .hud-header {
-    background: rgba(13, 13, 13, 0.94);
-    border-bottom-color: rgba(244, 241, 234, 0.35);
-  }
-
-  html[data-theme="high-contrast"] .case-page .hud-header::before {
-    background: #0d0d0d;
+  .case-page .hud-header::after {
+    height: calc(env(safe-area-inset-top, 0px) + 66px);
   }
 }
 

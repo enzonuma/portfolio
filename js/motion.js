@@ -64,12 +64,16 @@ const STORY_MARKS = (() => {
 const CARDS_EXP_MARKS = (() => {
   const cHoldEnd = SCROLL_CONFIG.cardsHoldPx;
   const cDissolveEnd = cHoldEnd + SCROLL_CONFIG.cardsDissolvePx;
-  const eAssembleEnd = cDissolveEnd + SCROLL_CONFIG.expAssemblePx;
+  // Last card (idx 2, right side) starts dissolving at dP=0.24 with span 0.76:
+  // reaches 70% dissolved at dP = 0.24 + 0.70 * 0.76 = 0.772 -> start left Experiencia right here!
+  const eAssembleStart = cHoldEnd + Math.round(SCROLL_CONFIG.cardsDissolvePx * 0.772);
+  const eAssembleEnd = eAssembleStart + SCROLL_CONFIG.expAssemblePx;
   const total = eAssembleEnd + SCROLL_CONFIG.expHoldPx;
   return {
     total,
     holdEnd: cHoldEnd / total,
     dissolveEnd: cDissolveEnd / total,
+    assembleStart: eAssembleStart / total,
     assembleEnd: eAssembleEnd / total
   };
 })();
@@ -355,8 +359,19 @@ export function initGsapMotion(onProjectScrollIndex) {
   const trackOrder = ["proyectos", "persona", "experiencia", "herramientas", "bonus"];
 
   const setActiveNav = (id) => {
-    navLinks.forEach((l) => l.classList.toggle("is-active", l.dataset.nav === id));
-    const activeIdx = trackOrder.indexOf(id);
+    navLinks.forEach((l) => l.classList.toggle("is-active", Boolean(id) && l.dataset.nav === id));
+    const inProjects = id === "proyectos";
+    if (telemetryTrack) {
+      telemetryTrack.classList.toggle("is-in-projects", inProjects);
+      const footerEl = document.getElementById("contacto");
+      const footerVisible = footerEl ? footerEl.getBoundingClientRect().top < window.innerHeight * 0.85 : false;
+      if (!footerVisible) telemetryTrack.classList.remove("is-at-footer");
+    }
+    document.querySelectorAll(".hud-telemetry__pip[data-proj-pip]").forEach((pip) => {
+      const isCurrent = inProjects && pip.classList.contains("is-active");
+      pip.setAttribute("aria-current", isCurrent ? "true" : "false");
+    });
+    const activeIdx = id ? trackOrder.indexOf(id) : -1;
     if (activeIdx !== -1 && trackNodes.length) {
       trackNodes.forEach((node) => {
         const nIdx = trackOrder.indexOf(node.dataset.trackNode);
@@ -419,6 +434,7 @@ export function initGsapMotion(onProjectScrollIndex) {
     gsap.set(asciiWrap, { scale: 1 });
     heroStage.classList.remove("is-hidden");
     if (header) header.classList.remove("is-hero-gone");
+    setActiveNav(null);
 
     const viewportPixelMask = createViewportPixelMask(projectsSection, "pixelDissolveCanvas", "projectsPixelMask");
     let lastIdx = 0;
@@ -441,9 +457,11 @@ export function initGsapMotion(onProjectScrollIndex) {
           if (heroScrollAssist) heroScrollAssist.classList.toggle("is-hidden", p > 0.03);
           projectsStage.style.pointerEvents = p >= STORY_MARKS.heroEnd && p < STORY_MARKS.maskEnd ? "auto" : "none";
 
-          if (p >= STORY_MARKS.projBeatsEnd + (STORY_MARKS.maskEnd - STORY_MARKS.projBeatsEnd) * 0.45) {
+          if (!heroGone) {
+            setActiveNav(null);
+          } else if (p >= STORY_MARKS.projBeatsEnd + (STORY_MARKS.maskEnd - STORY_MARKS.projBeatsEnd) * 0.45) {
             setActiveNav("persona");
-          } else if (heroGone) {
+          } else {
             setActiveNav("proyectos");
           }
 
@@ -576,32 +594,43 @@ export function initGsapMotion(onProjectScrollIndex) {
             cardMasks.forEach((m) => m.render(0));
             expMasks.forEach((m) => m.render(0));
             setActiveNav("persona");
-          } else if (p < CARDS_EXP_MARKS.dissolveEnd) {
-            // Phase 2: Dissolve ONLY the 3 cards + fade play-note opacity -> 0
-            const dP = (p - CARDS_EXP_MARKS.holdEnd) / (CARDS_EXP_MARKS.dissolveEnd - CARDS_EXP_MARKS.holdEnd);
-            personaCards.classList.remove("is-dissolved");
-            expSection.style.pointerEvents = "none";
-            if (personaPlayFooter) personaPlayFooter.style.opacity = String(Math.max(0, 1 - dP * 1.25));
-            cardMasks.forEach((m, i) => {
-              const start = i * 0.12;
-              const local = Math.max(0, Math.min(1, (dP - start) / 0.76));
-              m.render(local);
-            });
-            expMasks.forEach((m) => m.render(0));
-            setActiveNav("persona");
           } else if (p < CARDS_EXP_MARKS.assembleEnd) {
-            // Phase 3: Cards reached 0 -> IMMEDIATELY pixel-assemble centered Experiencia!
-            const aP = (p - CARDS_EXP_MARKS.dissolveEnd) / (CARDS_EXP_MARKS.assembleEnd - CARDS_EXP_MARKS.dissolveEnd);
-            personaCards.classList.add("is-dissolved");
-            expSection.style.pointerEvents = "auto";
-            if (personaPlayFooter) personaPlayFooter.style.opacity = "0";
-            cardMasks.forEach((m) => m.render(1));
-            expMasks.forEach((m, i) => {
-              const start = i * 0.1;
-              const local = Math.max(0, Math.min(1, (aP - start) / 0.8));
-              m.render(local);
-            });
-            setActiveNav("experiencia");
+            // Phase 2 & 3 (Overlapped): Dissolve the 3 cards; at 70% dissolution of the last card
+            // (right side), immediately start pixel-assembling Experiencia's left side (title + roster),
+            // then right-side readout once the right card finishes evaporating (zero dead purple gap!)
+            if (p < CARDS_EXP_MARKS.dissolveEnd) {
+              const dP = (p - CARDS_EXP_MARKS.holdEnd) / (CARDS_EXP_MARKS.dissolveEnd - CARDS_EXP_MARKS.holdEnd);
+              personaCards.classList.remove("is-dissolved");
+              if (personaPlayFooter) personaPlayFooter.style.opacity = String(Math.max(0, 1 - dP * 1.25));
+              cardMasks.forEach((m, i) => {
+                const start = i * 0.12;
+                const local = Math.max(0, Math.min(1, (dP - start) / 0.76));
+                m.render(local);
+              });
+            } else {
+              personaCards.classList.add("is-dissolved");
+              if (personaPlayFooter) personaPlayFooter.style.opacity = "0";
+              cardMasks.forEach((m) => m.render(1));
+            }
+
+            if (p < CARDS_EXP_MARKS.assembleStart) {
+              expSection.style.pointerEvents = "none";
+              expMasks.forEach((m) => m.render(0));
+              setActiveNav("persona");
+            } else {
+              const aP = (p - CARDS_EXP_MARKS.assembleStart) / (CARDS_EXP_MARKS.assembleEnd - CARDS_EXP_MARKS.assembleStart);
+              expSection.style.pointerEvents = aP > 0.12 ? "auto" : "none";
+              // expTargets: [0: expTitle (top-left), 1: expRoster (left), 2: expDetailPanel (right)]
+              const expStarts = [0, 0.02, 0.24];
+              const expSpans = [0.66, 0.70, 0.76];
+              expMasks.forEach((m, i) => {
+                const start = expStarts[i] ?? i * 0.1;
+                const span = expSpans[i] ?? 0.76;
+                const local = Math.max(0, Math.min(1, (aP - start) / span));
+                m.render(local);
+              });
+              setActiveNav(p >= CARDS_EXP_MARKS.dissolveEnd ? "experiencia" : "persona");
+            }
           } else {
             // Phase 4: Experiencia 100% assembled & interactive before releasing into normal scroll
             personaCards.classList.add("is-dissolved");
@@ -754,6 +783,7 @@ export function initGsapMotion(onProjectScrollIndex) {
     gsap.set(asciiWrap, { scale: 1 });
     heroStage.classList.remove("is-hidden");
     if (header) header.classList.remove("is-hero-gone");
+    setActiveNav(null);
 
     const mobTl = gsap.timeline({
       scrollTrigger: {
@@ -765,6 +795,7 @@ export function initGsapMotion(onProjectScrollIndex) {
         onUpdate: (self) => {
           const heroGone = self.progress >= 0.78;
           setHeroGoneState(heroGone);
+          if (!heroGone) setActiveNav(null);
           if (heroScrollAssist) heroScrollAssist.classList.toggle("is-hidden", self.progress > 0.04);
         }
       }
