@@ -106,6 +106,8 @@ export function initDraggableWindows(canvasId = "windowsCanvas") {
 
     bar.addEventListener("pointerup", endDrag);
     bar.addEventListener("pointercancel", endDrag);
+    bar.addEventListener("lostpointercapture", endDrag);
+    window.addEventListener("blur", endDrag);
 
     bar.addEventListener("keydown", (e) => {
       if (!isDesktop()) {
@@ -134,7 +136,8 @@ export function initDraggableWindows(canvasId = "windowsCanvas") {
       focusWindow(win, false);
       const clamped = clampOffset(win, nx, ny);
       applyOffset(win, clamped.x, clamped.y);
-      announce(`Ventana ${win.dataset.window} movida.`);
+      const isEn = document.documentElement.lang === "en";
+      announce(isEn ? `Window ${win.dataset.window} moved.` : `Ventana ${win.dataset.window} movida.`);
     });
   });
 

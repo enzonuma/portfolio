@@ -10,6 +10,7 @@ const COMMON = {
     backHomeHeader: "volver al inicio",
     navCta: "café pa’ conversar",
     crumbProjectPre: "proyecto",
+    crumbPre: "proyecto",
     specType: "Tipo",
     specAgency: "Agencia",
     specCompany: "Compañía",
@@ -52,6 +53,17 @@ const COMMON = {
     footerMonument: "Conversemos!",
     footerLead:
       "Si te gustó mi trabajo y/o perfil, cuéntame qué desafío tiene tu producto o equipo y veamos cómo resolverlo juntos.",
+    footerBookCta: "Agendemos ese café",
+    footerConnectCta: "Conectemos",
+    footerConnectAria: "Conectemos en LinkedIn",
+    brandHomeAria: "Enzo Núñez — Volver al inicio",
+    caseNavAria: "Navegación de casos",
+    altafidRolesAria: "Fases por rol de Altafid",
+    lightboxAria: "Vista ampliada de pantalla",
+    lightboxPrevAria: "Imagen anterior",
+    lightboxNextAria: "Imagen siguiente",
+    sysDockAria: "Controles de idioma y accesibilidad",
+    sysFabAria: "Abrir opciones de idioma y alto contraste",
     sysContrastShort: "Contraste"
   },
   en: {
@@ -59,6 +71,7 @@ const COMMON = {
     backHomeHeader: "back home",
     navCta: "coffee & chat",
     crumbProjectPre: "project",
+    crumbPre: "project",
     specType: "Type",
     specAgency: "Agency",
     specCompany: "Company",
@@ -101,6 +114,17 @@ const COMMON = {
     footerMonument: "Let's talk!",
     footerLead:
       "If you liked my work or profile, tell me about the challenge your product or team is facing and let's solve it together.",
+    footerBookCta: "Book that coffee",
+    footerConnectCta: "Let's connect",
+    footerConnectAria: "Let's connect on LinkedIn",
+    brandHomeAria: "Enzo Núñez — Back to home",
+    caseNavAria: "Case study navigation",
+    altafidRolesAria: "Altafid role phases",
+    lightboxAria: "Expanded screen preview",
+    lightboxPrevAria: "Previous image",
+    lightboxNextAria: "Next image",
+    sysDockAria: "Language and accessibility controls",
+    sysFabAria: "Open language and high-contrast options",
     sysContrastShort: "Contrast"
   }
 };
@@ -108,165 +132,21 @@ const COMMON = {
 const CASES = {
   "los-rios": {
     es: {
-      pageTitle: "Los Rios Arquitectos — Caso de estudio | Enzo Núñez",
+      pageTitle: "Los Rios Arquitectos — Próximamente | Enzo Núñez",
       crumbMain: "01 DE 04",
-      typeVal: "Re-diseño Plataforma",
-      role1: "Diseño UX/UI",
-      role2: "Arquitectura de información",
-      role3: "Diseño UI Kit",
-      role4: "Testing",
-
-      f1Title: "Contexto",
-      f1Desc:
-        "El diseño obsoleto y la arquitectura compleja impedían el objetivo dual: eficiencia para el usuario y clara invitación a la actualización de planes (Upgrade).",
-      c1Subhead: "Plataforma de Gestión para Cliente y Baja Familiaridad Digital",
-      c1Prose:
-        "El diseño obsoleto y la arquitectura compleja impedían el objetivo dual: eficiencia para el usuario y clara invitación a la actualización de planes (Upgrade).",
-      c1Cap1: "Estado previo de la plataforma",
-      c1Cap2: "Flujos con fricción visual y ambigüedad",
-
-      f2Title: "Desafíos & Voz Real",
-      f2Desc:
-        "La plataforma obligaba al usuario a adivinar la funcionalidad por exceso de íconos ambiguos. Eliminamos la fricción mediante microcopy directo sin depender de la alfabetización digital.",
-      f2Chip1: "Claridad para el público objetivo",
-      f2Chip2: "Flujo de Upgrade viable",
-      f2Chip3: "Evitar íconos y jergas ambiguas",
-      c2QuoteMain: "“Aumentaremos la accesibilidad y claridad de cada proceso”",
-      c2Subhead: "UX Writing y Arquitectura de la Claridad",
-      c2Prose:
-        "La plataforma actual obligaba al usuario a adivinar la funcionalidad debido a un uso excesivo y ambiguo de iconos. Nuestro enfoque se centró en la eliminación radical de la ambigüedad mediante microcopy directo y una jerarquía tipográfica que comunicara las acciones sin depender de la alfabetización digital del cliente.",
-      c2Voice1: "“Alo ¿Donde veo la factura?”",
-      c2Voice2: "“No me ha llegado la reunion”",
-      c2Voice3: "“¿Con quien hablo para tener mas visitas?”",
-      c2Subhead2: "Diseño de Interacción: +Claridad +Estético",
-      c2Cap1: "Referente y ordenamiento de información",
-
-      f3Title: "Estrategia",
-      f3Desc:
-        "Construimos un UI Kit a partir del rediseño web para asegurar consistencia y acelerar la entrega, optimizando la estructura para desktop y simplificando el Upgrade a un solo paso.",
-      c3StatLabel: "de usuarios usan Desktop",
-      c3StatNote:
-        "La solución se construyó sobre la base de un UI Kit creado a partir del rediseño web para asegurar la consistencia y acelerar la entrega. La estructura de información se optimizó para desktop.",
-      c3Subhead: "Wireframes",
-      c3Prose:
-        "Los wireframes se enfocaron en la jerarquía del contenido y en la simplificación del proceso de Upgrade de tres a un solo paso explícito.",
-
-      f4Title: "Tablero de Control",
-      f4Desc:
-        "El resultado final fue una plataforma con jerarquía de acciones bien definida, acceso claro a la información e interfaz responsiva, cumpliendo con las prioridades de accesibilidad y claridad.",
-      c4Quote: "Ahora la plataforma es un “Tablero de Control” de la casa de tus sueños",
-      c4Prose:
-        "El resultado final fue una plataforma con jerarquía de acciones bien definida, garantizando el acceso claro a la información y una interfaz responsiva, cumpliendo con las prioridades de accesibilidad y claridad.",
-      c4Desk1: "Página principal",
-      c4Desk2: "Página principal — detalle",
-      c4Desk3: "Modal actualización de planes",
-      c4Desk4: "Modal confirmación de plan",
-      c4Mob1: "Página principal",
-      c4Mob2: "Página principal — secciones",
-      c4Mob3: "Modal Detalles",
-      c4Mob4: "Modal Detalles — cierre",
-      c4Ui1: "UI Kit — paleta, botones e inputs",
-
-      f5Title: "El Diseño Ideal",
-      f5Desc:
-        "Exploramos el flujo ideal con pago automático y firma digital de contrato, pero priorizamos viabilidad técnica para asegurar la venta de inmediato.",
-      c5Subhead1: "Upgrade con Pago Automático",
-      c5Prose1:
-        "Un flujo de upgrade totalmente automatizado que permitía al cliente seleccionar un nuevo plan, configurar los detalles y finalizar el pago en línea en tres pasos, sin intervención del estudio de arquitectura.",
-      c5Cap1: "Modales de pago",
-      c5Cap2: "Configuración y pago en línea",
-      c5Cap3: "Actualización de contrato",
-      c5Descarte:
-        "En lugar de forzar una implementación costosa, se optó por un flujo de “Upgrade” simplificado y manual (el implementado), que aseguraba el objetivo de negocio inmediato (la venta), manteniendo la viabilidad técnica.",
-      c5Subhead2: "Primer Login con Firma de Contrato",
-      c5Prose2:
-        "Un Login que daba acceso a la revisión del contrato en línea, con opciones para resaltar, añadir notas y mandar a revisión por detalles antes de la firma digital.",
-      c5Cap4: "Flujo de primer login",
-      c5Cap5: "Revisión de contrato",
-      c5Cap6: "Comentarios antes de firma",
-      c5Conclusion:
-        "El resultado no fue solo un rediseño estético, sino una plataforma que transformó la claridad de uso en una clara oportunidad de negocio.",
+      restrictedHead: "/// ACCESO RESTRINGIDO // PRÓXIMAMENTE",
+      restrictedBody:
+        "Este caso de estudio se encuentra temporalmente bloqueado mientras se anonimiza información sensible del proyecto. Estará disponible próximamente.",
+      backProjects: "Volver a proyectos",
       nextLink: "Altafid"
     },
     en: {
-      pageTitle: "Los Rios Arquitectos — Case Study | Enzo Núñez",
+      pageTitle: "Los Rios Arquitectos — Coming Soon | Enzo Núñez",
       crumbMain: "01 OF 04",
-      typeVal: "Platform Redesign",
-      role1: "UX/UI Design",
-      role2: "Information Architecture",
-      role3: "UI Kit Design",
-      role4: "Testing",
-
-      f1Title: "Context",
-      f1Desc:
-        "An outdated design and tangled architecture stood in the way of a dual goal: daily efficiency for clients and a clear invitation to upgrade their plan.",
-      c1Subhead: "Client Management Platform & Low Digital Familiarity",
-      c1Prose:
-        "An outdated design and tangled architecture stood in the way of a dual goal: daily efficiency for clients and a clear invitation to upgrade their plan.",
-      c1Cap1: "Previous state of the platform",
-      c1Cap2: "Workflows with visual friction and ambiguity",
-
-      f2Title: "Challenges & Real Voice",
-      f2Desc:
-        "The platform forced clients to guess actions due to ambiguous icons. We eliminated guesswork with plain microcopy that never relied on digital literacy.",
-      f2Chip1: "Clarity for target audience",
-      f2Chip2: "Viable Upgrade flow",
-      f2Chip3: "Zero ambiguous icons or jargon",
-      c2QuoteMain: "“We will increase the accessibility and clarity of every process”",
-      c2Subhead: "UX Writing & Architecture of Clarity",
-      c2Prose:
-        "The legacy platform forced users to guess functionality due to excessive, ambiguous iconography. Our approach focused on radically removing ambiguity through direct microcopy and typographic hierarchy that communicated actions without relying on the client's digital literacy.",
-      c2Voice1: "“Hello, where do I see my invoice?”",
-      c2Voice2: "“I haven't received the meeting link”",
-      c2Voice3: "“Who do I talk to for more site visits?”",
-      c2Subhead2: "Interaction Design: +Clarity +Craft",
-      c2Cap1: "Reference benchmark & information sorting",
-
-      f3Title: "Strategy",
-      f3Desc:
-        "Built on a shared UI Kit derived from the web redesign to keep consistency and speed delivery, optimizing layout for desktop and condensing Upgrade into one explicit step.",
-      c3StatLabel: "of users browse on Desktop",
-      c3StatNote:
-        "The solution was built upon a UI Kit created from the web redesign to ensure consistency and speed up delivery. Information architecture was prioritized for desktop usage.",
-      c3Subhead: "Wireframes",
-      c3Prose:
-        "Wireframes focused on content hierarchy and simplifying the plan Upgrade flow from three steps down to a single explicit action.",
-
-      f4Title: "Control Dashboard",
-      f4Desc:
-        "A platform with clear action hierarchy, straightforward access to project milestones, and a responsive interface meeting accessibility and clarity priorities.",
-      c4Quote: "Now the platform works as a “Control Dashboard” for your dream home",
-      c4Prose:
-        "The final outcome was a platform with a well-defined action hierarchy, guaranteeing clear access to project information and a responsive interface aligned with accessibility and clarity priorities.",
-      c4Desk1: "Main dashboard",
-      c4Desk2: "Main dashboard — detail",
-      c4Desk3: "Plan upgrade modal",
-      c4Desk4: "Plan confirmation modal",
-      c4Mob1: "Main view",
-      c4Mob2: "Main view — sections",
-      c4Mob3: "Details modal",
-      c4Mob4: "Details modal — close",
-      c4Ui1: "UI Kit — palette, buttons & inputs",
-
-      f5Title: "The Ideal Design",
-      f5Desc:
-        "We explored automated checkout upgrades and digital contract signing, then prioritized technical feasibility to unlock immediate sales.",
-      c5Subhead1: "Upgrade with Automated Checkout",
-      c5Prose1:
-        "A fully automated upgrade flow allowing clients to select a new plan, configure details, and finish online payment in three steps without studio intervention.",
-      c5Cap1: "Payment modals",
-      c5Cap2: "Online configuration & checkout",
-      c5Cap3: "Contract update",
-      c5Descarte:
-        "Instead of forcing a costly implementation, we chose a simplified manual Upgrade flow (the shipped version) that secured the immediate business goal (sales) while keeping engineering feasible.",
-      c5Subhead2: "First Login with Contract Signing",
-      c5Prose2:
-        "A first-time login giving access to online contract review, letting clients highlight clauses, attach notes, and request revisions before digital signature.",
-      c5Cap4: "First login flow",
-      c5Cap5: "Online contract review",
-      c5Cap6: "Pre-signature review comments",
-      c5Conclusion:
-        "The outcome wasn't just a visual refresh — it turned everyday clarity into a concrete business opportunity.",
+      restrictedHead: "/// RESTRICTED ACCESS // COMING SOON",
+      restrictedBody:
+        "This case study is temporarily locked while confidential client data is anonymized. It will be available soon.",
+      backProjects: "Back to projects",
       nextLink: "Altafid"
     }
   },

@@ -521,6 +521,11 @@ const SCRAMBLE_GLYPHS = "!@#$%/\\<>[]{}01XY*+=-";
 
 export function scrambleText(el, durationMs = 480) {
   if (!el) return;
+  if (el._scrambleRaf) {
+    cancelAnimationFrame(el._scrambleRaf);
+    el._scrambleRaf = 0;
+  }
+
   const original = el.dataset.scrambleText || el.textContent;
   el.dataset.scrambleText = original;
   el.setAttribute("aria-label", original);
@@ -531,10 +536,11 @@ export function scrambleText(el, durationMs = 480) {
     return;
   }
 
-  const chars = Array.from(original);
   const start = performance.now();
 
   function frame(now) {
+    const target = el.dataset.scrambleText || original;
+    const chars = Array.from(target);
     const p = Math.min(1, (now - start) / durationMs);
     const lockedCount = Math.floor(p * chars.length);
     let out = "";
@@ -548,11 +554,12 @@ export function scrambleText(el, durationMs = 480) {
     }
     el.textContent = out;
     if (p < 1) {
-      requestAnimationFrame(frame);
+      el._scrambleRaf = requestAnimationFrame(frame);
     } else {
-      el.textContent = original;
+      el.textContent = target;
+      el._scrambleRaf = 0;
     }
   }
 
-  requestAnimationFrame(frame);
+  el._scrambleRaf = requestAnimationFrame(frame);
 }

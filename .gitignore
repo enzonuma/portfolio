@@ -4,6 +4,10 @@
 /references/
 /*.mp4
 
+# Material confidencial de proyectos bloqueados (se mantiene solo en local)
+/assets/771f0.png
+/assets/cases/losRios/
+
 # Sistema operativo y editores
 .DS_Store
 Thumbs.db

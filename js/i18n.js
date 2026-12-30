@@ -8,7 +8,7 @@ export const I18N_DICT = {
     pageTitle: "Enzo Núñez — Product Designer & UX Strategist",
     skipLink: "Saltar al contenido principal",
     preloaderPause: "Pausar",
-    preloaderSkip: "Saltar intro",
+    preloaderSkip: "Saltar [ESC]",
     navProjects: "proyectos",
     navPersona: "persona",
     navExperience: "experiencia",
@@ -99,19 +99,37 @@ export const I18N_DICT = {
     footerUp: "arriba",
     footerMonument: "Conversemos!",
     footerLead: "Si te gustó mi trabajo y/o perfil, cuéntame qué desafío tiene tu producto o equipo y veamos cómo resolverlo juntos.",
+    footerBookCta: "Agendemos ese café",
+    footerConnectCta: "Conectemos",
     sysContrastLabel: "Alto contraste",
     sysContrastShort: "Contraste",
     trackProj: "01 PROY",
     trackPers: "02 PERS",
     trackExp: "03 EXP",
     trackStack: "04 STCK",
-    trackBonus: "05 BNS"
+    trackBonus: "05 BNS",
+    preloaderAria: "Pantalla de carga inicial",
+    brandHomeAria: "Enzo Núñez — Ir al inicio",
+    mainNavAria: "Navegación principal",
+    mobileNavAria: "Navegación móvil",
+    menuOpenAria: "Abrir menú",
+    menuCloseAria: "Cerrar menú",
+    telemetryAria: "Progreso de secciones",
+    subpipsAria: "Proyectos destacados 1 a 4",
+    trackJumpProj: "Ir a Proyectos",
+    trackJumpPers: "Ir a Persona",
+    trackJumpExp: "Ir a Experiencia",
+    trackJumpStack: "Ir a Herramientas",
+    trackJumpBonus: "Ir a Bonus",
+    footerConnectAria: "Conectemos en LinkedIn",
+    sysDockAria: "Controles de idioma y accesibilidad",
+    sysFabAria: "Abrir opciones de idioma y alto contraste"
   },
   en: {
     pageTitle: "Enzo Núñez — Product Designer & UX Strategist",
     skipLink: "Skip to main content",
     preloaderPause: "Pause",
-    preloaderSkip: "Skip intro",
+    preloaderSkip: "Skip [ESC]",
     navProjects: "projects",
     navPersona: "persona",
     navExperience: "experience",
@@ -202,13 +220,31 @@ export const I18N_DICT = {
     footerUp: "top",
     footerMonument: "Let's talk!",
     footerLead: "If you liked my work or profile, tell me about the challenge your product or team is facing and let's solve it together.",
+    footerBookCta: "Book that coffee",
+    footerConnectCta: "Let's connect",
     sysContrastLabel: "High contrast",
     sysContrastShort: "Contrast",
     trackProj: "01 PROJ",
     trackPers: "02 PERS",
     trackExp: "03 EXP",
     trackStack: "04 STCK",
-    trackBonus: "05 BNS"
+    trackBonus: "05 BNS",
+    preloaderAria: "Initial boot screen",
+    brandHomeAria: "Enzo Núñez — Go to top",
+    mainNavAria: "Main navigation",
+    mobileNavAria: "Mobile navigation",
+    menuOpenAria: "Open menu",
+    menuCloseAria: "Close menu",
+    telemetryAria: "Section progress",
+    subpipsAria: "Featured projects 1 to 4",
+    trackJumpProj: "Jump to Projects",
+    trackJumpPers: "Jump to Persona",
+    trackJumpExp: "Jump to Experience",
+    trackJumpStack: "Jump to Tools",
+    trackJumpBonus: "Jump to Bonus",
+    footerConnectAria: "Let's connect on LinkedIn",
+    sysDockAria: "Language and accessibility controls",
+    sysFabAria: "Open language and high-contrast options"
   }
 };
 
@@ -326,8 +362,12 @@ export function applyLanguage(lang, { notify = true } = {}) {
   document.querySelectorAll("[data-i18n]").forEach((el) => {
     const key = el.dataset.i18n;
     if (key && dict[key] !== undefined) {
+      if (el._scrambleRaf) {
+        cancelAnimationFrame(el._scrambleRaf);
+        el._scrambleRaf = 0;
+      }
       el.textContent = dict[key];
-      if (el.hasAttribute("data-scramble")) {
+      if (el.hasAttribute("data-scramble") || el.dataset.scrambleText !== undefined) {
         el.dataset.scrambleText = dict[key];
         el.setAttribute("aria-label", dict[key]);
       }
@@ -338,6 +378,13 @@ export function applyLanguage(lang, { notify = true } = {}) {
     const key = el.dataset.i18nHtml;
     if (key && dict[key] !== undefined) {
       el.innerHTML = dict[key];
+    }
+  });
+
+  document.querySelectorAll("[data-i18n-aria]").forEach((el) => {
+    const key = el.dataset.i18nAria;
+    if (key && dict[key] !== undefined) {
+      el.setAttribute("aria-label", dict[key]);
     }
   });
 

@@ -106,6 +106,7 @@ h1, h2, h3, h4 {
 p { text-wrap: pretty; }
 a { color: inherit; text-underline-offset: 4px; }
 img, svg { display: block; max-width: 100%; }
+img { height: auto; }
 button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
 
 .tabular { font-variant-numeric: tabular-nums; }
@@ -585,7 +586,7 @@ html[data-theme="high-contrast"] body.is-mobile-menu-open {
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #ffd8c2;
+  color: var(--text-warm-accent);
 }
 
 .mobile-hud-menu__loc {
@@ -697,7 +698,7 @@ html[data-theme="high-contrast"] body.is-mobile-menu-open {
   font-size: 0.74rem;
   font-weight: 700;
   letter-spacing: 0.08em;
-  color: #ffd8c2;
+  color: var(--text-warm-accent);
 }
 
 .mobile-hud-menu__foot {
@@ -964,7 +965,7 @@ html[data-theme="high-contrast"] body.is-mobile-menu-open {
 
 .btn-hud--dark-secondary:hover,
 .btn-hud--dark-secondary:focus-visible {
-  color: #ffd8c2;
+  color: var(--text-warm-accent);
   filter: drop-shadow(0 0 10px rgba(48, 3, 61, 0.48));
 }
 
@@ -1034,6 +1035,31 @@ html[data-theme="high-contrast"] body.is-mobile-menu-open {
   transform: translateX(0);
 }
 
+/* Always-visible non-directional semantic icon (e.g. Calendar, Official LinkedIn SVG in Footer CTAs) */
+.btn-hud__icon--symbol {
+  max-width: 24px;
+  margin-left: 0;
+  margin-right: 9px;
+  opacity: 0.96;
+  overflow: visible;
+  transform: none;
+  transition: transform var(--duration-fast) var(--ease-quick), opacity var(--duration-fast) ease;
+}
+
+.btn-hud__icon--symbol svg {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+}
+
+.btn-hud:hover .btn-hud__icon--symbol,
+.btn-hud:focus-visible .btn-hud__icon--symbol {
+  max-width: 24px;
+  margin-left: 0;
+  opacity: 1;
+  transform: scale(1.06);
+}
+
 /* Always-visible directional icon for navigation buttons (Prev/Next/Back — unambiguous on desktop & touch) */
 .btn-hud__icon--static {
   max-width: 24px;
@@ -1067,69 +1093,6 @@ html[data-theme="high-contrast"] body.is-mobile-menu-open {
   transform: translateX(3px);
 }
 
-/* Alias .btn / .btn-primary / .btn-secondary so case-study pages inherit seamlessly */
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  min-height: 44px;
-  padding: 0 1.2rem;
-  font-family: var(--font-family-display);
-  font-weight: 600;
-  font-size: 0.95rem;
-  text-decoration: none;
-  position: relative;
-  isolation: isolate;
-  transition: filter var(--duration-btn) var(--ease-quick), transform var(--duration-fast) var(--ease-quick);
-}
-
-.btn-primary {
-  color: var(--palette-white);
-}
-
-.btn-primary::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: var(--palette-orange-500);
-  border-radius: 5px 0 5px 5px;
-  clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
-}
-
-.btn-primary:hover {
-  filter: drop-shadow(0 0 10px rgba(253, 88, 0, 0.9));
-}
-
-.btn-secondary {
-  color: var(--palette-orange-500);
-}
-
-.btn-secondary::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -2;
-  background: var(--palette-orange-500);
-  border-radius: 5px 0 5px 5px;
-  clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
-}
-
-.btn-secondary::after {
-  content: "";
-  position: absolute;
-  inset: 1.5px;
-  z-index: -1;
-  background: var(--palette-purple-900);
-  border-radius: 4px 0 4px 4px;
-  clip-path: polygon(0 0, calc(100% - 11px) 0, 100% 11px, 100% 100%, 0 100%);
-}
-
-.btn-secondary:hover {
-  filter: drop-shadow(0 0 10px rgba(253, 88, 0, 0.85));
-}
-
 /* --------------------------------------------------------------------------
    SHARED HUD BREADCRUMB SECTION TITLE (proyectos // DESTACADOS)
    Propagated uniformly across every section so content shines
@@ -1146,7 +1109,7 @@ html[data-theme="high-contrast"] body.is-mobile-menu-open {
 }
 
 .section-crumb__pre {
-  color: #ffd8c2;
+  color: var(--text-warm-accent);
   opacity: 0.94;
 }
 
@@ -1165,15 +1128,8 @@ html[data-theme="high-contrast"] body.is-mobile-menu-open {
 }
 
 /* --------------------------------------------------------------------------
-   SHARED DUO-NOISE HUD SURFACE & TAGS (cards-detail-noise-effect.png)
+   SHARED HUD TAGS (projects-section-already-scrolled.png)
    -------------------------------------------------------------------------- */
-.duo-noise-surface {
-  background-color: var(--bg-surface-card-base);
-  background-image: url("../assets/duo-noise.png");
-  background-repeat: repeat;
-  background-size: 160px 160px;
-}
-
 .hud-tag {
   display: inline-flex;
   align-items: center;
@@ -1192,36 +1148,6 @@ html[data-theme="high-contrast"] body.is-mobile-menu-open {
   color: var(--tag-ghost-fg);
   border: 1px solid var(--tag-ghost-border);
   font-weight: 500;
-}
-
-.hud-icon-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  min-width: 40px;
-  height: 40px;
-  padding-inline: 10px;
-  border: 1px solid var(--border-signal-dim);
-  border-radius: var(--radius-sm);
-  background: var(--bg-surface-deep);
-  color: var(--text-primary);
-  text-decoration: none;
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  transition: border-color var(--duration-btn) var(--ease-quick), box-shadow var(--duration-btn) var(--ease-quick);
-}
-
-.hud-icon-btn .material-symbols-outlined,
-.hud-icon-btn i {
-  font-size: 19px;
-  color: var(--palette-orange-500);
-}
-
-.hud-icon-btn:hover {
-  border-color: var(--palette-orange-500);
-  box-shadow: var(--glow-orange-soft);
 }
 
 /* Single flash pulse on selection */
@@ -1333,7 +1259,7 @@ html[data-theme="high-contrast"] body.is-mobile-menu-open {
   font-size: 0.78rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #ffd8c2;
+  color: var(--text-warm-accent);
 }
 
 /* Reserve clean left clearance on Desktop for floating #sysDock (ES | EN | CONTRASTE) */
@@ -1476,25 +1402,6 @@ html[data-theme="high-contrast"] body.is-mobile-menu-open {
   text-transform: uppercase;
   color: var(--text-muted);
 }
-
-/* Keep legacy .back-to-top for case-study subpages */
-.back-to-top {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  min-height: 40px;
-  padding: 0 var(--space-3);
-  border-bottom: 1px solid var(--border-signal-dim);
-  color: var(--text-primary);
-  font-size: 0.82rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  transition: border-color var(--duration-btn) ease, text-shadow var(--duration-btn) ease;
-}
-
-.back-to-top .material-symbols-outlined { color: var(--palette-orange-500); font-size: 16px; }
-.back-to-top:hover { border-color: var(--palette-orange-500); text-shadow: var(--glow-link-orange); }
 
 /* --------------------------------------------------------------------------
    FLOATING HUD SYSTEM UTILITY DOCK (Language ES/EN + High-Contrast B&W)
@@ -1660,18 +1567,6 @@ html[data-theme="high-contrast"] body.is-mobile-menu-open {
   .hud-sys-group .hud-sys-btn { justify-content: center; }
 }
 
-/* Mobile drawer quick controls row */
-.mobile-drawer-sys {
-  margin-top: var(--space-2);
-  padding-top: var(--space-4);
-  border-top: 1px solid var(--border-subtle);
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-3);
-}
-
 /* --------------------------------------------------------------------------
    HIGH-CONTRAST B&W OVERRIDES FOR HARDCODED SVGs, GRAPHICS & IMAGES
    -------------------------------------------------------------------------- */
@@ -1742,10 +1637,6 @@ html[data-theme="high-contrast"] .mobile-hud-menu__wire {
   border-right-color: rgba(244, 241, 234, 0.35);
 }
 
-html[data-theme="high-contrast"] .preloader-logo-wrap path {
-  fill: #f4f1ea !important;
-}
-
 html[data-theme="high-contrast"] .hud-folder__stroke,
 html[data-theme="high-contrast"] .hud-folder__accent,
 html[data-theme="high-contrast"] .mobile-hud-card__svg .hud-folder__stroke {
@@ -1810,8 +1701,7 @@ html[data-theme="high-contrast"] .tool-icon-box.purple-bg {
 }
 
 html[data-theme="high-contrast"] .hud-sys-panel,
-html[data-theme="high-contrast"] .hud-sys-fab,
-html[data-theme="high-contrast"] .mobile-drawer {
+html[data-theme="high-contrast"] .hud-sys-fab {
   background: #121212;
   border-color: #f4f1ea;
 }
@@ -1964,7 +1854,7 @@ html[data-theme="high-contrast"] .hud-telemetry__node:hover .hud-telemetry__labe
     transition-duration: 0.01ms !important;
   }
 
-  .btn-hud, .hud-link, .hud-icon-btn, .brand-mark {
+  .btn-hud, .hud-link, .brand-mark {
     transition: opacity 150ms ease, filter 150ms ease, color 150ms ease !important;
   }
 

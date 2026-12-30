@@ -235,64 +235,372 @@ export function initPreloader() {
   const preloader = document.getElementById("preloader");
   if (!preloader) return;
 
-  const pauseBtn = document.getElementById("preloaderPause");
   const skipBtn = document.getElementById("preloaderSkip");
-  const marquee = preloader.querySelector(".preloader-marquee");
+  const fxCanvas = document.getElementById("preloaderFxCanvas");
+  const logoStage = document.getElementById("preloaderLogoStage");
+  const logoSvg = document.getElementById("preloaderLogoSvg");
+  const crtBeam = document.getElementById("preloaderCrtBeam");
+  const barWrap = document.getElementById("preloaderBar");
+  const barFill = document.getElementById("preloaderBarFill");
+  const barLabel = document.getElementById("preloaderBarLabel");
+  const biosRows = Array.from(preloader.querySelectorAll("[data-bios-row]"));
+  const heroStage = document.getElementById("heroStage");
+
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const seen = sessionStorage.getItem("v3_preloader_seen") === "1";
+  const seen = sessionStorage.getItem("v5_preloader_seen") === "1";
+
+  const setThemeColor = (booting) => {
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (!meta) return;
+    const isHC = document.documentElement.getAttribute("data-theme") === "high-contrast";
+    if (isHC) meta.setAttribute("content", "#0D0D0D");
+    else meta.setAttribute("content", booting ? "#30033D" : "#6B0686");
+  };
 
   let dismissed = false;
+  let rafId = 0;
 
-  const finish = (instant = false) => {
-    if (dismissed) return;
-    dismissed = true;
-    sessionStorage.setItem("v3_preloader_seen", "1");
-
-    if (window.gsap && !reduce && !instant) {
-      window.gsap.to(preloader, {
-        clipPath: "inset(0% 0% 100% 0%)",
-        duration: 0.55,
-        ease: "power3.inOut",
-        onComplete: () => {
-          preloader.classList.add("is-done");
-          preloader.setAttribute("aria-hidden", "true");
-        }
-      });
-    } else {
-      preloader.style.opacity = "0";
-      preloader.style.transition = instant ? "none" : "opacity 160ms ease";
-      setTimeout(() => {
-        preloader.classList.add("is-done");
-        preloader.setAttribute("aria-hidden", "true");
-      }, instant ? 0 : 170);
+  const cleanup = () => {
+    if (rafId) {
+      cancelAnimationFrame(rafId);
+      rafId = 0;
+    }
+    preloader.classList.add("is-done");
+    preloader.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+    if (lenisInstance) lenisInstance.start();
+    setThemeColor(false);
+    if (heroStage) {
+      heroStage.classList.remove("is-boot-pre");
+      setTimeout(() => heroStage.classList.remove("is-boot-reveal"), 560);
     }
   };
 
   if (seen) {
-    finish(true);
+    dismissed = true;
+    preloader.classList.add("is-done");
+    preloader.setAttribute("aria-hidden", "true");
     return;
   }
 
-  if (pauseBtn && marquee) {
-    pauseBtn.addEventListener("click", () => {
-      const paused = marquee.classList.toggle("is-paused");
-      pauseBtn.setAttribute("aria-pressed", String(paused));
-      pauseBtn.textContent = paused ? "Reanudar" : "Pausar";
-    });
-  }
+  document.body.style.overflow = "hidden";
+  if (lenisInstance) lenisInstance.stop();
+  setThemeColor(true);
+  if (heroStage && !reduce) heroStage.classList.add("is-boot-pre");
 
-  if (skipBtn) skipBtn.addEventListener("click", () => finish(false));
+  const getPalette = () => {
+    const isHC = document.documentElement.getAttribute("data-theme") === "high-contrast";
+    return isHC
+      ? { main: "#F4F1EA", glow: "#FFFFFF", warm: "#D6D1C6" }
+      : { main: "#FD5800", glow: "#FFFFFF", warm: "#FFD8C2" };
+  };
+
+  const sizeFx = () => {
+    if (!fxCanvas) return { ctx: null, w: window.innerWidth, h: window.innerHeight };
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    if (fxCanvas.width !== Math.round(w * dpr) || fxCanvas.height !== Math.round(h * dpr)) {
+      fxCanvas.width = Math.round(w * dpr);
+      fxCanvas.height = Math.round(h * dpr);
+    }
+    const ctx = fxCanvas.getContext("2d");
+    if (ctx) ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { ctx, w, h };
+  };
+
+  const finish = (instant = false) => {
+    if (dismissed) return;
+    dismissed = true;
+    sessionStorage.setItem("v5_preloader_seen", "1");
+    if (rafId) {
+      cancelAnimationFrame(rafId);
+      rafId = 0;
+    }
+
+    if (reduce || instant) {
+      preloader.style.transition = instant ? "none" : "opacity 180ms ease";
+      preloader.style.opacity = "0";
+      setTimeout(cleanup, instant ? 0 : 190);
+      return;
+    }
+
+    // Blast-Door Split + Central Seam ASCII/Pixel Spark Burst + Hero Micro-Zoom Settle
+    setThemeColor(false);
+    preloader.classList.add("is-splitting");
+    if (heroStage) {
+      heroStage.classList.remove("is-boot-pre");
+      heroStage.classList.add("is-boot-reveal");
+    }
+    document.body.style.overflow = "";
+    if (lenisInstance) lenisInstance.start();
+
+    const { ctx, w, h } = sizeFx();
+    const colsObj = getPalette();
+    const exitStart = performance.now();
+    const exitDur = 420;
+    const tile = 18;
+    const cols = Math.ceil(w / tile);
+    const rows = Math.ceil(h / tile);
+    const glyphs = "#@%/*+01";
+
+    const tickSeam = (now) => {
+      const p = Math.min(1, (now - exitStart) / exitDur);
+      if (ctx) {
+        ctx.clearRect(0, 0, w, h);
+        ctx.font = "700 12px Inconsolata, monospace";
+        for (let r = 0; r < rows; r++) {
+          const axis = Math.abs(r / rows - 0.5) * 2;
+          const dist = Math.abs(axis - p);
+          if (dist >= 0.16) continue;
+          for (let c = 0; c < cols; c++) {
+            const hash = Math.sin(c * 14.21 + r * 67.3) * 43758.5453;
+            const rand = hash - Math.floor(hash);
+            if (rand < 0.54) continue;
+            ctx.globalAlpha = (1 - dist / 0.16) * (1 - p * 0.4) * 0.85;
+            ctx.fillStyle = rand > 0.86 ? colsObj.glow : colsObj.main;
+            if (rand > 0.72) {
+              const g = glyphs[Math.floor((p * 18 + c + r) % glyphs.length)];
+              ctx.fillText(g, c * tile, r * tile + 12);
+            } else {
+              ctx.fillRect(c * tile, r * tile, tile - 2, tile - 2);
+            }
+          }
+        }
+        ctx.globalAlpha = 1;
+      }
+      if (p < 1) {
+        rafId = requestAnimationFrame(tickSeam);
+      } else {
+        if (ctx) ctx.clearRect(0, 0, w, h);
+        cleanup();
+      }
+    };
+    rafId = requestAnimationFrame(tickSeam);
+  };
+
+  if (skipBtn) {
+    skipBtn.addEventListener("click", () => finish(false));
+    requestAnimationFrame(() => skipBtn.focus({ preventScroll: true }));
+  }
   window.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && !dismissed) finish(false);
   }, { once: true });
 
-  const delay = reduce ? 220 : 900;
-  Promise.race([
-    document.fonts ? document.fonts.ready : Promise.resolve(),
-    new Promise((res) => setTimeout(res, delay))
-  ]).then(() => {
-    setTimeout(() => finish(false), reduce ? 60 : 340);
+  const updateBios = (progress) => {
+    const ranges = [
+      { start: 0.18, end: 0.46 },
+      { start: 0.44, end: 0.70 },
+      { start: 0.66, end: 0.92 }
+    ];
+    biosRows.forEach((row, i) => {
+      const dotsEl = row.querySelector(".preloader-bios__dots");
+      const statusEl = row.querySelector(".preloader-bios__status");
+      const { start, end } = ranges[i];
+      if (progress < start) {
+        row.classList.remove("is-active", "is-ok");
+        if (dotsEl && row._lastDots !== 0) {
+          dotsEl.textContent = "";
+          row._lastDots = 0;
+        }
+        if (statusEl && statusEl.textContent !== "") statusEl.textContent = "";
+      } else if (progress < end) {
+        row.classList.add("is-active");
+        row.classList.remove("is-ok");
+        const lp = (progress - start) / (end - start);
+        const count = Math.max(1, Math.floor(lp * 28));
+        if (dotsEl && row._lastDots !== count) {
+          dotsEl.textContent = ".".repeat(count);
+          row._lastDots = count;
+        }
+        if (statusEl && statusEl.textContent !== "") statusEl.textContent = "";
+      } else {
+        row.classList.add("is-ok");
+        row.classList.remove("is-active");
+        if (dotsEl && row._lastDots !== 36) {
+          dotsEl.textContent = "....................................";
+          row._lastDots = 36;
+        }
+        if (statusEl && statusEl.textContent !== "OK") statusEl.textContent = "OK";
+      }
+    });
+  };
+
+  const updateBar = (progress) => {
+    const pct = Math.min(100, Math.round(progress * 100));
+    if (barFill) barFill.style.transform = `scaleX(${progress})`;
+    if (barLabel) {
+      barLabel.textContent = pct >= 100 ? "SYS // READY 100%" : `LOADING ${String(pct).padStart(2, "0")}%`;
+      const trackW = barWrap ? barWrap.clientWidth : window.innerWidth;
+      const lblW = barLabel.offsetWidth || 110;
+      const tx = Math.max(0, Math.min(trackW - lblW, progress * trackW - lblW * 0.5));
+      barLabel.style.transform = `translate3d(${tx}px, 0, 0)`;
+    }
+  };
+
+  if (reduce) {
+    if (logoSvg) logoSvg.classList.add("is-lit");
+    updateBios(1);
+    updateBar(1);
+    setTimeout(() => finish(false), 380);
+    return;
+  }
+
+  // Sample exact isotipo bitmap from inline SVG data URI (zero network lag!) for ASCII-glitch logo assembly
+  let logoCells = [];
+  const sampleLogo = () => {
+    if (!logoSvg) return;
+    const svgStr = new XMLSerializer().serializeToString(logoSvg);
+    const img = new Image();
+    img.onload = () => {
+      const cols = 16;
+      const rows = 18;
+      const off = document.createElement("canvas");
+      off.width = cols;
+      off.height = rows;
+      const octx = off.getContext("2d");
+      if (!octx) return;
+      octx.drawImage(img, 0, 0, cols, rows);
+      const data = octx.getImageData(0, 0, cols, rows).data;
+      const list = [];
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          if (data[(r * cols + c) * 4 + 3] > 40) {
+            const hash = Math.sin(c * 19.13 + r * 47.71) * 43758.5453;
+            const rand = hash - Math.floor(hash);
+            list.push({
+              u: c / cols,
+              v: r / rows,
+              uw: 1 / cols,
+              vh: 1 / rows,
+              order: rand,
+              rowHash: Math.sin(r * 31.7) * 43758.5453,
+              glyph: "#@%/*+01"[Math.floor(rand * 8)]
+            });
+          }
+        }
+      }
+      logoCells = list;
+    };
+    img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svgStr);
+  };
+  sampleLogo();
+
+  // Pre-generate subtle ambient ASCII background nodes (visually bridges to the Hero ASCII portrait!)
+  const ambientNodes = Array.from({ length: 72 }, (_, i) => {
+    const h1 = Math.sin(i * 12.9898) * 43758.5453;
+    const h2 = Math.sin(i * 78.233) * 43758.5453;
+    return {
+      u: h1 - Math.floor(h1),
+      v: h2 - Math.floor(h2),
+      phase: (i * 0.37) % 1,
+      glyph: ".:-=+*#%@/"[i % 10]
+    };
   });
+
+  const totalDuration = 2500; // UX sweet spot: 2.5s
+  const startTime = performance.now();
+  const glyphs = "#@%/*+01XY";
+
+  const tick = (now) => {
+    if (dismissed) return;
+    const raw = Math.min(1, (now - startTime) / totalDuration);
+    const progress = raw < 1 ? Math.min(0.995, raw * 0.92 + Math.pow(raw, 2) * 0.08) : 1;
+
+    updateBar(progress);
+    updateBios(progress);
+
+    const { ctx, w, h } = sizeFx();
+    const colsObj = getPalette();
+
+    // 1. CRT horizontal ignition beam (0% -> 12%)
+    if (crtBeam) {
+      if (progress < 0.12) {
+        const bp = progress / 0.12;
+        crtBeam.style.opacity = String(Math.sin(bp * Math.PI));
+        crtBeam.style.transform = `scaleX(${bp})`;
+      } else {
+        crtBeam.style.opacity = "0";
+      }
+    }
+
+    if (ctx) {
+      ctx.clearRect(0, 0, w, h);
+
+      // 2. Ambient ASCII glitch shimmer across the blast-door background (bridges into Hero ASCII!)
+      ctx.font = "700 12px Inconsolata, monospace";
+      const glitchPulse = Math.sin(progress * 42) > 0.86;
+      for (let i = 0; i < ambientNodes.length; i++) {
+        const n = ambientNodes[i];
+        const flicker = Math.sin(progress * 18 + n.phase * 12);
+        if (flicker < 0.15) continue;
+        const x = n.u * w + (glitchPulse && i % 5 === 0 ? 8 : 0);
+        const y = n.v * h;
+        ctx.globalAlpha = 0.07 + flicker * 0.11;
+        ctx.fillStyle = flicker > 0.88 ? colsObj.warm : colsObj.main;
+        const g = flicker > 0.7 ? glyphs[Math.floor((progress * 24 + i) % glyphs.length)] : n.glyph;
+        ctx.fillText(g, x, y);
+      }
+
+      // 3. Giant Isotipo formed by glitching ASCII matrix + phosphor light flashes (6% -> 60%)
+      if (logoStage && logoCells.length && progress >= 0.05 && progress < 0.64) {
+        const logoRect = logoStage.getBoundingClientRect();
+        const appear = Math.min(1, (progress - 0.05) / 0.42);
+        const fadeOut = progress > 0.46 ? Math.max(0, 1 - (progress - 0.46) / 0.18) : 1;
+
+        for (let i = 0; i < logoCells.length; i++) {
+          const cell = logoCells[i];
+          if (cell.order > appear) continue;
+          const freshness = Math.max(0, 1 - (appear - cell.order) * 2.8);
+          const sliceJitter =
+            (freshness > 0.4 || (progress > 0.36 && progress < 0.46)) && (i % 4 === 0)
+              ? Math.sin(progress * 110 + cell.rowHash) * 7
+              : 0;
+          const x = logoRect.left + cell.u * logoRect.width + sliceJitter;
+          const y = logoRect.top + cell.v * logoRect.height;
+          const ch = Math.max(7, cell.vh * logoRect.height);
+
+          ctx.font = `700 ${Math.round(ch * 1.18)}px Inconsolata, monospace`;
+          ctx.globalAlpha = fadeOut * (0.76 + freshness * 0.24);
+          ctx.fillStyle = freshness > 0.58 ? colsObj.glow : (freshness > 0.24 ? colsObj.warm : colsObj.main);
+          const g = freshness > 0.18 ? glyphs[Math.floor((progress * 32 + i * 3) % glyphs.length)] : cell.glyph;
+          ctx.fillText(g, x, y + ch);
+
+          // Phosphor light bloom highlight on fresh ASCII ignitions
+          if (freshness > 0.66) {
+            ctx.globalAlpha = fadeOut * 0.32;
+            ctx.fillStyle = colsObj.main;
+            ctx.fillRect(x - 2, y - 1, ch + 4, ch + 2);
+          }
+        }
+      }
+      ctx.globalAlpha = 1;
+    }
+
+    // 4. Crystallize ASCII isotipo into razor-sharp glowing vector SVG with brief CRT glitch snap
+    if (logoSvg) {
+      if (progress < 0.44) {
+        logoSvg.style.opacity = "0";
+        logoSvg.classList.remove("is-crt-glitch", "is-lit");
+      } else if (progress < 0.52) {
+        logoSvg.style.opacity = "";
+        logoSvg.classList.add("is-crt-glitch");
+        logoSvg.classList.remove("is-lit");
+      } else {
+        logoSvg.style.opacity = "";
+        logoSvg.classList.remove("is-crt-glitch");
+        logoSvg.classList.add("is-lit");
+      }
+    }
+
+    if (raw < 1) {
+      rafId = requestAnimationFrame(tick);
+    } else {
+      setTimeout(() => finish(false), 150);
+    }
+  };
+
+  rafId = requestAnimationFrame(tick);
 }
 
 export function initScrollProgress() {

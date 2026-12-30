@@ -39,6 +39,7 @@ export function initLookAt3D() {
       mode, // "direct" sets style.transform | "vars" sets --tilt-rx / --tilt-ry for draggable windows
       maxDeg,
       shift,
+      rect: null,
       rx: 0,
       ry: 0,
       tx: 0,
@@ -66,8 +67,21 @@ export function initLookAt3D() {
   let mouseX = window.innerWidth * 0.5;
   let mouseY = window.innerHeight * 0.5;
   let rafId = 0;
+  let rectsDirty = true;
 
   const isDesktop = () => window.innerWidth >= 960;
+
+  function markRectsDirty() {
+    rectsDirty = true;
+  }
+
+  function refreshRectsIfNeeded() {
+    if (!rectsDirty) return;
+    rectsDirty = false;
+    for (let i = 0; i < targets.length; i++) {
+      targets[i].rect = targets[i].el.getBoundingClientRect();
+    }
+  }
 
   function applyState(t) {
     if (t.mode === "vars") {
@@ -88,6 +102,7 @@ export function initLookAt3D() {
   function tick() {
     rafId = 0;
     const desk = isDesktop();
+    if (desk && pointerActive) refreshRectsIfNeeded();
     const vw = Math.max(320, window.innerWidth);
     const vh = Math.max(320, window.innerHeight);
     let needsMore = false;
@@ -101,7 +116,7 @@ export function initLookAt3D() {
 
       const isDragging = t.el.classList.contains("is-dragging");
       if (desk && pointerActive && !isDragging) {
-        const r = t.el.getBoundingClientRect();
+        const r = t.rect || (t.rect = t.el.getBoundingClientRect());
         const inView = r.width > 0 && r.height > 0 && r.bottom > -80 && r.top < vh + 80;
         if (inView) {
           const cx = r.left + r.width * 0.5;
@@ -166,6 +181,10 @@ export function initLookAt3D() {
     pointerActive = false;
     wake();
   });
+
+  window.addEventListener("scroll", markRectsDirty, { passive: true });
+  window.addEventListener("resize", markRectsDirty, { passive: true });
+  window.addEventListener("pointerup", markRectsDirty, { passive: true });
 
   window.addEventListener("blur", () => {
     pointerActive = false;

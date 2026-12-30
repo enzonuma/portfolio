@@ -18,6 +18,7 @@
   --palette-orange-400: #ff7126;
   --palette-orange-700: #c04300;
   --palette-white: #ffffff;
+  --palette-cream-warm: #ffd8c2;
   --palette-neutral-50: #f5f5f5;
   --palette-neutral-200: #e6e6e6;
   --palette-neutral-alpha-82: rgba(245, 245, 245, 0.82);
@@ -85,6 +86,7 @@
   /* Text roles */
   --text-primary: var(--palette-neutral-50);
   --text-caption: var(--palette-neutral-200);
+  --text-warm-accent: var(--palette-cream-warm);
   --text-secondary: var(--palette-neutral-alpha-82);
   --text-muted: var(--palette-neutral-alpha-64);
   --text-accent: var(--palette-orange-500);
@@ -111,10 +113,6 @@
   /* ------------------------------------------------------------------------
      LAYER 3: COMPONENT TOKENS
      ------------------------------------------------------------------------ */
-  --header-bg: rgba(45, 3, 58, 0.55);
-  --header-bg-scrolled: rgba(36, 2, 46, 0.88);
-  --header-border: rgba(253, 88, 0, 0.16);
-
   /* Buttons (btn.png) */
   --btn-height: 46px;
   --btn-primary-bg: var(--palette-orange-500);
@@ -143,13 +141,6 @@
   --case-frame-border: var(--border-signal-dim);
   --case-frame-bg: rgba(25, 2, 33, 0.56);
   --case-caption-fg: var(--text-caption);
-
-  /* Form controls */
-  --input-bg: var(--bg-surface-deep);
-  --input-border: var(--border-signal-dim);
-  --input-border-focus: var(--palette-orange-500);
-  --input-fg: var(--text-primary);
-  --input-placeholder: var(--text-muted);
 }
 
 /* ==========================================================================
@@ -166,6 +157,7 @@ html[data-theme="high-contrast"] {
   --palette-orange-400: #e5e0d4;
   --palette-orange-700: #c8c2b4;
   --palette-white: #f4f1ea;
+  --palette-cream-warm: #d6d1c6;
   --palette-neutral-50: #f4f1ea;
   --palette-neutral-200: #d6d1c6;
   --palette-neutral-alpha-82: rgba(244, 241, 234, 0.86);
@@ -182,6 +174,7 @@ html[data-theme="high-contrast"] {
 
   --text-primary: #f4f1ea;
   --text-caption: #d6d1c6;
+  --text-warm-accent: #d6d1c6;
   --text-secondary: rgba(244, 241, 234, 0.86);
   --text-muted: rgba(244, 241, 234, 0.68);
   --text-accent: #f4f1ea;

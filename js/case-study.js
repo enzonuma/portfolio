@@ -8,75 +8,13 @@
    ========================================================================== */
 
 import { initSmoothScroll, initScrollProgress, smoothScrollTo } from "./motion.js";
+import { drawHudFolderGeometry, createFolderSVGAnimator } from "./hud-folder.js";
 import { triggerFlash, prefersReduced } from "./windows.js";
 import { initAccessibilityDock } from "./a11y.js";
 import { initCaseLanguage, applyCaseLanguage } from "./case-i18n.js";
 
-let morphRaf = 0;
 let activeChapterIdx = 0;
 let lockSpyUntil = 0;
-
-/**
- * Exact continuous single-path SVG folder silhouette matching Home v4.6
- * (`projects-section-already-scrolled.png` & `new-card-mobile.png`).
- */
-function drawHudFolderGeometry(box, svg, hasBottomNotch) {
-  if (!box || !svg) return;
-  const w = Math.round(box.clientWidth);
-  const h = Math.round(box.clientHeight);
-  if (w < 60 || h < 44) return;
-
-  svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
-
-  const t = 1;
-  const tabW = 100;
-  const slope = 18;
-  const tabH = 24;
-  const r = 6;
-
-  let outline =
-    `M ${t} ${t + r}` +
-    ` Q ${t} ${t} ${t + r} ${t}` +
-    ` L ${tabW - 3} ${t}` +
-    ` Q ${tabW + 1} ${t} ${tabW + 3} ${t + 3}` +
-    ` L ${tabW + slope - 3} ${tabH - 3}` +
-    ` Q ${tabW + slope} ${tabH} ${tabW + slope + 4} ${tabH}` +
-    ` L ${w - t - r} ${tabH}` +
-    ` Q ${w - t} ${tabH} ${w - t} ${tabH + r}` +
-    ` L ${w - t} ${h - t - r}` +
-    ` Q ${w - t} ${h - t} ${w - t - r} ${h - t}`;
-
-  if (hasBottomNotch && h > tabH * 2 + 12) {
-    outline +=
-      ` L ${tabW + slope + 4} ${h - t}` +
-      ` Q ${tabW + slope} ${h - t} ${tabW + slope - 3} ${h - t - 3}` +
-      ` L ${tabW + 3} ${h - tabH + 3}` +
-      ` Q ${tabW + 1} ${h - tabH} ${tabW - 3} ${h - tabH}` +
-      ` L ${t + r} ${h - tabH}` +
-      ` Q ${t} ${h - tabH} ${t} ${h - tabH - r} Z`;
-  } else {
-    outline +=
-      ` L ${t + r} ${h - t}` +
-      ` Q ${t} ${h - t} ${t} ${h - t - r} Z`;
-  }
-
-  const strokePath = svg.querySelector(".hud-folder__stroke");
-  if (strokePath) strokePath.setAttribute("d", outline);
-
-  const leg = 24;
-  const tl = svg.querySelector('[data-accent="tl"]');
-  const tr = svg.querySelector('[data-accent="tr"]');
-  const bl = svg.querySelector('[data-accent="bl"]');
-  const br = svg.querySelector('[data-accent="br"]');
-
-  if (tl) tl.setAttribute("d", `M ${t} ${tabH + 4} L ${t} ${t + r} Q ${t} ${t} ${t + r} ${t} L ${leg + 4} ${t}`);
-  if (tr) tr.setAttribute("d", `M ${w - leg - 4} ${tabH} L ${w - t - r} ${tabH} Q ${w - t} ${tabH} ${w - t} ${tabH + r} L ${w - t} ${tabH + leg + 4}`);
-  if (bl) {
-    const by = hasBottomNotch ? h - tabH : h - t;
-    bl.setAttribute("d", `M ${t} ${by - leg} L ${t} ${by - r} Q ${t} ${by} ${t + r} ${by} L ${leg + 4} ${by}`);
-  }
-  if (br) br.setAttribute("d", `M ${w - leg - 4} ${h - t} L ${w - t - r} ${h - t} Q ${w - t} ${h - t} ${w - t} ${h - t - r} L ${w - t} ${h - t - leg}`);
-}
 
 function syncAllCaseSVGs() {
   const folders = Array.from(document.querySelectorAll(".case-folder"));
@@ -85,28 +23,16 @@ function syncAllCaseSVGs() {
     const svg = folder.querySelector(".hud-folder__svg");
     const isActive = folder.classList.contains("is-active");
     const hasBottomNotch = isActive || idx < folders.length - 1;
-    drawHudFolderGeometry(box, svg, hasBottomNotch);
+    drawHudFolderGeometry(box, svg, hasBottomNotch, { leg: 24 });
   });
 
   document.querySelectorAll(".case-mobile-dossier").forEach((box) => {
     const svg = box.querySelector(".case-mobile-dossier__svg");
-    drawHudFolderGeometry(box, svg, true);
+    drawHudFolderGeometry(box, svg, true, { leg: 24 });
   });
 }
 
-function animateCaseSVGsDuringTransition(durationMs = 860) {
-  if (morphRaf) cancelAnimationFrame(morphRaf);
-  const start = performance.now();
-  const tick = (now) => {
-    syncAllCaseSVGs();
-    if (now - start < durationMs) {
-      morphRaf = requestAnimationFrame(tick);
-    } else {
-      morphRaf = 0;
-    }
-  };
-  morphRaf = requestAnimationFrame(tick);
-}
+const animateCaseSVGsDuringTransition = createFolderSVGAnimator(syncAllCaseSVGs);
 
 function initCaseFolderObservers() {
   const boxes = [
@@ -406,14 +332,26 @@ function initLightbox() {
     if (lastTrigger) lastTrigger.focus();
   };
 
-  document.querySelectorAll(".screen-frame, .case-hero-media").forEach((frame) => {
+  const frames = Array.from(document.querySelectorAll(".screen-frame, .case-hero-media"));
+
+  const syncFrameAriaLabels = () => {
+    const isEn = document.documentElement.lang === "en";
+    const prefix = isEn ? "Zoom" : "Ampliar";
+    const fallback = isEn ? "Screen" : "Imagen";
+    frames.forEach((frame) => {
+      const pic = frame.querySelector("img");
+      if (!pic) return;
+      const fig = frame.closest("figure");
+      const capText = fig?.querySelector(".screen-caption__text")?.textContent?.trim() || pic.alt || fallback;
+      frame.setAttribute("aria-label", `${prefix}: ${capText}`);
+    });
+  };
+
+  frames.forEach((frame) => {
     const pic = frame.querySelector("img");
     if (!pic) return;
     frame.setAttribute("tabindex", "0");
     frame.setAttribute("role", "button");
-    const fig = frame.closest("figure");
-    const capText = fig?.querySelector(".screen-caption__text")?.textContent || pic.alt || "Imagen";
-    frame.setAttribute("aria-label", `Ampliar: ${capText}`);
 
     frame.addEventListener("click", () => openFromFrame(frame));
     frame.addEventListener("keydown", (e) => {
@@ -423,6 +361,9 @@ function initLightbox() {
       }
     });
   });
+
+  syncFrameAriaLabels();
+  window.addEventListener("portfolio:langchange", syncFrameAriaLabels);
 
   if (closeBtn) closeBtn.addEventListener("click", close);
   if (prevBtn) prevBtn.addEventListener("click", () => step(-1));
@@ -434,9 +375,26 @@ function initLightbox() {
 
   window.addEventListener("keydown", (e) => {
     if (lightbox.hidden) return;
-    if (e.key === "Escape") close();
-    else if (e.key === "ArrowLeft") step(-1);
-    else if (e.key === "ArrowRight") step(1);
+    if (e.key === "Escape") {
+      e.preventDefault();
+      close();
+    } else if (e.key === "ArrowLeft") {
+      step(-1);
+    } else if (e.key === "ArrowRight") {
+      step(1);
+    } else if (e.key === "Tab") {
+      const focusables = Array.from(lightbox.querySelectorAll("button:not([disabled])"));
+      if (!focusables.length) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
   });
 }
 

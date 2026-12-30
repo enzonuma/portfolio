@@ -88,45 +88,34 @@
   gap: var(--space-5);
 }
 
-.case-hero-meta-row {
+/* Locked / Coming Soon Case Page (los-rios.html — zero inline styles) */
+.case-main--locked {
+  min-height: 82svh;
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px 18px;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2rem;
 }
 
-.case-status-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 4px 11px;
-  border-radius: 3px;
-  border: 1px solid rgba(255, 216, 194, 0.28);
-  background: rgba(25, 2, 33, 0.56);
-  font-family: var(--font-family-mono);
-  font-size: 0.76rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: #ffd8c2;
+.case-hero--locked {
+  padding-bottom: 0;
 }
 
-.case-status-pill__dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  flex-shrink: 0;
+.case-crumb-flush {
+  margin-bottom: 0;
 }
 
-.case-status-pill--delivered .case-status-pill__dot {
-  background: #34d399;
-  box-shadow: 0 0 8px rgba(52, 211, 153, 0.85);
+.case-decision-box--locked {
+  max-width: 62ch;
+  padding: 1.75rem;
 }
 
-.case-status-pill--handoff .case-status-pill__dot {
-  background: var(--palette-orange-500);
-  box-shadow: 0 0 8px rgba(253, 88, 0, 0.9);
+.case-lock-icon {
+  font-size: 18px;
+}
+
+.case-locked-nav {
+  margin-top: 1rem;
 }
 
 .case-hero-title-row {
@@ -169,7 +158,7 @@
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #ffd8c2;
+  color: var(--text-warm-accent);
   opacity: 0.88;
 }
 
@@ -187,7 +176,7 @@
   display: inline-grid;
   place-items: center;
   background: rgba(20, 4, 28, 0.24);
-  color: #ffd8c2;
+  color: var(--text-warm-accent);
   border: 1px solid rgba(255, 216, 194, 0.36);
   border-radius: 5px;
   text-decoration: none;
@@ -333,7 +322,7 @@
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #ffd8c2;
+  color: var(--text-warm-accent);
 }
 
 .case-spec-val {
@@ -385,7 +374,7 @@
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #ffd8c2;
+  color: var(--text-warm-accent);
 }
 
 .case-hero-brief__heading {
@@ -449,6 +438,7 @@
 
 .case-hero-media img {
   width: 100%;
+  height: auto;
   max-height: 70svh;
   object-fit: contain;
   border-radius: var(--radius-sm);
@@ -532,7 +522,7 @@
 }
 
 .case-rail-status__tag {
-  color: #ffd8c2;
+  color: var(--text-warm-accent);
 }
 
 /* Exact Interlocking Continuous-SVG HUD Folder Stack (Twin of Home v4.6!) */
@@ -960,7 +950,7 @@
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #ffd8c2;
+  color: var(--text-warm-accent);
 }
 
 .case-signal__quote {
@@ -971,59 +961,6 @@
   letter-spacing: -0.015em;
   color: var(--palette-white);
   max-width: 38ch;
-}
-
-/* Giant Brutalist Stat Callout (e.g. 70% Desktop in Los Rios) */
-.case-stat-hero {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--space-4);
-  align-items: center;
-  padding: clamp(1.5rem, 3vw, 2.5rem);
-  border: 1.5px solid var(--palette-orange-500);
-  border-radius: 4px;
-  background-color: rgba(44, 3, 56, 0.65);
-  background-image: url("../assets/duo-noise.png");
-  background-size: 160px 160px;
-  box-shadow: var(--glow-orange-soft);
-}
-
-@media (min-width: 720px) {
-  .case-stat-hero {
-    grid-template-columns: auto 1fr;
-    gap: clamp(1.5rem, 3.5vw, 3.25rem);
-  }
-}
-
-.case-stat-hero__num {
-  font-family: var(--font-family-display);
-  font-weight: 700;
-  font-size: clamp(4rem, 7.5vw, 6.8rem);
-  line-height: 0.86;
-  letter-spacing: -0.04em;
-  color: var(--palette-orange-500);
-  text-shadow: 0 0 22px rgba(253, 88, 0, 0.45);
-}
-
-.case-stat-hero__body {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.case-stat-hero__label {
-  font-family: var(--font-family-display);
-  font-weight: 700;
-  font-size: clamp(1.25rem, 1.9vw, 1.7rem);
-  line-height: 1.15;
-  color: var(--palette-white);
-}
-
-.case-stat-hero__note {
-  font-size: 0.96rem;
-  line-height: 1.58;
-  color: var(--palette-neutral-200);
-  max-width: 48ch;
 }
 
 /* Voice-of-User / Real Questions Terminal Grid */
@@ -1059,7 +996,7 @@
   font-size: 0.76rem;
   font-weight: 700;
   letter-spacing: 0.1em;
-  color: #ffd8c2;
+  color: var(--text-warm-accent);
 }
 
 .voice-card__text {
@@ -1164,7 +1101,7 @@
     font-size: 0.66rem;
     font-weight: 700;
     letter-spacing: 0.08em;
-    color: #ffd8c2;
+    color: var(--text-warm-accent);
     opacity: 0.85;
   }
 
@@ -1199,7 +1136,7 @@
     font-weight: 700;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: #ffd8c2;
+    color: var(--text-warm-accent);
     margin-bottom: -8px;
   }
 
@@ -1352,11 +1289,6 @@
   .screen-grid--3 {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
-
-  .screen-grid--lead-pair {
-    grid-template-columns: 1.35fr 0.65fr;
-    align-items: start;
-  }
 }
 
 .screen-figure {
@@ -1405,20 +1337,8 @@
   font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.08em;
-  color: #ffd8c2;
+  color: var(--text-warm-accent);
   flex-shrink: 0;
-}
-
-.case-subblock {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-5);
-  padding-top: var(--space-4);
-}
-
-.case-subblock + .case-subblock {
-  padding-top: var(--space-8);
-  border-top: 1px dashed var(--border-hairline);
 }
 
 /* --------------------------------------------------------------------------
@@ -1452,7 +1372,7 @@
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #ffd8c2;
+  color: var(--text-warm-accent);
 }
 
 .case-proto-closing__lead {
@@ -1653,8 +1573,6 @@
    -------------------------------------------------------------------------- */
 html[data-theme="high-contrast"] .case-hero-brief,
 html[data-theme="high-contrast"] .case-proto-closing,
-html[data-theme="high-contrast"] .case-status-pill,
-html[data-theme="high-contrast"] .case-stat-hero,
 html[data-theme="high-contrast"] .voice-card,
 html[data-theme="high-contrast"] .case-decision-box,
 html[data-theme="high-contrast"] .case-hero-media__hint,
@@ -1710,24 +1628,6 @@ html[data-theme="high-contrast"] .case-folder__module-pill.is-active {
 html[data-theme="high-contrast"] .case-hero-media img,
 html[data-theme="high-contrast"] .lightbox img {
   filter: grayscale(100%) contrast(1.08);
-}
-
-html[data-theme="high-contrast"] .case-spec-key,
-html[data-theme="high-contrast"] .case-proto-label,
-html[data-theme="high-contrast"] .case-proto-closing__tag,
-html[data-theme="high-contrast"] .case-status-pill,
-html[data-theme="high-contrast"] .altafid-deck-bar,
-html[data-theme="high-contrast"] .case-hero-brief__tag,
-html[data-theme="high-contrast"] .case-rail-status__tag,
-html[data-theme="high-contrast"] .case-signal__tag,
-html[data-theme="high-contrast"] .voice-card__code,
-html[data-theme="high-contrast"] .screen-caption__idx {
-  color: #d6d1c6;
-}
-
-html[data-theme="high-contrast"] .case-status-pill__dot {
-  background: #f4f1ea;
-  box-shadow: none;
 }
 
 html[data-theme="high-contrast"] .altafid-mobile-roles {

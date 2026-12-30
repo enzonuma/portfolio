@@ -6,52 +6,86 @@
   <meta name="theme-color" content="#6B0686" />
   <title>Enzo Núñez — Product Designer &amp; UX Strategist</title>
   <meta name="description" content="Portafolio de Enzo Núñez — Product Designer, UX Strategist &amp; Digital &amp; Tech Enjoyer." />
+  <link rel="canonical" href="https://enzonuma.github.io/portfolio/" />
+  <link rel="icon" type="image/svg+xml" href="assets/logo-marca.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_CL" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="og:site_name" content="Enzo Núñez — Portfolio" />
+  <meta property="og:title" content="Enzo Núñez — Product Designer & UX Strategist" />
+  <meta property="og:description" content="Portafolio de Enzo Núñez — Product Designer, UX Strategist & Digital & Tech Enjoyer." />
+  <meta property="og:url" content="https://enzonuma.github.io/portfolio/" />
+  <meta property="og:image" content="https://enzonuma.github.io/portfolio/assets/c28e1.png" />
+  <meta property="og:image:alt" content="Portafolio de Enzo Núñez — Product Designer & UX Strategist" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Enzo Núñez — Product Designer & UX Strategist" />
+  <meta name="twitter:description" content="Portafolio de Enzo Núñez — Product Designer, UX Strategist & Digital & Tech Enjoyer." />
+  <meta name="twitter:image" content="https://enzonuma.github.io/portfolio/assets/c28e1.png" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","url":"https://enzonuma.github.io/portfolio/","name":"Enzo Núñez — Product Designer & UX Strategist","inLanguage":["es","en"],"mainEntity":{"@type":"Person","name":"Enzo Núñez","jobTitle":"Product Designer & UX Strategist","url":"https://enzonuma.github.io/portfolio/","worksFor":{"@type":"Organization","name":"Banco Falabella"},"knowsAbout":["Product Design","UX Strategy","Design Systems","Fintech UX","Ecommerce UX","Frontend HTML/CSS/JS"],"sameAs":["https://www.linkedin.com/in/enzo-nu%C3%B1ez-mateluna-5896a3136/"]}}</script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inconsolata:wght@400;500;700&display=swap" rel="stylesheet" />
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..24,300..500,0,0" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
 
   <link rel="stylesheet" href="css/tokens.css" />
   <link rel="stylesheet" href="css/base.css" />
   <link rel="stylesheet" href="css/home.css" />
 
-  <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/Flip.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js" integrity="sha384-eD5ubmuCcvTdCADWuSchJYE7wcj2nzNr0itbrh6w/KJyBiltSZ8w3VFRBSWu5YQ8" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" integrity="sha384-pEQB1h4Zmn9xhS6jotzltHSIQq6N0Oh3BXkCNOH5LKI81R2NRbb9efarAJYw9gTY" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" integrity="sha384-TgZ1GoXcDnrw/czNfaiSZSFV1zgIRv8aQOevBA8ppS4SkNONmzYfjARpXsDfdnUE" crossorigin="anonymous"></script>
 </head>
 <body id="top" class="home-page">
   <a href="#proyectos" class="skip-link" data-i18n="skipLink">Saltar al contenido principal</a>
   <div class="scroll-rail" id="scrollRail" aria-hidden="true"></div>
 
-  <!-- PRELOADER -->
-  <div class="preloader" id="preloader" role="dialog" aria-modal="true" aria-label="Pantalla de carga inicial">
-    <div class="preloader-top">
-      <span>SYSTEM BOOT // ENZO NÚÑEZ</span>
-      <div class="preloader-controls">
-        <button type="button" class="preloader-btn" id="preloaderPause" aria-pressed="false" data-i18n="preloaderPause">Pausar</button>
-        <button type="button" class="preloader-btn" id="preloaderSkip" data-i18n="preloaderSkip">Saltar intro</button>
-      </div>
-    </div>
+  <!-- P2xP3 HYBRID PRELOADER: ASCII-Glitch Logo Ignition + Ambient ASCII BG + BIOS Log + Sutéra 0-100% Bar + Blast-Door Split -->
+  <div class="preloader" id="preloader" role="dialog" aria-modal="true" data-i18n-aria="preloaderAria" aria-label="Pantalla de carga inicial">
+    <div class="preloader__door preloader__door--top" aria-hidden="true"></div>
+    <div class="preloader__door preloader__door--bot" aria-hidden="true"></div>
+    <canvas class="preloader__fx" id="preloaderFxCanvas" aria-hidden="true"></canvas>
 
-    <div class="preloader-center">
-      <div class="preloader-logo-wrap">
-        <svg viewBox="0 0 33.2308 36" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Isotipo Enzo Núñez">
-          <path d="M24.9016 6.90377C24.8279 6.90377 24.7604 6.94662 24.7236 7.01394C24.4106 7.60762 24.0239 8.13397 23.5758 8.593C23.4837 8.6848 23.496 8.83781 23.6065 8.90513L26.743 10.9249C26.8289 10.9799 26.9455 10.9677 27.013 10.8881C27.9215 9.82319 28.6212 8.57463 29.0938 7.17307C29.1368 7.03842 29.0386 6.90377 28.8974 6.90377H24.9016Z" fill="#FD5800"/>
-          <path d="M32.8257 0H0.405104C0.181371 0 0 0.180852 0 0.403944V3.67834C0 3.90143 0.181371 4.08228 0.405104 4.08228H32.8257C33.0494 4.08228 33.2308 3.90143 33.2308 3.67834V0.403944C33.2308 0.180852 33.0494 0 32.8257 0Z" fill="#FD5800"/>
-          <path d="M32.8257 26.2686H11.8523C11.6559 25.5954 11.4963 24.8915 11.3613 24.1571C11.2508 23.5573 11.1649 22.9453 11.0974 22.3087C11.0851 22.2047 11.079 22.1068 11.0667 22.0027H28.6703C28.8974 22.0027 29.0754 21.8191 29.0754 21.5988V16.7208C29.0754 16.5801 29.0079 16.4515 28.8912 16.3781L14.3014 6.9711C14.2339 6.92826 14.1602 6.90377 14.0804 6.90377H8.04683C7.64173 6.90377 7.48214 7.43013 7.82586 7.65046L23.1707 17.5471C23.3426 17.6573 23.2628 17.9204 23.0602 17.9204H10.993C11.079 16.5984 11.2692 15.307 11.57 14.0585C11.613 13.8932 11.5393 13.7157 11.3981 13.6239L8.50717 11.7572C8.28007 11.6103 7.96704 11.7205 7.89338 11.9837C7.34097 13.8871 7.00952 15.8701 6.89904 17.9143H4.55435C4.32724 17.9143 4.14924 18.0979 4.14924 18.3183V21.5865C4.14924 21.813 4.33338 21.9905 4.55435 21.9905H6.96042C6.97883 22.2353 7.00338 22.4801 7.02793 22.7249C7.07704 23.2084 7.13842 23.6797 7.21207 24.1448C7.32255 24.8732 7.46373 25.5709 7.62331 26.2564H0.405104C0.178 26.2564 0 26.44 0 26.6603V29.9286C0 30.1551 0.184138 30.3325 0.405104 30.3325H8.98593C9.90049 32.3829 11.1342 34.2373 12.6626 35.8592C12.7976 36 13.0186 36.0306 13.1843 35.9204L15.9893 34.1088C16.2103 33.968 16.2348 33.662 16.0507 33.4784C15.0932 32.5298 14.2768 31.4832 13.5894 30.3325H32.8195C33.0466 30.3325 33.2246 30.1489 33.2246 29.9286V26.6603C33.2246 26.4339 33.0405 26.2564 32.8195 26.2564L32.8257 26.2686Z" fill="#FD5800"/>
-        </svg>
+    <div class="preloader__ui" id="preloaderUi">
+      <div class="preloader-top tabular">
+        <span>SYS_BOOT // ENZO NÚÑEZ</span>
+        <button type="button" class="preloader-btn" id="preloaderSkip" data-i18n="preloaderSkip">Saltar [ESC]</button>
       </div>
-    </div>
 
-    <div class="preloader-marquee" aria-hidden="true">
-      <div class="marquee-track">
-        <span class="marquee-item">enzo núñez <span class="marquee-sep">/</span> product designer <span class="marquee-sep">/</span></span>
-        <span class="marquee-item">enzo núñez <span class="marquee-sep">/</span> product designer <span class="marquee-sep">/</span></span>
-        <span class="marquee-item">enzo núñez <span class="marquee-sep">/</span> product designer <span class="marquee-sep">/</span></span>
-        <span class="marquee-item">enzo núñez <span class="marquee-sep">/</span> product designer <span class="marquee-sep">/</span></span>
+      <div class="preloader-core">
+        <div class="preloader-logo-wrap" id="preloaderLogoStage">
+          <span class="preloader-crt-beam" id="preloaderCrtBeam" aria-hidden="true"></span>
+          <svg class="preloader-logo-svg" id="preloaderLogoSvg" viewBox="0 0 33.2308 36" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Isotipo Enzo Núñez">
+            <path d="M24.9016 6.90377C24.8279 6.90377 24.7604 6.94662 24.7236 7.01394C24.4106 7.60762 24.0239 8.13397 23.5758 8.593C23.4837 8.6848 23.496 8.83781 23.6065 8.90513L26.743 10.9249C26.8289 10.9799 26.9455 10.9677 27.013 10.8881C27.9215 9.82319 28.6212 8.57463 29.0938 7.17307C29.1368 7.03842 29.0386 6.90377 28.8974 6.90377H24.9016Z" fill="#FD5800"/>
+            <path d="M32.8257 0H0.405104C0.181371 0 0 0.180852 0 0.403944V3.67834C0 3.90143 0.181371 4.08228 0.405104 4.08228H32.8257C33.0494 4.08228 33.2308 3.90143 33.2308 3.67834V0.403944C33.2308 0.180852 33.0494 0 32.8257 0Z" fill="#FD5800"/>
+            <path d="M32.8257 26.2686H11.8523C11.6559 25.5954 11.4963 24.8915 11.3613 24.1571C11.2508 23.5573 11.1649 22.9453 11.0974 22.3087C11.0851 22.2047 11.079 22.1068 11.0667 22.0027H28.6703C28.8974 22.0027 29.0754 21.8191 29.0754 21.5988V16.7208C29.0754 16.5801 29.0079 16.4515 28.8912 16.3781L14.3014 6.9711C14.2339 6.92826 14.1602 6.90377 14.0804 6.90377H8.04683C7.64173 6.90377 7.48214 7.43013 7.82586 7.65046L23.1707 17.5471C23.3426 17.6573 23.2628 17.9204 23.0602 17.9204H10.993C11.079 16.5984 11.2692 15.307 11.57 14.0585C11.613 13.8932 11.5393 13.7157 11.3981 13.6239L8.50717 11.7572C8.28007 11.6103 7.96704 11.7205 7.89338 11.9837C7.34097 13.8871 7.00952 15.8701 6.89904 17.9143H4.55435C4.32724 17.9143 4.14924 18.0979 4.14924 18.3183V21.5865C4.14924 21.813 4.33338 21.9905 4.55435 21.9905H6.96042C6.97883 22.2353 7.00338 22.4801 7.02793 22.7249C7.07704 23.2084 7.13842 23.6797 7.21207 24.1448C7.32255 24.8732 7.46373 25.5709 7.62331 26.2564H0.405104C0.178 26.2564 0 26.44 0 26.6603V29.9286C0 30.1551 0.184138 30.3325 0.405104 30.3325H8.98593C9.90049 32.3829 11.1342 34.2373 12.6626 35.8592C12.7976 36 13.0186 36.0306 13.1843 35.9204L15.9893 34.1088C16.2103 33.968 16.2348 33.662 16.0507 33.4784C15.0932 32.5298 14.2768 31.4832 13.5894 30.3325H32.8195C33.0466 30.3325 33.2246 30.1489 33.2246 29.9286V26.6603C33.2246 26.4339 33.0405 26.2564 32.8195 26.2564L32.8257 26.2686Z" fill="#FD5800"/>
+          </svg>
+        </div>
+
+        <div class="preloader-bios tabular" id="preloaderBios" aria-live="polite">
+          <div class="preloader-bios__row" data-bios-row="0">
+            <span class="preloader-bios__label"><span class="preloader-bios__mod">01 //</span>PRODUCT DESIGNER</span>
+            <span class="preloader-bios__dots" aria-hidden="true"></span>
+            <span class="preloader-bios__status"></span>
+          </div>
+          <div class="preloader-bios__row" data-bios-row="1">
+            <span class="preloader-bios__label"><span class="preloader-bios__mod">02 //</span>UX STRATEGIST</span>
+            <span class="preloader-bios__dots" aria-hidden="true"></span>
+            <span class="preloader-bios__status"></span>
+          </div>
+          <div class="preloader-bios__row" data-bios-row="2">
+            <span class="preloader-bios__label"><span class="preloader-bios__mod">03 //</span>DIGITAL &amp; TECH ENJOYER</span>
+            <span class="preloader-bios__dots" aria-hidden="true"></span>
+            <span class="preloader-bios__status"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="preloader-bar" id="preloaderBar">
+        <div class="preloader-bar__label tabular" id="preloaderBarLabel">LOADING 00%</div>
+        <div class="preloader-bar__track" aria-hidden="true">
+          <div class="preloader-bar__fill" id="preloaderBarFill"></div>
+        </div>
       </div>
     </div>
   </div>
@@ -59,14 +93,14 @@
   <!-- NEW HUD HEADER (new-hero-portfolio.png & projects-section-already-scrolled.png) -->
   <header class="hud-header" id="siteHeader">
     <div class="shell hud-header-inner">
-      <a href="#top" class="brand-cluster" aria-label="Enzo Núñez — Ir al inicio">
+      <a href="#top" class="brand-cluster" data-i18n-aria="brandHomeAria" aria-label="Enzo Núñez — Ir al inicio">
         <span class="brand-mark">
           <svg class="brand-mark-frame" viewBox="0 0 46 46" fill="none" aria-hidden="true">
             <path d="M 3 1 L 34 1 L 45 12 L 45 43 Q 45 45 43 45 L 3 45 Q 1 45 1 43 L 1 3 Q 1 1 3 1 Z" stroke="#FD5800" stroke-width="1.5" fill="rgba(45,3,58,0.65)" />
             <path d="M 1 11 L 1 3 Q 1 1 3 1 L 11 1" stroke="#FD5800" stroke-width="3" />
             <path d="M 35 45 L 43 45 Q 45 45 45 43 L 45 35" stroke="#FD5800" stroke-width="3" />
           </svg>
-          <img src="assets/logo-marca.svg" alt="Logo Enzo Núñez" width="24" height="26" />
+          <img src="assets/logo-marca.svg" alt="Logo Enzo Núñez" width="24" height="26" decoding="async" />
         </span>
         <span class="brand-wordmark" aria-hidden="true">
           <span>enzo</span>
@@ -75,7 +109,7 @@
       </a>
 
       <div class="hud-nav-cluster">
-        <nav class="hud-nav" aria-label="Navegación principal">
+        <nav class="hud-nav" data-i18n-aria="mainNavAria" aria-label="Navegación principal">
           <a href="#proyectos" class="hud-link" data-nav="proyectos" data-i18n="navProjects">proyectos</a>
           <a href="#persona" class="hud-link" data-nav="persona" data-i18n="navPersona">persona</a>
           <a href="#experiencia" class="hud-link" data-nav="experiencia" data-i18n="navExperience">experiencia</a>
@@ -111,7 +145,7 @@
 
   <!-- Hybrid M2xM3 Full-Screen Game-UI Mobile Menu (Dual Blast-Doors + Tactical Grid + Thumb-Zone Telemetry Spine) -->
   <canvas class="mobile-menu-pixels" id="mobileMenuPixels" aria-hidden="true"></canvas>
-  <div class="mobile-hud-menu" id="mobileDrawer" role="dialog" aria-modal="true" aria-label="Navegación móvil" aria-hidden="true" hidden>
+  <div class="mobile-hud-menu" id="mobileDrawer" role="dialog" aria-modal="true" data-i18n-aria="mobileNavAria" aria-label="Navegación móvil" aria-hidden="true" hidden>
     <div class="mobile-hud-menu__door mobile-hud-menu__door--top" aria-hidden="true"></div>
     <div class="mobile-hud-menu__door mobile-hud-menu__door--bot" aria-hidden="true"></div>
 
@@ -436,13 +470,13 @@
               </div>
             </div>
             <div class="preview-card" data-preview-idx="1" data-slot="next" tabindex="0" role="button" aria-label="Ver proyecto Altafid">
-              <img src="assets/c28e1.png" alt="Captura del proyecto Altafid Fintech" style="view-transition-name: altafid-hero;" />
+              <img src="assets/c28e1.png" alt="Captura del proyecto Altafid Fintech" style="view-transition-name: altafid-hero;" width="2880" height="2008" decoding="async" />
             </div>
             <div class="preview-card" data-preview-idx="2" data-slot="far-down" tabindex="0" role="button" aria-label="Ver proyecto Bazhars">
-              <img src="assets/30a7a.png" alt="Captura del proyecto Bazhars Ecommerce" style="view-transition-name: bazhars-hero;" />
+              <img src="assets/30a7a.png" alt="Captura del proyecto Bazhars Ecommerce" style="view-transition-name: bazhars-hero;" width="1441" height="1442" decoding="async" />
             </div>
             <div class="preview-card" data-preview-idx="3" data-slot="far-down" tabindex="0" role="button" aria-label="Ver proyecto The House of Marley">
-              <img src="assets/35b8c.png" alt="Captura del proyecto The House of Marley" style="view-transition-name: thom-hero;" />
+              <img src="assets/35b8c.png" alt="Captura del proyecto The House of Marley" style="view-transition-name: thom-hero;" width="1441" height="1310" decoding="async" />
             </div>
           </div>
         </div>
@@ -496,7 +530,7 @@
 
           <article class="mobile-hud-card">
             <a href="proyectos/altafid.html" class="mobile-hud-card__media">
-              <img src="assets/c28e1.png" alt="Captura del proyecto Altafid Fintech" loading="lazy" />
+              <img src="assets/c28e1.png" alt="Captura del proyecto Altafid Fintech" loading="lazy" width="2880" height="2008" decoding="async" />
             </a>
             <div class="mobile-hud-card__folder">
               <div class="mobile-hud-card__bg" aria-hidden="true"></div>
@@ -524,7 +558,7 @@
 
           <article class="mobile-hud-card">
             <a href="proyectos/bazhars.html" class="mobile-hud-card__media">
-              <img src="assets/30a7a.png" alt="Captura del proyecto Bazhars Ecommerce" loading="lazy" />
+              <img src="assets/30a7a.png" alt="Captura del proyecto Bazhars Ecommerce" loading="lazy" width="1441" height="1442" decoding="async" />
             </a>
             <div class="mobile-hud-card__folder">
               <div class="mobile-hud-card__bg" aria-hidden="true"></div>
@@ -552,7 +586,7 @@
 
           <article class="mobile-hud-card">
             <a href="proyectos/thom.html" class="mobile-hud-card__media">
-              <img src="assets/35b8c.png" alt="Captura del proyecto The House of Marley" loading="lazy" />
+              <img src="assets/35b8c.png" alt="Captura del proyecto The House of Marley" loading="lazy" width="1441" height="1310" decoding="async" />
             </a>
             <div class="mobile-hud-card__folder">
               <div class="mobile-hud-card__bg" aria-hidden="true"></div>
@@ -720,12 +754,12 @@
                 <span class="loadout-count tabular" data-scramble>LOADOUT // 06</span>
               </div>
               <div class="loadout-slots">
-                <div class="loadout-chip"><div class="tool-icon-box"><img src="assets/be0cc.svg" alt="" class="tool-svg" /><img src="assets/figma-glyph.svg" alt="Figma" class="tool-svg-overlay" /></div><span class="loadout-chip-label">Figma</span></div>
-                <div class="loadout-chip"><div class="tool-icon-box"><img src="assets/277b3.svg" alt="" class="tool-svg" /><img src="assets/bdea4.svg" alt="Maze" class="tool-svg-overlay" /></div><span class="loadout-chip-label">Maze</span></div>
-                <div class="loadout-chip"><div class="tool-icon-box"><img src="assets/6f332.svg" alt="" class="tool-svg" /><img src="assets/8f3d7.svg" alt="Adobe Xd" class="tool-svg-overlay" /></div><span class="loadout-chip-label">Adobe Xd</span></div>
-                <div class="loadout-chip"><div class="tool-icon-box"><img src="assets/ee736.svg" alt="" class="tool-svg" /><img src="assets/fe674.svg" alt="Photoshop" class="tool-svg-overlay" /></div><span class="loadout-chip-label">Photoshop</span></div>
-                <div class="loadout-chip"><div class="tool-icon-box"><img src="assets/fc747.svg" alt="" class="tool-svg" /><img src="assets/13744.svg" alt="Illustrator" class="tool-svg-overlay" /></div><span class="loadout-chip-label">Illustrator</span></div>
-                <div class="loadout-chip"><div class="tool-icon-box"><img src="assets/8c582.svg" alt="" class="tool-svg" /><img src="assets/f37f3.svg" alt="After Effects" class="tool-svg-overlay" /></div><span class="loadout-chip-label">After Effects</span></div>
+                <div class="loadout-chip"><div class="tool-icon-box"><img src="assets/be0cc.svg" alt="" class="tool-svg" width="65" height="63" decoding="async" /><img src="assets/figma-glyph.svg" alt="Figma" class="tool-svg-overlay" width="38" height="57" decoding="async" /></div><span class="loadout-chip-label">Figma</span></div>
+                <div class="loadout-chip"><div class="tool-icon-box"><img src="assets/277b3.svg" alt="" class="tool-svg" width="65" height="63" decoding="async" /><img src="assets/bdea4.svg" alt="Maze" class="tool-svg-overlay" width="41" height="21" decoding="async" /></div><span class="loadout-chip-label">Maze</span></div>
+                <div class="loadout-chip"><div class="tool-icon-box"><img src="assets/6f332.svg" alt="" class="tool-svg" width="65" height="63" decoding="async" /><img src="assets/8f3d7.svg" alt="Adobe Xd" class="tool-svg-overlay" width="46" height="31" decoding="async" /></div><span class="loadout-chip-label">Adobe Xd</span></div>
+                <div class="loadout-chip"><div class="tool-icon-box"><img src="assets/ee736.svg" alt="" class="tool-svg" width="65" height="63" decoding="async" /><img src="assets/fe674.svg" alt="Photoshop" class="tool-svg-overlay" width="39" height="29" decoding="async" /></div><span class="loadout-chip-label">Photoshop</span></div>
+                <div class="loadout-chip"><div class="tool-icon-box"><img src="assets/fc747.svg" alt="" class="tool-svg" width="65" height="63" decoding="async" /><img src="assets/13744.svg" alt="Illustrator" class="tool-svg-overlay" width="36" height="31" decoding="async" /></div><span class="loadout-chip-label">Illustrator</span></div>
+                <div class="loadout-chip"><div class="tool-icon-box"><img src="assets/8c582.svg" alt="" class="tool-svg" width="65" height="63" decoding="async" /><img src="assets/f37f3.svg" alt="After Effects" class="tool-svg-overlay" width="48" height="29" decoding="async" /></div><span class="loadout-chip-label">After Effects</span></div>
               </div>
             </div>
           </div>
@@ -738,10 +772,10 @@
                 <span class="loadout-count tabular" data-scramble>LOADOUT // 04</span>
               </div>
               <div class="loadout-slots">
-                <div class="loadout-chip"><div class="tool-icon-box purple-bg"><img src="assets/2d773.svg" alt="HTML5" class="tool-svg-inner" /></div><span class="loadout-chip-label">HTML</span></div>
-                <div class="loadout-chip"><div class="tool-icon-box purple-bg"><img src="assets/6f974.svg" alt="CSS3" class="tool-svg-inner" /></div><span class="loadout-chip-label">CSS</span></div>
-                <div class="loadout-chip"><div class="tool-icon-box purple-bg"><img src="assets/f6ed4.svg" alt="Javascript" class="tool-svg-inner" /></div><span class="loadout-chip-label">Javascript</span></div>
-                <div class="loadout-chip"><div class="tool-icon-box purple-bg"><img src="assets/a75e9.svg" alt="Bootstrap" class="tool-svg-inner" /></div><span class="loadout-chip-label">Bootstrap</span></div>
+                <div class="loadout-chip"><div class="tool-icon-box purple-bg"><img src="assets/2d773.svg" alt="HTML5" class="tool-svg-inner" width="40" height="45" decoding="async" /></div><span class="loadout-chip-label">HTML</span></div>
+                <div class="loadout-chip"><div class="tool-icon-box purple-bg"><img src="assets/6f974.svg" alt="CSS3" class="tool-svg-inner" width="40" height="45" decoding="async" /></div><span class="loadout-chip-label">CSS</span></div>
+                <div class="loadout-chip"><div class="tool-icon-box purple-bg"><img src="assets/f6ed4.svg" alt="Javascript" class="tool-svg-inner" width="45" height="45" decoding="async" /></div><span class="loadout-chip-label">Javascript</span></div>
+                <div class="loadout-chip"><div class="tool-icon-box purple-bg"><img src="assets/a75e9.svg" alt="Bootstrap" class="tool-svg-inner" width="45" height="44" decoding="async" /></div><span class="loadout-chip-label">Bootstrap</span></div>
               </div>
             </div>
           </div>
@@ -754,10 +788,10 @@
                 <span class="loadout-count tabular" data-scramble>LOADOUT // 04</span>
               </div>
               <div class="loadout-slots">
-                <div class="loadout-chip"><div class="tool-icon-box purple-bg"><img src="assets/e75dc.svg" alt="Wordpress" class="tool-svg-inner" /></div><span class="loadout-chip-label">Wordpress</span></div>
-                <div class="loadout-chip"><div class="tool-icon-box purple-bg"><img src="assets/9ac69.svg" alt="Magento" class="tool-svg-inner" /></div><span class="loadout-chip-label">Magento</span></div>
-                <div class="loadout-chip"><div class="tool-icon-box purple-bg"><img src="assets/elementor.svg" alt="Elementor" class="tool-svg-inner" /></div><span class="loadout-chip-label">Elementor</span></div>
-                <div class="loadout-chip"><div class="tool-icon-box purple-bg"><img src="assets/e0724.svg" alt="Framer" class="tool-svg-inner" /></div><span class="loadout-chip-label">Framer</span></div>
+                <div class="loadout-chip"><div class="tool-icon-box purple-bg"><img src="assets/e75dc.svg" alt="Wordpress" class="tool-svg-inner" width="45" height="44" decoding="async" /></div><span class="loadout-chip-label">Wordpress</span></div>
+                <div class="loadout-chip"><div class="tool-icon-box purple-bg"><img src="assets/9ac69.svg" alt="Magento" class="tool-svg-inner" width="46" height="46" decoding="async" /></div><span class="loadout-chip-label">Magento</span></div>
+                <div class="loadout-chip"><div class="tool-icon-box purple-bg"><img src="assets/elementor.svg" alt="Elementor" class="tool-svg-inner" width="4" height="19" decoding="async" /></div><span class="loadout-chip-label">Elementor</span></div>
+                <div class="loadout-chip"><div class="tool-icon-box purple-bg"><img src="assets/e0724.svg" alt="Framer" class="tool-svg-inner" width="24" height="35" decoding="async" /></div><span class="loadout-chip-label">Framer</span></div>
               </div>
             </div>
           </div>
@@ -875,17 +909,17 @@
 
             <div class="footer-social">
               <a href="https://calendar.app.google/aRTGWkPwQe4bPgnn8" target="_blank" rel="noopener noreferrer" class="btn-hud btn-hud--dark-primary" id="footerCoffeeCta">
-                <span data-i18n="navCta">café pa’ conversar</span>
-                <span class="btn-hud__icon" aria-hidden="true">
+                <span class="btn-hud__icon btn-hud__icon--symbol" aria-hidden="true">
                   <span class="material-symbols-outlined">calendar_month</span>
                 </span>
+                <span data-i18n="footerBookCta">Agendemos ese café</span>
               </a>
 
-              <a href="https://www.linkedin.com/in/enzo-nu%C3%B1ez-mateluna-5896a3136/" target="_blank" rel="noopener noreferrer" class="btn-hud btn-hud--dark-secondary">
-                <span>LinkedIn</span>
-                <span class="btn-hud__icon" aria-hidden="true">
-                  <span class="material-symbols-outlined">north_east</span>
+              <a href="https://www.linkedin.com/in/enzo-nu%C3%B1ez-mateluna-5896a3136/" target="_blank" rel="noopener noreferrer" class="btn-hud btn-hud--dark-secondary" data-i18n-aria="footerConnectAria" aria-label="Conectemos en LinkedIn">
+                <span class="btn-hud__icon btn-hud__icon--symbol" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
                 </span>
+                <span data-i18n="footerConnectCta">Conectemos</span>
               </a>
             </div>
           </div>
@@ -902,41 +936,41 @@
   </main>
 
   <!-- RIGHT-SIDE FUTURISTIC TELEMETRY NODE TRACK (Option A — Projects downward on Desktop) -->
-  <nav class="hud-telemetry-track" id="hudTelemetryTrack" aria-label="Progreso de secciones">
-    <a href="#proyectos" class="hud-telemetry__node is-active" data-track-node="proyectos" aria-label="Ir a Proyectos">
+  <nav class="hud-telemetry-track" id="hudTelemetryTrack" data-i18n-aria="telemetryAria" aria-label="Progreso de secciones">
+    <a href="#proyectos" class="hud-telemetry__node is-active" data-track-node="proyectos" data-i18n-aria="trackJumpProj" aria-label="Ir a Proyectos">
       <span class="hud-telemetry__label tabular" data-i18n="trackProj">01 PROY</span>
       <span class="hud-telemetry__ring" aria-hidden="true"><span class="hud-telemetry__dot"></span></span>
     </a>
-    <div class="hud-telemetry__subpips" aria-label="Proyectos destacados 1 a 4">
+    <div class="hud-telemetry__subpips" data-i18n-aria="subpipsAria" aria-label="Proyectos destacados 1 a 4">
       <button type="button" class="hud-telemetry__pip is-active" data-proj-pip="0" aria-label="Proyecto 1: Los Rios Arquitectos"></button>
       <button type="button" class="hud-telemetry__pip" data-proj-pip="1" aria-label="Proyecto 2: Altafid"></button>
       <button type="button" class="hud-telemetry__pip" data-proj-pip="2" aria-label="Proyecto 3: Bazhars"></button>
       <button type="button" class="hud-telemetry__pip" data-proj-pip="3" aria-label="Proyecto 4: The House of Marley"></button>
     </div>
     <span class="hud-telemetry__filament" aria-hidden="true"></span>
-    <a href="#persona" class="hud-telemetry__node" data-track-node="persona" aria-label="Ir a Persona">
+    <a href="#persona" class="hud-telemetry__node" data-track-node="persona" data-i18n-aria="trackJumpPers" aria-label="Ir a Persona">
       <span class="hud-telemetry__label tabular" data-i18n="trackPers">02 PERS</span>
       <span class="hud-telemetry__ring" aria-hidden="true"><span class="hud-telemetry__dot"></span></span>
     </a>
     <span class="hud-telemetry__filament" aria-hidden="true"></span>
-    <a href="#experiencia" class="hud-telemetry__node" data-track-node="experiencia" aria-label="Ir a Experiencia">
+    <a href="#experiencia" class="hud-telemetry__node" data-track-node="experiencia" data-i18n-aria="trackJumpExp" aria-label="Ir a Experiencia">
       <span class="hud-telemetry__label tabular" data-i18n="trackExp">03 EXP</span>
       <span class="hud-telemetry__ring" aria-hidden="true"><span class="hud-telemetry__dot"></span></span>
     </a>
     <span class="hud-telemetry__filament" aria-hidden="true"></span>
-    <a href="#herramientas" class="hud-telemetry__node" data-track-node="herramientas" aria-label="Ir a Herramientas">
+    <a href="#herramientas" class="hud-telemetry__node" data-track-node="herramientas" data-i18n-aria="trackJumpStack" aria-label="Ir a Herramientas">
       <span class="hud-telemetry__label tabular" data-i18n="trackStack">04 STCK</span>
       <span class="hud-telemetry__ring" aria-hidden="true"><span class="hud-telemetry__dot"></span></span>
     </a>
     <span class="hud-telemetry__filament" aria-hidden="true"></span>
-    <a href="#bonus" class="hud-telemetry__node" data-track-node="bonus" aria-label="Ir a Bonus">
+    <a href="#bonus" class="hud-telemetry__node" data-track-node="bonus" data-i18n-aria="trackJumpBonus" aria-label="Ir a Bonus">
       <span class="hud-telemetry__label tabular" data-i18n="trackBonus">05 BNS</span>
       <span class="hud-telemetry__ring" aria-hidden="true"><span class="hud-telemetry__dot"></span></span>
     </a>
   </nav>
 
   <!-- FLOATING HUD SYSTEM DOCK (ES/EN Language + Soft 95% B&W High-Contrast Accessibility) -->
-  <aside class="hud-sys-dock" id="sysDock" aria-label="Controles de idioma y accesibilidad">
+  <aside class="hud-sys-dock" id="sysDock" data-i18n-aria="sysDockAria" aria-label="Controles de idioma y accesibilidad">
     <div class="hud-sys-panel" id="sysDockPanel" data-collapsed="true">
       <span class="hud-sys-tag" aria-hidden="true">SYS //</span>
       <div class="hud-sys-group" role="group" aria-label="Idioma / Language">
@@ -950,7 +984,7 @@
       </button>
     </div>
 
-    <button type="button" class="hud-sys-fab" id="sysDockFab" aria-expanded="false" aria-controls="sysDockPanel" aria-label="Abrir opciones de idioma y alto contraste">
+    <button type="button" class="hud-sys-fab" id="sysDockFab" aria-expanded="false" aria-controls="sysDockPanel" data-i18n-aria="sysFabAria" aria-label="Abrir opciones de idioma y alto contraste">
       <span class="material-symbols-outlined" aria-hidden="true">tune</span>
     </button>
   </aside>
