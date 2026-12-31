@@ -90,7 +90,7 @@
 
 /* Locked / Coming Soon Case Page (los-rios.html — zero inline styles) */
 .case-main--locked {
-  min-height: 82svh;
+  min-height: 64svh;
   display: flex;
   flex-direction: column;
   justify-content: center;

@@ -50,6 +50,7 @@ const COMMON = {
     crumbFooterPre: "café pa’",
     crumbFooterMain: "CONVERSAR",
     footerUp: "arriba",
+    footerUpAria: "Volver arriba",
     footerMonument: "Conversemos!",
     footerLead:
       "Si te gustó mi trabajo y/o perfil, cuéntame qué desafío tiene tu producto o equipo y veamos cómo resolverlo juntos.",
@@ -111,6 +112,7 @@ const COMMON = {
     crumbFooterPre: "coffee &",
     crumbFooterMain: "LET'S CHAT",
     footerUp: "top",
+    footerUpAria: "Back to top",
     footerMonument: "Let's talk!",
     footerLead:
       "If you liked my work or profile, tell me about the challenge your product or team is facing and let's solve it together.",

@@ -1282,6 +1282,11 @@ html[data-theme="high-contrast"] body.is-mobile-menu-open {
     padding-bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px));
   }
 
+  /* Reserve right clearance on Case Studies Mobile so floating #sysDockFab never overlaps SYS // CASE_0X_END */
+  .case-page .footer-deck-chassis__inner {
+    padding-right: calc(var(--container-pad-x) + 56px);
+  }
+
   /* Hide floating SYS dock on Home Mobile (language & high-contrast already live inside the Hybrid M2xM3 mobile menu);
      kept active on Case Studies Mobile where there is no hamburger menu */
   .home-page .hud-sys-dock {
@@ -1386,21 +1391,6 @@ html[data-theme="high-contrast"] body.is-mobile-menu-open {
   flex-wrap: wrap;
   gap: var(--space-4);
   align-items: center;
-}
-
-.footer-bottom {
-  margin-top: clamp(3rem, 6vw, 4.5rem);
-  padding-top: var(--space-4);
-  border-top: 1px solid var(--border-subtle);
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-4);
-  font-size: 0.78rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--text-muted);
 }
 
 /* --------------------------------------------------------------------------
