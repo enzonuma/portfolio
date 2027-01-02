@@ -17,6 +17,9 @@ import {
   createElementPixelMask,
   scrambleText
 } from "./pixel-transition.js";
+import { projectsData } from "./data.js";
+
+const PROJECT_COUNT = Math.max(1, projectsData.length);
 
 /**
  * ============================================================================
@@ -30,7 +33,7 @@ import {
 export const SCROLL_CONFIG = {
   heroZoomPx: 1400,              // Zoom del retrato ASCII del Hero (~3.5 scrolls)
   projectsEaseInPx: 420,         // Entrada ease-in de Proyectos desde el fondo (~1 scroll)
-  projectsPerItemPx: 720,        // Scroll por cada proyecto destacado (x4 = 2880px)
+  projectsPerItemPx: 620,        // Scroll por cada proyecto destacado (x5 = 3100px)
   projectsToPersonaMaskPx: 1450, // Máscara de píxeles Proyectos -> Persona (~3.5–4 scrolls largos)
   personaManifestoFillPx: 1650,  // Llenado 44% -> 100% del manifiesto Persona (~4 scrolls)
   personaHoldCtaPx: 140,         // Pausa breve al 100% con "me representa ser" visible (menos aire muerto)
@@ -43,7 +46,7 @@ export const SCROLL_CONFIG = {
 const STORY_MARKS = (() => {
   const sHeroEnd = SCROLL_CONFIG.heroZoomPx;
   const sProjInEnd = sHeroEnd + SCROLL_CONFIG.projectsEaseInPx;
-  const sProjBeatsEnd = sProjInEnd + SCROLL_CONFIG.projectsPerItemPx * 4;
+  const sProjBeatsEnd = sProjInEnd + SCROLL_CONFIG.projectsPerItemPx * PROJECT_COUNT;
   const sMaskEnd = sProjBeatsEnd + SCROLL_CONFIG.projectsToPersonaMaskPx;
   // Start illuminating Manifesto during the final 35% of the pixel-mask (organic scroll cue, zero extra HUD)
   const sManifestoStart = sMaskEnd - Math.round(SCROLL_CONFIG.projectsToPersonaMaskPx * 0.35);
@@ -103,7 +106,7 @@ export function smoothScrollTo(target, durationSec = 0.8) {
 export function scrollToProjectIndex(idx) {
   const st = window.ScrollTrigger ? window.ScrollTrigger.getById("storyPin") : null;
   if (!st) return false;
-  const clamped = Math.max(0, Math.min(3, idx));
+  const clamped = Math.max(0, Math.min(PROJECT_COUNT - 1, idx));
   const targetP = STORY_MARKS.projInEnd + (clamped + 0.45) * STORY_MARKS.projBeatLen;
   const targetY = st.start + (st.end - st.start) * targetP;
   smoothScrollTo(targetY, 0.8); // Figma Gentle 800ms
@@ -775,7 +778,7 @@ export function initGsapMotion(onProjectScrollIndex) {
 
           if (typeof onProjectScrollIndex === "function") {
             const relProj = (p - STORY_MARKS.projInEnd) / STORY_MARKS.projBeatLen;
-            const idx = Math.max(0, Math.min(3, Math.floor(relProj)));
+            const idx = Math.max(0, Math.min(PROJECT_COUNT - 1, Math.floor(relProj)));
             if (idx !== lastIdx) {
               lastIdx = idx;
               onProjectScrollIndex(idx);

@@ -303,7 +303,9 @@ function initLightbox() {
         const pic = node.querySelector("img");
         if (!pic) return null;
         const fig = node.closest("figure");
-        const capEl = fig ? fig.querySelector(".screen-caption__text, .screen-caption") : null;
+        const capEl = fig
+          ? (fig.querySelector(".screen-caption__text") || fig.querySelector(".screen-caption"))
+          : null;
         return {
           node,
           src: pic.src,

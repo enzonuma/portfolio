@@ -22,6 +22,13 @@ const COMMON = {
     zoomHint: "Ampliar",
     railProcessTag: "/// PROCESO",
     railModulesTag: "/// MÓDULOS",
+    stageContext: "Contexto",
+    stageProblem: "Problemática",
+    stageResearch: "Investigación",
+    stageDefinition: "Definición",
+    stagePrototyping: "Prototipado",
+    stageConclusions: "Conclusiones",
+    swipeScreens: "Desliza las pantallas →",
     protoLabel: "Prototipo:",
     protoDesktop: "Prototipo Desktop",
     protoMobile: "Prototipo Mobile",
@@ -84,6 +91,13 @@ const COMMON = {
     zoomHint: "Zoom",
     railProcessTag: "/// PROCESS",
     railModulesTag: "/// MODULES",
+    stageContext: "Context",
+    stageProblem: "Problem",
+    stageResearch: "Research",
+    stageDefinition: "Definition",
+    stagePrototyping: "Prototyping",
+    stageConclusions: "Conclusions",
+    swipeScreens: "Swipe screens →",
     protoLabel: "Prototype:",
     protoDesktop: "Desktop Prototype",
     protoMobile: "Mobile Prototype",
@@ -132,23 +146,484 @@ const COMMON = {
 };
 
 const CASES = {
+  tecnosur: {
+    es: {
+      pageTitle: "Tecnosur — Caso de estudio | Enzo Núñez",
+      crumbMain: "01 DE 05",
+      typeVal: "Rediseño de plataforma web",
+      scopeVal: "Propuesta UX · Mobile First",
+      role1: "Investigación UX",
+      role2: "Arquitectura de información",
+      role3: "Diseño UX/UI",
+      role4: "Prototipado",
+
+      f2Chip1: "Inventario sin sincronizar",
+      f2Chip2: "Incertidumbre en usados",
+      f2Chip3: "Dos públicos opuestos",
+      f2Chip4: "Fricción en celular",
+
+      c1Subhead: "Una automotora del sur con una web detenida en el tiempo",
+      c1Prose1:
+        "Tecnosur es una automotora de Valdivia con una ventaja competitiva clara que su página web anterior no sabía demostrar: vende tanto autos usados como vehículos nuevos, reuniendo concesiones de marcas chinas junto a fabricantes tradicionales y líneas comerciales. Sin embargo, el sitio tenía una interfaz abandonada que no funcionaba ni como vitrina ni como canal comercial: los modelos publicados no coincidían con el inventario real en patio, los flujos estaban desordenados y la web ni siquiera ofrecía un camino pensado para convertir ni incentivar el contacto con un asesor.",
+      c1Prose2:
+        "Cuando recibí el encargo en Tucango, decidí trabajar el diseño desde la raíz antes de pensar en banners llamativos. Al estar a cargo de forma individual del rol de diseño, el desafío era construir una propuesta capaz de justificar cada decisión funcional con datos de mercado, necesidades reales del sur y límites técnicos concretos.",
+
+      c2Subhead: "Reducir la desconfianza antes de pisar la sucursal",
+      c2Prose1:
+        "A diferencia de comprar en un marketplace informal como Facebook o Mercado Libre —donde elegir un auto usado suele sentirse como una lotería—, acudir a una concesionaria busca eliminar esa incertidumbre: las personas confían en que la automotora ya validó que el vehículo está en condiciones reales para el uso que necesitan. El desafío de la web era respaldar esa confianza antes de que el cliente decidiera contactar o viajar a la sucursal.",
+      c2Prose2:
+        "Al mismo tiempo, el público de Tecnosur se dividía en dos perfiles con urgencias distintas: quienes evalúan un cero kilómetros frente a quienes buscan un seminuevo acorde a su presupuesto. Y aunque en Chile las compras de alto valor suelen concretarse desde escritorio, las personas que buscan respaldo en una concesionaria investigan y comparan opciones en sus ratos libres, principalmente desde el celular.",
+      c2Quote:
+        "“Tomar lo que ya funciona en el mercado y decidir con criterio qué entra en esta etapa y qué espera.”",
+
+      c3Subhead1: "Datos del mercado 2025 y reseñas reales de clientes",
+      c3Prose1:
+        "Para entender qué buscaba el público local, revisé las reseñas de Google de Tecnosur y las crucé con estudios nacionales de CADEM, Autofact, CAVEM, La Tercera y RCParts. El hallazgo más potente de las reseñas ni siquiera hablaba de los autos: lo que más se repetía era la cercanía al atender. La gente se sentía acompañada durante la compra e incluso la venta. La pista era clara: el sitio no podía sonar como un catálogo frío, sino trasladar ese trato humano al mundo digital.",
+      stat1Label: "Vehículos nuevos matriculados en el 1er semestre 2025",
+      stat1Src: "Mercado CL · 2025",
+      stat2Label: "Vehículos usados vendidos por cada vehículo nuevo",
+      stat2Src: "Fuente: Autofact",
+      stat3Label: "Hogares con auto; priorizan consumo y mantenimiento",
+      stat3Src: "Fuente: CADEM",
+      stat4Label: "Participación de SUV en inscripciones de agosto",
+      stat4Src: "Fuente: CAVEM",
+      c3Prose2:
+        "El auto dejó de verse como símbolo de estatus para convertirse en una herramienta funcional de uso diario —en el sur pesa especialmente que sea “carne de perro”, resistente a la lluvia, al ripio y a trayectos largos—.",
+      c3Subhead2: "Referentes nacionales e internacionales",
+      c3Prose3:
+        "Analicé actores locales (Kavak, Bruno Fritsch, Salazar Israel, Derco, Mercado Libre, Chileautos y Yapo) y referentes internacionales (CarMax, Cars.com, Carfax y Edmunds) para definir qué valía la pena adaptar y qué quedaba fuera por viabilidad real:",
+      benchLocal: "Nacional",
+      benchGlobal: "Internacional · Viabilidad",
+      bench1Body:
+        "Sitio actualizado, pero con varias fricciones en celular. En vez de asumir que la gente solo busca desde computador, priorizamos el diseño Mobile First para ordenar la información crítica, sobre todo en usados.",
+      bench2Body:
+        "El mejor ejemplo de claridad en el buscador, categorías y presentación minimalista por vehículo, haciendo legible la información técnica sin abrumar.",
+      bench3Body:
+        "Destacaba por sus tarjetas en listados de vehículos, fáciles de escanear y comparar según categoría.",
+      bench4Body:
+        "Estándar máximo en confianza para usados al mostrar información clave como multas, choques o reportes técnicos mediante un servicio externo integrado como widget en el sitio. En Chile depende de proveedores terceros pagos aparte, por lo que quedó fuera de esta primera etapa por alcance técnico.",
+
+      c4Subhead1: "Dos perfiles reales para guiar toda la arquitectura",
+      c4Prose1:
+        "Con la evidencia del sur definí dos perfiles con prioridades opuestas en presupuesto, pero idénticos en su necesidad de garantía y cero sorpresas ocultas:",
+      p1Arch: "Universitaria y aventurera",
+      p1Meta: "23 años · Estudiante de Ing. Forestal",
+      p1Quote:
+        "“Necesito un auto que no me dé problemas en la lluvia y me sirva para ir a la U y salir a explorar los lagos sin quedarme botada.”",
+      p1Goal:
+        "Primer auto usado confiable, bajo consumo y versátil para clases y salidas a terreno.",
+      p1Fear: "Fallas ocultas o gastos imprevistos con presupuesto ajustado.",
+      p2Arch: "Profesional familiar · Robustez",
+      p2Meta: "45 años · Ing. Acuícola (Gerente Op.)",
+      p2Quote:
+        "“Necesito un vehículo que sea un tanque en la carretera, seguro para mi familia y que no me deje botado cuando voy a una piscicultura en medio de la nada.”",
+      p2Goal:
+        "Vehículo robusto (ideal 4×4), amplio para familia de 5 y con respaldo postventa en la región.",
+      p2Fear:
+        "Poca claridad sobre desempeño en lluvia/ripio y trámites lentos de financiamiento.",
+      statsKicker: "/// FACTORES CLAVE AL COMPRAR",
+      statsSub: "Nivel de prioridad al elegir su vehículo",
+      statPrice: "Precio",
+      statFinance: "Financiamiento",
+      statModern: "Modernidad",
+      statWarranty: "Garantía compra",
+      traitGoal: "Objetivo",
+      traitFear: "Mayor miedo / fricción",
+      c4Connector1:
+        "A partir de las necesidades de ambos perfiles —y cruzándolo con el trato cercano que sus clientes ya destacaban en reseñas— definimos la personalidad digital de Tecnosur: una voz experta y confiable, inspiradora con quienes buscan aventura y asertiva con quienes exigen robustez.",
+      c4Quote: "“Somos tu vecino experto, porque conocemos el sur.”",
+      c4Prose2:
+        "¿Y cómo hacemos que ese “vecino experto” cobre vida dentro del sitio web? Partiendo de que el presupuesto es el factor dominante al elegir un auto, tradujimos esa voz en tres pilares que sostienen toda la arquitectura:",
+      eq1Title: "Transparencia",
+      eq1Desc:
+        "Precio todo incluido, financiamiento claro y estado honesto del vehículo sin esperar “letra chica”.",
+      eq2Title: "Adaptabilidad",
+      eq2Desc:
+        "Atajos al vehículo que realmente necesita según marca, presupuesto, tipo o necesidad diaria.",
+      eq3Title: "Confianza",
+      eq3Desc:
+        "Garantías, respaldo técnico en Valdivia y postventa visible desde el primer clic.",
+
+      c5Subhead: "Propuesta diseñada íntegramente Mobile First",
+      c5Prose1:
+        "Al analizar los referentes detectamos que muchas fichas carecían de jerarquía visual para leer rápido los datos que realmente importan al evaluar un vehículo —como el motor, el año en usados o el tipo de caja de cambio—. Diseñar primero en mobile nos obligó a priorizar y condensar esa información en tarjetas claras dentro de un espacio acotado, asegurando que siempre se muestre primero lo más relevante para el usuario.",
+      tabHome: "Inicio",
+      tabNavSearch: "Menú & Buscador",
+      tabVehicles: "PDP Usado vs. Nuevo",
+      tabFlows: "Flujos & Estados",
+      tabBranches: "Sucursales",
+      pHomeDesc:
+        "Recorrido de la página de inicio en su orden real de arriba hacia abajo: portada orientada a resolver con buscador directo, colecciones por necesidad (“Tu Primer Auto”, “4×4”, “SUV Familiar”), acceso por marcas y tipos de vehículo, rangos de precio con entrada para flotas y bloque de respaldo local.",
+      capHome1: "Inicio — Portada y buscador",
+      capHome2: "Inicio — Seleccionados por necesidad",
+      capHome3: "Inicio — Marcas disponibles",
+      capHome4: "Inicio — Tipos de vehículo",
+      capHome5: "Inicio — Rangos de precio y flotas",
+      capHome6: "Inicio — Sucursales, taller y equipo",
+      pNavSearchDesc:
+        "El menú principal agrupa las grandes categorías y abre un segundo nivel —Encontrar por— ordenado desde la utilidad directa hacia lo general: primero las selecciones de los mejores por uso, luego las marcas y más abajo filtros por tipo de auto. El buscador se dejó intencionalmente fuera del menú porque Encontrar por ya cumple el rol de exploración guiada y así evitamos sobrecargar de opciones al usuario; además mantiene en caché las últimas búsquedas y sugiere las categorías y keywords más consultadas.",
+      capNav1: "Menú — Navegación principal",
+      capNav2: "Menú — Encontrar por categoría y marca",
+      capNav3: "Buscador — Recientes y etiquetas populares",
+      pVehiclesDesc:
+        "Páginas de detalle de producto (PDP) diferenciadas según el tipo de compra. En autos usados el foco apunta a reducir el miedo: kilometraje, año, dueño único, código ID copiable, sello de revisión experta y la galería Detalles de fachada (Interior / Exterior). En autos nuevos la jerarquía prioriza selector de versión, equipamiento y similares.",
+      capUsed1: "PDP Usado — Ficha principal, ID y precio",
+      capUsed2: "PDP Usado — Sello experto y especificaciones",
+      capUsed3: "PDP Usado — Detalles de fachada",
+      capNew1: "PDP Nuevo — Ficha principal y versión",
+      capNew2: "PDP Nuevo — Especificaciones por acordeón",
+      capNew3: "PDP Nuevo — Tarjetas de similares",
+      pFlowsDesc:
+        "Dentro del proceso de cotización se incorporó la opción Cambiar vehículo para modificar la selección en medio de la investigación sin perder avance, permitiendo buscar por modelo o código ID junto a “Has visto recientemente”, con estados explícitos de éxito (“Vehículo actualizado”) y error (“Error en el proceso”). Además, el formulario separa desde el inicio Persona natural y Empresa, un patrón consistente con los flujos de agenda de visita, servicio técnico y factibilidad de crédito.",
+      capFlow1: "Flujo — Cambiar vehículo (ID, recientes y estados)",
+      capFlow2: "Flujo — Cotizar vehículo (Persona / Empresa)",
+      capFlow3: "Flujo — Agendar visita en sucursal",
+      capFlow4: "Flujo — Agendar servicio técnico (3 pasos)",
+      capFlow5: "Flujo — Factibilidad de crédito por RUT",
+      pBranchesDesc:
+        "Sección dedicada que agrupa las salas de venta y el servicio técnico en Valdivia sobre mapa, con enlaces directos a Google Maps, horarios y teléfonos por sucursal.",
+      capBranch1: "Sucursales — Mapa de salas y taller en Valdivia",
+      capBranch2: "Sucursales — Direcciones, horarios y teléfonos",
+
+      tagHandover: "/// CAMBIO DE ALCANCE Y TRASPASO",
+      c6Handover:
+        "En el papel, el enfoque funcional respondía directamente a los hallazgos del sur. En la práctica, los proyectos reales también se deciden por tiempos y prioridades comerciales: el encargo dio un giro completo hacia un sitio más simple, enfocado en vitrina de marketing y rápido de publicar. Por alta carga de trabajo no pude liderar esa segunda etapa y otro diseñador tomó la posta, rescatando partes clave de esta base —como la organización por categorías y marca, y la estructura de información en las tarjetas de vehículos— para el sitio que finalmente salió al aire.",
+      c6MetricsTitle: "Qué habría medido si hubiera salido a producción",
+      c6MetricsIntro:
+        "Como esta propuesta no se publicó con su funcionalidad completa, no existen métricas reales de conversión ni comparación antes/después. El riesgo de diseño se cubrió igualmente desde el inicio reemplazando suposiciones por investigación nacional cruzada, reseñas reales y una arquitectura modular fácil de reutilizar. De haber lanzado esta versión, habría priorizado cuatro señales concretas en orden de impacto:",
+      c6Metric1Title: "Confianza en autos usados",
+      c6Metric1:
+        "Interacción con el sello de revisión experta y la galería <em>Detalles de fachada</em> en usados, y su relación directa con quienes avanzan a cotizar.",
+      c6Metric2Title: "Conversión sin fricción",
+      c6Metric2:
+        "Tasa de finalización del formulario de cotización y uso del flujo <em>Cambiar vehículo</em> (búsqueda por código ID e historial reciente) antes de enviar.",
+      c6Metric3Title: "Descubrimiento por necesidad",
+      c6Metric3:
+        "Uso del buscador directo y las categorías cotidianas (<em>Mejores 4×4</em>, <em>Tu primer auto</em>) frente a la navegación clásica por marca.",
+      c6Metric4Title: "Calidad de consultas en Valdivia",
+      c6Metric4:
+        "Calidad de los contactos recibidos por el equipo de ventas, buscando reducir preguntas repetitivas sobre kilometraje, estado o disponibilidad real.",
+      nextLink: "Los Rios Arquitectos"
+    },
+    en: {
+      pageTitle: "Tecnosur — Case Study | Enzo Núñez",
+      crumbMain: "01 OF 05",
+      typeVal: "Web Platform Redesign",
+      scopeVal: "UX Proposal · Mobile First",
+      role1: "UX Research",
+      role2: "Information Architecture",
+      role3: "UX/UI Design",
+      role4: "Prototyping",
+
+      f2Chip1: "Out-of-sync inventory",
+      f2Chip2: "Used-car uncertainty",
+      f2Chip3: "Two opposite audiences",
+      f2Chip4: "Mobile friction",
+
+      c1Subhead: "A southern dealership trapped in an outdated website",
+      c1Prose1:
+        "Tecnosur is an automotive dealership in Valdivia with a clear competitive edge its previous website failed to demonstrate: it sells both used and new vehicles, uniting Chinese brand franchises alongside traditional automakers and commercial lines. Yet the site had a neglected UI that worked neither as a showcase nor as a commercial channel — listed models didn't match yard stock, flows were disorganized, and the website offered no real conversion path or incentive to reach an advisor.",
+      c1Prose2:
+        "When I took on the brief at Tucango, I started from the ground up instead of leading with promotional banners. As the sole designer on the project, the challenge was justifying every functional choice with national market data, real southern needs, and concrete technical limits.",
+
+      c2Subhead: "Lowering buyer uncertainty before stepping into the showroom",
+      c2Prose1:
+        "Unlike buying on an informal marketplace such as Facebook or Mercado Libre — where picking a used car feels like a gamble — turning to a dealership is meant to remove that uncertainty: buyers trust the dealer to validate that the vehicle is truly road-ready for their needs. The site's challenge was backing up that promise before asking anyone to reach out or drive to the showroom.",
+      c2Prose2:
+        "At the same time, Tecnosur's audience split into two groups with distinct urgencies: 0 km buyers versus budget-driven used-car shoppers. And while high-ticket purchases in Chile statistically tend to close on desktop, people seeking dealership support research and compare options in their spare time — mainly on mobile.",
+      c2Quote:
+        "“Take what already works in the market and decide with judgment what belongs in phase one and what waits.”",
+
+      c3Subhead1: "2025 market data cross-checked with real customer reviews",
+      c3Prose1:
+        "To understand local expectations, I audited Tecnosur's Google Reviews and cross-referenced them with national studies from CADEM, Autofact, CAVEM, La Tercera, and RCParts. The strongest review finding wasn't even about cars: customers repeatedly praised the warm, supportive service throughout buying and selling. The takeaway was clear — the site couldn't sound like a cold catalog; it had to bring that human guidance online.",
+      stat1Label: "New vehicles registered in H1 2025",
+      stat1Src: "Chile Market · 2025",
+      stat2Label: "Used cars sold for every 1 new vehicle",
+      stat2Src: "Source: Autofact",
+      stat3Label: "Households owning a car; fuel & maintenance come first",
+      stat3Src: "Source: CADEM",
+      stat4Label: "SUV share of August vehicle registrations",
+      stat4Src: "Source: CAVEM",
+      c3Prose2:
+        "Cars shifted from status symbols to everyday functional tools — especially in southern Chile, where shoppers look for a rugged workhorse built for rain, gravel roads, and long regional commutes.",
+      c3Subhead2: "National & international benchmarks",
+      c3Prose3:
+        "I audited local competitors (Kavak, Bruno Fritsch, Salazar Israel, Derco, Mercado Libre, Chileautos, Yapo) and global leaders (CarMax, Cars.com, Carfax, Edmunds) to decide what to adapt and what to defer based on technical feasibility:",
+      benchLocal: "Local",
+      benchGlobal: "Global · Feasibility",
+      bench1Body:
+        "Modern desktop presence, but noticeable mobile friction. Rather than assuming desktop-only browsing, we prioritized Mobile First to organize critical specs, especially for used cars.",
+      bench2Body:
+        "Best-in-class search clarity, need-based categories, and minimalist vehicle presentation that makes technical specs readable without overwhelm.",
+      bench3Body:
+        "Stood out for scannable listing cards that made comparing vehicles across categories effortless.",
+      bench4Body:
+        "Gold standard in used-car trust by surfacing key records like fines, accidents, and technical reports through an embedded third-party widget. In Chile those records rely on paid external providers, so it was deferred from phase one for technical scope.",
+
+      c4Subhead1: "Two real southern profiles guiding the entire architecture",
+      c4Prose1:
+        "Grounded in regional research, I defined two personas with opposite budget priorities yet identical demands for warranty and zero hidden surprises:",
+      p1Arch: "University student & explorer",
+      p1Meta: "23 y/o · Forestry Engineering student",
+      p1Quote:
+        "“I need a car that won't give me trouble in the rain, gets me to campus, and lets me explore the lakes without leaving me stranded.”",
+      p1Goal:
+        "Reliable first used car with low fuel/maintenance costs for campus and field trips.",
+      p1Fear: "Hidden mechanical faults or surprise repairs on a tight budget.",
+      p2Arch: "Family professional · Ruggedness",
+      p2Meta: "45 y/o · Aquaculture Engineer (Ops Manager)",
+      p2Quote:
+        "“I need a vehicle that's a tank on the highway, safe for my family, and won't break down when driving to a fish farm in the middle of nowhere.”",
+      p2Goal:
+        "Sturdy 4×4 with room for a family of 5 and trusted after-sales service in the region.",
+      p2Fear:
+        "Unclear real-world performance in rain/gravel and slow financing bureaucracy.",
+      statsKicker: "/// KEY BUYING FACTORS",
+      statsSub: "Priority level when choosing their vehicle",
+      statPrice: "Price",
+      statFinance: "Financing",
+      statModern: "Modernity",
+      statWarranty: "Purchase warranty",
+      traitGoal: "Goal",
+      traitFear: "Core fear / friction",
+      c4Connector1:
+        "From both profiles' needs — crossed with the warm service customers already praised in reviews — we shaped Tecnosur's digital personality: a trusted expert voice, inspiring for explorers and assertive for ruggedness seekers.",
+      c4Quote: "“We're your expert neighbor, because we know the south.”",
+      c4Prose2:
+        "And how do we bring that “expert neighbor” to life on the website? Starting from budget as the dominant driver when buying a car, we translated that voice into three architectural pillars:",
+      eq1Title: "Transparency",
+      eq1Desc:
+        "All-in pricing, clear financing, and honest vehicle condition with zero fine-print surprises.",
+      eq2Title: "Adaptability",
+      eq2Desc:
+        "Shortcuts to the right vehicle by brand, budget, body type, or everyday use case.",
+      eq3Title: "Trust",
+      eq3Desc:
+        "Warranties, certified inspection, and Valdivia after-sales support visible from click one.",
+
+      c5Subhead: "Designed 100% Mobile First",
+      c5Prose1:
+        "Auditing competitors revealed that most vehicle pages lacked visual hierarchy for scanning the data buyers actually look for — such as engine size, year on used cars, or transmission type. Designing Mobile First forced us to prioritize and condense those specs into clear cards within a tight viewport, ensuring the most relevant information always surfaces first.",
+      tabHome: "Home",
+      tabNavSearch: "Menu & Search",
+      tabVehicles: "Used vs. New PDP",
+      tabFlows: "Flows & States",
+      tabBranches: "Branches",
+      pHomeDesc:
+        "Full homepage walkthrough in exact top-to-bottom order: task-first hero with direct search, curated need-based collections (“Your First Car”, “4×4”, “Family SUV”), brand and body-type shortcuts, price tiers with fleet entry, and local trust anchors.",
+      capHome1: "Home — Hero & direct search",
+      capHome2: "Home — Curated by need",
+      capHome3: "Home — Available brands",
+      capHome4: "Home — Vehicle body types",
+      capHome5: "Home — Price tiers & fleets",
+      capHome6: "Home — Branches, workshop & team",
+      pNavSearchDesc:
+        "The main menu groups top-level categories and opens a second level — Find by — ordered from direct user utility to general browsing: curated “best of” collections first, then brands, and body-type filters below. Search was intentionally kept outside the menu since Find by already handles guided discovery without overwhelming the user, while keeping a cache of recent queries alongside the most searched categories and keywords.",
+      capNav1: "Menu — Main navigation",
+      capNav2: "Menu — Find by category & brand",
+      capNav3: "Search — Recent & popular tags",
+      pVehiclesDesc:
+        "Product Detail Pages (PDPs) tailored to each purchase type. Used-car PDPs focus on eliminating fear: mileage, year, single-owner badge, copyable ID, expert inspection seal, and the Cosmetic Details gallery (Interior / Exterior). New-car PDPs highlight trim selectors, equipment, and similar models.",
+      capUsed1: "Used PDP — Header, ID & pricing",
+      capUsed2: "Used PDP — Expert seal & specs",
+      capUsed3: "Used PDP — Cosmetic Details gallery",
+      capNew1: "New PDP — Header & trim selectors",
+      capNew2: "New PDP — Collapsible spec accordions",
+      capNew3: "New PDP — Similar vehicle cards",
+      pFlowsDesc:
+        "Within the vehicle quote process, Switch Vehicle lets shoppers change their selected model mid-research without losing progress — searching by model or SKU ID alongside “Recently viewed” with explicit success (“Vehicle updated”) and error (“Process error”) feedback. The quote form also splits Individual and Company upfront, matching the showroom visit, technical service, and credit eligibility flows.",
+      capFlow1: "Flow — Switch Vehicle (ID, recents & states)",
+      capFlow2: "Flow — Quote Vehicle (Individual / Company)",
+      capFlow3: "Flow — Book Showroom Visit",
+      capFlow4: "Flow — Book Technical Service (3 steps)",
+      capFlow5: "Flow — Credit Eligibility by RUT",
+      pBranchesDesc:
+        "Dedicated branches section mapping Valdivia showrooms and technical service centers with direct Google Maps links, schedules, and phone numbers.",
+      capBranch1: "Branches — Valdivia showrooms & workshop map",
+      capBranch2: "Branches — Addresses, hours & phones",
+
+      tagHandover: "/// SCOPE CHANGE & HANDOVER",
+      c6Handover:
+        "On paper, the functional architecture answered every southern research insight. In practice, real projects are also shaped by timelines and commercial priorities: the brief pivoted toward a simpler marketing showcase that could ship faster. Due to heavy workload I couldn't lead phase two, so another designer took over and carried forward core parts of this foundation — including category/brand grouping and vehicle card hierarchy — into the live site.",
+      c6MetricsTitle: "What I would have measured in production",
+      c6MetricsIntro:
+        "Because this full proposal was not shipped with all its features, there are no live conversion metrics or before/after benchmarks. Design risk was still mitigated upfront through cross-checked national data, real customer reviews, and a modular structure easy to reuse. Had this version launched, I would have prioritized four concrete signals by impact:",
+      c6Metric1Title: "Used-car buyer trust",
+      c6Metric1:
+        "Engagement with the expert-inspection seal and <em>Cosmetic Details</em> gallery on used cars, and its direct correlation with quote starts.",
+      c6Metric2Title: "Frictionless conversion",
+      c6Metric2:
+        "Quote form completion rate and usage of the <em>Switch Vehicle</em> flow (SKU ID search and recent history) prior to submission.",
+      c6Metric3Title: "Need-based discovery",
+      c6Metric3:
+        "Usage of direct search and everyday collections (<em>Best 4×4</em>, <em>Your First Car</em>) versus classic brand navigation.",
+      c6Metric4Title: "Lead quality in Valdivia",
+      c6Metric4:
+        "Quality of sales inquiries received by the team, aiming to cut repetitive questions about mileage, real condition, or yard availability.",
+      nextLink: "Los Rios Arquitectos"
+    }
+  },
+
   "los-rios": {
     es: {
-      pageTitle: "Los Rios Arquitectos — Próximamente | Enzo Núñez",
-      crumbMain: "01 DE 04",
-      restrictedHead: "/// ACCESO RESTRINGIDO // PRÓXIMAMENTE",
-      restrictedBody:
-        "Este caso de estudio se encuentra temporalmente bloqueado mientras se anonimiza información sensible del proyecto. Estará disponible próximamente.",
-      backProjects: "Volver a proyectos",
+      pageTitle: "Los Rios Arquitectos — Caso de estudio | Enzo Núñez",
+      crumbMain: "02 DE 05",
+      typeVal: "Re-diseño Plataforma",
+      role1: "Diseño UX/UI",
+      role2: "Arquitectura de información",
+      role3: "Diseño UI Kit",
+      role4: "Testing",
+
+      c1Subhead: "Plataforma de Gestión para Cliente y Baja Familiaridad Digital",
+      c1Prose:
+        "El diseño obsoleto y la arquitectura compleja impedían el objetivo dual: eficiencia para el usuario y clara invitación a la actualización de planes (Upgrade).",
+      c1Cap1: "Estado previo de la plataforma",
+      c1Cap2: "Flujos con fricción visual y ambigüedad",
+      c1Cap3: "Reuniones y pagos fragmentados",
+
+      f2Chip1: "Claridad para el público objetivo",
+      f2Chip2: "Flujo de Upgrade viable",
+      f2Chip3: "Evitar íconos y jergas ambiguas",
+      c2QuoteMain: "“Aumentaremos la accesibilidad y claridad de cada proceso”",
+      c2Subhead: "UX Writing y Arquitectura de la Claridad",
+      c2Prose:
+        "La plataforma actual obligaba al usuario a adivinar la funcionalidad debido a un uso excesivo y ambiguo de iconos. Nuestro enfoque se centró en la eliminación radical de la ambigüedad mediante microcopy directo y una jerarquía tipográfica que comunicara las acciones sin depender de la alfabetización digital del cliente.",
+      c2Voice1: "“Alo ¿Donde veo la factura?”",
+      c2Voice2: "“No me ha llegado la reunion”",
+      c2Voice3: "“¿Con quien hablo para tener mas visitas?”",
+      c2Subhead2: "Diseño de Interacción: +Claridad +Estético",
+      c2Cap1: "Referente y ordenamiento de información",
+
+      c3StatLabel: "de usuarios usan Desktop",
+      c3StatSrc: "Prioridad estructural",
+      c3Stat2Label: "paso explícito para solicitar Upgrade de plan",
+      c3Stat2Src: "Flujo simplificado",
+      c3StatNote:
+        "La solución se construyó sobre la base de un UI Kit creado a partir del rediseño web para asegurar la consistencia y acelerar la entrega. La estructura de información se optimizó para desktop.",
+      c3Subhead: "Wireframes",
+      c3Prose:
+        "Los wireframes se enfocaron en la jerarquía del contenido y en la simplificación del proceso de Upgrade de tres a un solo paso explícito.",
+
+      c4Quote: "Ahora la plataforma es un “Tablero de Control” de la casa de tus sueños",
+      c4Prose:
+        "El resultado final fue una plataforma con jerarquía de acciones bien definida, garantizando el acceso claro a la información y una interfaz responsiva, cumpliendo con las prioridades de accesibilidad y claridad.",
+      c4Desk1: "Página principal — resumen del proyecto",
+      c4Desk2: "Etapas del plan e invitación a Upgrade",
+      c4Desk3: "Visitas contratadas y minutas",
+      c4Desk4: "Servicios entregados y upgrade contextual",
+      c4Desk5: "Pagos, facturas y datos de construcción",
+      c4Desk6: "Modal actualización de planes",
+      c4Desk7: "Modal actualización de visitas",
+      c4Mob1: "Página principal — resumen",
+      c4Mob2: "Etapas y reuniones",
+      c4Mob3: "Servicios entregados",
+      c4Mob4: "Pagos y construcción",
+      c4Mob5: "Modal detalle de reunión",
+      c4Mob6: "Modal estado de pago",
+      c4Mob7: "Modal alerta de deuda",
+      c4Mob8: "Modal cuota pendiente",
+      c4Mob9: "Modal actualización de plan",
+      c4Mob10: "Modal actualización de visitas",
+      c4Ui1: "UI Kit — paleta, botones e inputs",
+
+      c5Subhead1: "Upgrade con Pago Automático",
+      c5Prose1:
+        "Un flujo de upgrade totalmente automatizado que permitía al cliente seleccionar un nuevo plan, configurar los detalles y finalizar el pago en línea en tres pasos, sin intervención del estudio de arquitectura.",
+      c5Cap1: "Modales de pago",
+      c5Cap2: "Configuración y pago en línea",
+      c5Cap3: "Actualización de contrato",
+      c5Descarte:
+        "En lugar de forzar una implementación costosa, se optó por un flujo de “Upgrade” simplificado y manual (el implementado), que aseguraba el objetivo de negocio inmediato (la venta), manteniendo la viabilidad técnica.",
+      c5Subhead2: "Primer Login con Firma de Contrato",
+      c5Prose2:
+        "Un Login que daba acceso a la revisión del contrato en línea, con opciones para resaltar, añadir notas y mandar a revisión por detalles antes de la firma digital.",
+      c5Cap4: "Flujo de primer login",
+      c5Cap5: "Revisión de contrato",
+      c5Cap6: "Comentarios antes de firma",
+      c5Conclusion:
+        "El resultado no fue solo un rediseño estético, sino una plataforma que transformó la claridad de uso en una clara oportunidad de negocio.",
+      prevLink: "Tecnosur",
       nextLink: "Altafid"
     },
     en: {
-      pageTitle: "Los Rios Arquitectos — Coming Soon | Enzo Núñez",
-      crumbMain: "01 OF 04",
-      restrictedHead: "/// RESTRICTED ACCESS // COMING SOON",
-      restrictedBody:
-        "This case study is temporarily locked while confidential client data is anonymized. It will be available soon.",
-      backProjects: "Back to projects",
+      pageTitle: "Los Rios Arquitectos — Case Study | Enzo Núñez",
+      crumbMain: "02 OF 05",
+      typeVal: "Platform Redesign",
+      role1: "UX/UI Design",
+      role2: "Information Architecture",
+      role3: "UI Kit Design",
+      role4: "Testing",
+
+      c1Subhead: "Client Management Platform & Low Digital Familiarity",
+      c1Prose:
+        "An outdated design and tangled architecture stood in the way of a dual goal: daily efficiency for clients and a clear invitation to upgrade their plan.",
+      c1Cap1: "Previous state of the platform",
+      c1Cap2: "Workflows with visual friction and ambiguity",
+      c1Cap3: "Fragmented meetings and payment history",
+
+      f2Chip1: "Clarity for target audience",
+      f2Chip2: "Viable Upgrade flow",
+      f2Chip3: "Zero ambiguous icons or jargon",
+      c2QuoteMain: "“We will increase the accessibility and clarity of every process”",
+      c2Subhead: "UX Writing & Architecture of Clarity",
+      c2Prose:
+        "The legacy platform forced users to guess functionality due to excessive, ambiguous iconography. Our approach focused on radically removing ambiguity through direct microcopy and typographic hierarchy that communicated actions without relying on the client's digital literacy.",
+      c2Voice1: "“Hello, where do I see my invoice?”",
+      c2Voice2: "“I haven't received the meeting link”",
+      c2Voice3: "“Who do I talk to for more site visits?”",
+      c2Subhead2: "Interaction Design: +Clarity +Craft",
+      c2Cap1: "Reference benchmark & information sorting",
+
+      c3StatLabel: "of users browse on Desktop",
+      c3StatSrc: "Structural priority",
+      c3Stat2Label: "explicit step to request a plan Upgrade",
+      c3Stat2Src: "Simplified flow",
+      c3StatNote:
+        "The solution was built upon a UI Kit created from the web redesign to ensure consistency and speed up delivery. Information architecture was prioritized for desktop usage.",
+      c3Subhead: "Wireframes",
+      c3Prose:
+        "Wireframes focused on content hierarchy and simplifying the plan Upgrade flow from three steps down to a single explicit action.",
+
+      c4Quote: "Now the platform works as a “Control Dashboard” for your dream home",
+      c4Prose:
+        "The final outcome was a platform with a well-defined action hierarchy, guaranteeing clear access to project information and a responsive interface aligned with accessibility and clarity priorities.",
+      c4Desk1: "Main dashboard — project overview",
+      c4Desk2: "Plan stages & contextual Upgrade",
+      c4Desk3: "Site visits & meeting notes",
+      c4Desk4: "Delivered services & upgrade prompt",
+      c4Desk5: "Payments, invoices & construction data",
+      c4Desk6: "Plan upgrade modal",
+      c4Desk7: "Site visits upgrade modal",
+      c4Mob1: "Main view — overview",
+      c4Mob2: "Stages & meetings",
+      c4Mob3: "Delivered services",
+      c4Mob4: "Payments & construction",
+      c4Mob5: "Meeting notes modal",
+      c4Mob6: "Payment status modal",
+      c4Mob7: "Balance due alert modal",
+      c4Mob8: "Pending installment modal",
+      c4Mob9: "Plan upgrade modal",
+      c4Mob10: "Site visits upgrade modal",
+      c4Ui1: "UI Kit — palette, buttons & inputs",
+
+      c5Subhead1: "Upgrade with Automated Checkout",
+      c5Prose1:
+        "A fully automated upgrade flow allowing clients to select a new plan, configure details, and finish online payment in three steps without studio intervention.",
+      c5Cap1: "Payment modals",
+      c5Cap2: "Online configuration & checkout",
+      c5Cap3: "Contract update",
+      c5Descarte:
+        "Instead of forcing a costly implementation, we chose a simplified manual Upgrade flow (the shipped version) that secured the immediate business goal (sales) while keeping engineering feasible.",
+      c5Subhead2: "First Login with Contract Signing",
+      c5Prose2:
+        "A first-time login giving access to online contract review, letting clients highlight clauses, attach notes, and request revisions before digital signature.",
+      c5Cap4: "First login flow",
+      c5Cap5: "Contract review",
+      c5Cap6: "Pre-signature comments",
+      c5Conclusion:
+        "The result wasn't just an aesthetic refresh — it was a platform that turned everyday clarity into a clear business opportunity.",
+      prevLink: "Tecnosur",
       nextLink: "Altafid"
     }
   },
@@ -156,7 +631,7 @@ const CASES = {
   altafid: {
     es: {
       pageTitle: "Altafid — Caso de estudio | Enzo Núñez",
-      crumbMain: "02 DE 04",
+      crumbMain: "03 DE 05",
       typeVal: "Fintech diseño",
       formatVal: "Modular por rol",
       role1: "TAMP · 11 módulos",
@@ -230,7 +705,7 @@ const CASES = {
     },
     en: {
       pageTitle: "Altafid — Case Study | Enzo Núñez",
-      crumbMain: "02 OF 04",
+      crumbMain: "03 OF 05",
       typeVal: "Fintech Design",
       formatVal: "Role-based Modular",
       role1: "TAMP · 11 modules",
@@ -307,7 +782,7 @@ const CASES = {
   bazhars: {
     es: {
       pageTitle: "Bazhars — Caso de estudio | Enzo Núñez",
-      crumbMain: "03 DE 04",
+      crumbMain: "04 DE 05",
       typeVal: "Re-diseño Ecommerce",
       role1: "Arquitectura de información",
       role2: "Experiencia de usuario",
@@ -378,7 +853,7 @@ const CASES = {
     },
     en: {
       pageTitle: "Bazhars — Case Study | Enzo Núñez",
-      crumbMain: "03 OF 04",
+      crumbMain: "04 OF 05",
       typeVal: "E-commerce Redesign",
       role1: "Information Architecture",
       role2: "User Experience",
@@ -452,7 +927,7 @@ const CASES = {
   thom: {
     es: {
       pageTitle: "The House of Marley — Caso de estudio | Enzo Núñez",
-      crumbMain: "04 DE 04",
+      crumbMain: "05 DE 05",
       typeVal: "Re-diseño Ecommerce",
       role1: "Experiencia de usuario",
       role2: "Diseño de interfaz",
@@ -513,7 +988,7 @@ const CASES = {
     },
     en: {
       pageTitle: "The House of Marley — Case Study | Enzo Núñez",
-      crumbMain: "04 OF 04",
+      crumbMain: "05 OF 05",
       typeVal: "E-commerce Redesign",
       role1: "User Experience",
       role2: "Interface Design",

@@ -299,7 +299,7 @@
         <!-- Desktop Pinned Folder + Preview Stage -->
         <div class="projects-desktop-grid">
           <div class="folder-stack" id="folderStack" role="list" aria-label="Proyectos destacados">
-            <!-- 01 Los Rios Arquitectos (starts active) -->
+            <!-- 01 Tecnosur (starts active) -->
             <article class="hud-folder is-active" data-folder-idx="0" role="listitem">
               <div class="hud-folder__box">
                 <div class="hud-folder__bg" aria-hidden="true"></div>
@@ -315,6 +315,46 @@
                   <span>2025</span>
                 </div>
                 <button type="button" class="hud-folder__trigger" aria-expanded="true">
+                  <span class="hud-folder__title">Tecnosur</span>
+                </button>
+                <div class="hud-folder__collapse">
+                  <div class="hud-folder__inner">
+                    <div class="hud-folder__content">
+                      <div class="hud-folder__tags">
+                        <span class="hud-tag" data-i18n="tagUxUi">Diseño UX/UI</span>
+                        <span class="hud-tag hud-tag--dark" data-i18n="tagAutomotive">Automotriz</span>
+                      </div>
+                      <p class="hud-folder__desc" data-i18n="projTecnosurDesc">De un sitio olvidado sin inventario real a una propuesta pensada para resolver las dudas de compra antes de pisar la sucursal.</p>
+                      <div class="hud-folder__footer">
+                        <a href="proyectos/tecnosur.html" class="btn-hud btn-hud--secondary btn-hud--sm">
+                          <span data-i18n="btnOpenProject">abrir proyecto</span>
+                          <span class="btn-hud__icon" aria-hidden="true">
+                            <span class="material-symbols-outlined">arrow_forward</span>
+                          </span>
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- 02 Los Rios Arquitectos -->
+            <article class="hud-folder" data-folder-idx="1" role="listitem">
+              <div class="hud-folder__box">
+                <div class="hud-folder__bg" aria-hidden="true"></div>
+                <svg class="hud-folder__svg" aria-hidden="true" focusable="false">
+                  <path class="hud-folder__stroke" />
+                  <path class="hud-folder__accent" data-accent="tl" />
+                  <path class="hud-folder__accent" data-accent="tr" />
+                  <path class="hud-folder__accent" data-accent="bl" />
+                  <path class="hud-folder__accent" data-accent="br" />
+                </svg>
+                <div class="hud-folder__ear tabular">
+                  <span class="hud-folder__slashes">///</span>
+                  <span>2025</span>
+                </div>
+                <button type="button" class="hud-folder__trigger" aria-expanded="false">
                   <span class="hud-folder__title">Los Rios Arquitectos</span>
                 </button>
                 <div class="hud-folder__collapse">
@@ -326,12 +366,12 @@
                       </div>
                       <p class="hud-folder__desc" data-i18n="projLosRiosDesc">Transformando una estética descontinuada a una intuitiva y contemporánea.</p>
                       <div class="hud-folder__footer">
-                        <span class="btn-hud btn-hud--secondary btn-hud--sm btn-hud--locked" aria-disabled="true">
-                          <span class="btn-hud__icon btn-hud__icon--static btn-hud__icon--lead" aria-hidden="true">
-                            <span class="material-symbols-outlined">lock</span>
+                        <a href="proyectos/los-rios.html" class="btn-hud btn-hud--secondary btn-hud--sm">
+                          <span data-i18n="btnOpenProject">abrir proyecto</span>
+                          <span class="btn-hud__icon" aria-hidden="true">
+                            <span class="material-symbols-outlined">arrow_forward</span>
                           </span>
-                          <span data-i18n="btnComingSoon">próximamente</span>
-                        </span>
+                        </a>
                       </div>
                     </div>
                   </div>
@@ -339,8 +379,8 @@
               </div>
             </article>
 
-            <!-- 02 Altafid -->
-            <article class="hud-folder" data-folder-idx="1" role="listitem">
+            <!-- 03 Altafid -->
+            <article class="hud-folder" data-folder-idx="2" role="listitem">
               <div class="hud-folder__box">
                 <div class="hud-folder__bg" aria-hidden="true"></div>
                 <svg class="hud-folder__svg" aria-hidden="true" focusable="false">
@@ -379,8 +419,8 @@
               </div>
             </article>
 
-            <!-- 03 Bazhars -->
-            <article class="hud-folder" data-folder-idx="2" role="listitem">
+            <!-- 04 Bazhars -->
+            <article class="hud-folder" data-folder-idx="3" role="listitem">
               <div class="hud-folder__box">
                 <div class="hud-folder__bg" aria-hidden="true"></div>
                 <svg class="hud-folder__svg" aria-hidden="true" focusable="false">
@@ -419,8 +459,8 @@
               </div>
             </article>
 
-            <!-- 04 The House of Marley -->
-            <article class="hud-folder" data-folder-idx="3" role="listitem">
+            <!-- 05 The House of Marley -->
+            <article class="hud-folder" data-folder-idx="4" role="listitem">
               <div class="hud-folder__box">
                 <div class="hud-folder__bg" aria-hidden="true"></div>
                 <svg class="hud-folder__svg" aria-hidden="true" focusable="false">
@@ -462,22 +502,20 @@
 
           <!-- Right 3-Slot Vertical Preview Stage (prev / active / next peeks) -->
           <div class="preview-stage" aria-label="Vista previa de proyectos">
-            <div class="preview-card preview-card--locked" data-preview-idx="0" data-slot="active" data-locked="true" tabindex="0" role="button" aria-label="Los Rios Arquitectos — Próximamente">
-              <div class="locked-preview-screen">
-                <span class="locked-preview-screen__icon material-symbols-outlined" aria-hidden="true">lock</span>
-                <span class="locked-preview-screen__tag tabular" data-i18n="lockedTag">/// ACCESO RESTRINGIDO</span>
-                <strong class="locked-preview-screen__title" data-i18n="lockedTitle">Caso en preparación</strong>
-                <span class="locked-preview-screen__sub tabular">LOS RIOS ARQUITECTOS · 2025</span>
-              </div>
+            <div class="preview-card" data-preview-idx="0" data-slot="active" tabindex="0" role="button" aria-label="Ver proyecto Tecnosur">
+              <img src="assets/cover-tecnosur.webp" alt="Propuesta Mobile First para automotora Tecnosur" style="view-transition-name: tecnosur-hero;" width="1920" height="1080" decoding="async" />
             </div>
-            <div class="preview-card" data-preview-idx="1" data-slot="next" tabindex="0" role="button" aria-label="Ver proyecto Altafid">
+            <div class="preview-card" data-preview-idx="1" data-slot="next" tabindex="0" role="button" aria-label="Ver proyecto Los Rios Arquitectos">
+              <img src="assets/cover-los-rios.webp" alt="Captura del proyecto Los Rios Arquitectos" style="view-transition-name: los-rios-hero;" width="1920" height="1080" decoding="async" />
+            </div>
+            <div class="preview-card" data-preview-idx="2" data-slot="far-down" tabindex="0" role="button" aria-label="Ver proyecto Altafid">
               <img src="assets/c28e1.png" alt="Captura del proyecto Altafid Fintech" style="view-transition-name: altafid-hero;" width="2880" height="2008" decoding="async" />
             </div>
-            <div class="preview-card" data-preview-idx="2" data-slot="far-down" tabindex="0" role="button" aria-label="Ver proyecto Bazhars">
-              <img src="assets/30a7a.png" alt="Captura del proyecto Bazhars Ecommerce" style="view-transition-name: bazhars-hero;" width="1441" height="1442" decoding="async" />
+            <div class="preview-card" data-preview-idx="3" data-slot="far-down" tabindex="0" role="button" aria-label="Ver proyecto Bazhars">
+              <img src="assets/cover-bazhars.webp" alt="Captura del proyecto Bazhars Ecommerce" style="view-transition-name: bazhars-hero;" width="1920" height="1080" decoding="async" />
             </div>
-            <div class="preview-card" data-preview-idx="3" data-slot="far-down" tabindex="0" role="button" aria-label="Ver proyecto The House of Marley">
-              <img src="assets/35b8c.png" alt="Captura del proyecto The House of Marley" style="view-transition-name: thom-hero;" width="1441" height="1310" decoding="async" />
+            <div class="preview-card" data-preview-idx="4" data-slot="far-down" tabindex="0" role="button" aria-label="Ver proyecto The House of Marley">
+              <img src="assets/cover-thom.webp" alt="Captura del proyecto The House of Marley" style="view-transition-name: thom-hero;" width="1920" height="1080" decoding="async" />
             </div>
           </div>
         </div>
@@ -493,13 +531,37 @@
         <!-- Mobile HUD Cards — Exact match to new-card-mobile.png (continuous SVG folder + bottom notch + 4 glowing corners!) -->
         <div class="mobile-projects-list">
           <article class="mobile-hud-card">
-            <div class="mobile-hud-card__media mobile-hud-card__locked" aria-label="Vista previa bloqueada — Próximamente">
-              <div class="locked-preview-screen locked-preview-screen--compact">
-                <span class="locked-preview-screen__icon material-symbols-outlined" aria-hidden="true">lock</span>
-                <span class="locked-preview-screen__tag tabular" data-i18n="lockedTag">/// ACCESO RESTRINGIDO</span>
-                <strong class="locked-preview-screen__title" data-i18n="lockedTitle">Caso en preparación</strong>
+            <a href="proyectos/tecnosur.html" class="mobile-hud-card__media">
+              <img src="assets/cover-tecnosur.webp" alt="Propuesta Mobile First para automotora Tecnosur" loading="lazy" width="1920" height="1080" decoding="async" />
+            </a>
+            <div class="mobile-hud-card__folder">
+              <div class="mobile-hud-card__bg" aria-hidden="true"></div>
+              <svg class="mobile-hud-card__svg" aria-hidden="true" focusable="false">
+                <path class="hud-folder__stroke" />
+                <path class="hud-folder__accent" data-accent="tl" />
+                <path class="hud-folder__accent" data-accent="tr" />
+                <path class="hud-folder__accent" data-accent="bl" />
+                <path class="hud-folder__accent" data-accent="br" />
+              </svg>
+              <div class="mobile-hud-card__ear tabular"><span>///</span><span>2025</span></div>
+              <div class="mobile-hud-card__body">
+                <h3 class="mobile-hud-card__title">Tecnosur</h3>
+                <div class="hud-folder__tags">
+                  <span class="hud-tag" data-i18n="tagUxUi">Diseño UX/UI</span>
+                  <span class="hud-tag hud-tag--dark" data-i18n="tagAutomotive">Automotriz</span>
+                </div>
+                <p class="mobile-hud-card__desc" data-i18n="projTecnosurDesc">De un sitio olvidado sin inventario real a una propuesta pensada para resolver las dudas de compra antes de pisar la sucursal.</p>
+                <div class="mobile-hud-card__footer">
+                  <a href="proyectos/tecnosur.html" class="btn-hud btn-hud--secondary btn-hud--sm"><span data-i18n="btnOpenProject">abrir proyecto</span></a>
+                </div>
               </div>
             </div>
+          </article>
+
+          <article class="mobile-hud-card">
+            <a href="proyectos/los-rios.html" class="mobile-hud-card__media">
+              <img src="assets/cover-los-rios.webp" alt="Captura del proyecto Los Rios Arquitectos" loading="lazy" width="1920" height="1080" decoding="async" />
+            </a>
             <div class="mobile-hud-card__folder">
               <div class="mobile-hud-card__bg" aria-hidden="true"></div>
               <svg class="mobile-hud-card__svg" aria-hidden="true" focusable="false">
@@ -518,12 +580,7 @@
                 </div>
                 <p class="mobile-hud-card__desc" data-i18n="projLosRiosDesc">Transformando una estética descontinuada a una intuitiva y contemporánea.</p>
                 <div class="mobile-hud-card__footer">
-                  <span class="btn-hud btn-hud--secondary btn-hud--sm btn-hud--locked" aria-disabled="true">
-                    <span class="btn-hud__icon btn-hud__icon--static btn-hud__icon--lead" aria-hidden="true">
-                      <span class="material-symbols-outlined">lock</span>
-                    </span>
-                    <span data-i18n="btnComingSoon">próximamente</span>
-                  </span>
+                  <a href="proyectos/los-rios.html" class="btn-hud btn-hud--secondary btn-hud--sm"><span data-i18n="btnOpenProject">abrir proyecto</span></a>
                 </div>
               </div>
             </div>
@@ -559,7 +616,7 @@
 
           <article class="mobile-hud-card">
             <a href="proyectos/bazhars.html" class="mobile-hud-card__media">
-              <img src="assets/30a7a.png" alt="Captura del proyecto Bazhars Ecommerce" loading="lazy" width="1441" height="1442" decoding="async" />
+              <img src="assets/cover-bazhars.webp" alt="Captura del proyecto Bazhars Ecommerce" loading="lazy" width="1920" height="1080" decoding="async" />
             </a>
             <div class="mobile-hud-card__folder">
               <div class="mobile-hud-card__bg" aria-hidden="true"></div>
@@ -587,7 +644,7 @@
 
           <article class="mobile-hud-card">
             <a href="proyectos/thom.html" class="mobile-hud-card__media">
-              <img src="assets/35b8c.png" alt="Captura del proyecto The House of Marley" loading="lazy" width="1441" height="1310" decoding="async" />
+              <img src="assets/cover-thom.webp" alt="Captura del proyecto The House of Marley" loading="lazy" width="1920" height="1080" decoding="async" />
             </a>
             <div class="mobile-hud-card__folder">
               <div class="mobile-hud-card__bg" aria-hidden="true"></div>
@@ -942,11 +999,12 @@
       <span class="hud-telemetry__label tabular" data-i18n="trackProj">01 PROY</span>
       <span class="hud-telemetry__ring" aria-hidden="true"><span class="hud-telemetry__dot"></span></span>
     </a>
-    <div class="hud-telemetry__subpips" data-i18n-aria="subpipsAria" aria-label="Proyectos destacados 1 a 4">
-      <button type="button" class="hud-telemetry__pip is-active" data-proj-pip="0" aria-label="Proyecto 1: Los Rios Arquitectos"></button>
-      <button type="button" class="hud-telemetry__pip" data-proj-pip="1" aria-label="Proyecto 2: Altafid"></button>
-      <button type="button" class="hud-telemetry__pip" data-proj-pip="2" aria-label="Proyecto 3: Bazhars"></button>
-      <button type="button" class="hud-telemetry__pip" data-proj-pip="3" aria-label="Proyecto 4: The House of Marley"></button>
+    <div class="hud-telemetry__subpips" data-i18n-aria="subpipsAria" aria-label="Proyectos destacados 1 a 5">
+      <button type="button" class="hud-telemetry__pip is-active" data-proj-pip="0" aria-label="Proyecto 1: Tecnosur"></button>
+      <button type="button" class="hud-telemetry__pip" data-proj-pip="1" aria-label="Proyecto 2: Los Rios Arquitectos"></button>
+      <button type="button" class="hud-telemetry__pip" data-proj-pip="2" aria-label="Proyecto 3: Altafid"></button>
+      <button type="button" class="hud-telemetry__pip" data-proj-pip="3" aria-label="Proyecto 4: Bazhars"></button>
+      <button type="button" class="hud-telemetry__pip" data-proj-pip="4" aria-label="Proyecto 5: The House of Marley"></button>
     </div>
     <span class="hud-telemetry__filament" aria-hidden="true"></span>
     <a href="#persona" class="hud-telemetry__node" data-track-node="persona" data-i18n-aria="trackJumpPers" aria-label="Ir a Persona">

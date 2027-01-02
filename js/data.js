@@ -6,16 +6,27 @@
 
 export const projectsData = [
   {
+    id: "tecnosur",
+    year: "2025",
+    title: "Tecnosur",
+    primaryTag: "Diseño UX/UI",
+    secondaryTag: "Automotriz",
+    desc: "De un sitio olvidado sin inventario real a una propuesta pensada para resolver las dudas de compra antes de pisar la sucursal.",
+    img: "assets/cover-tecnosur.webp",
+    alt: "Propuesta Mobile First para automotora Tecnosur",
+    href: "proyectos/tecnosur.html",
+    vtName: "tecnosur-hero"
+  },
+  {
     id: "los-rios",
     year: "2025",
     title: "Los Rios Arquitectos",
     primaryTag: "Re-diseño",
     secondaryTag: "Plataforma Web",
     desc: "Transformando una estética descontinuada a una intuitiva y contemporánea.",
-    img: null,
-    alt: "Proyecto Los Rios Arquitectos — Próximamente",
-    href: null,
-    locked: true,
+    img: "assets/cover-los-rios.webp",
+    alt: "Captura del proyecto Los Rios Arquitectos",
+    href: "proyectos/los-rios.html",
     vtName: "los-rios-hero"
   },
   {
@@ -37,7 +48,7 @@ export const projectsData = [
     primaryTag: "Re-diseño",
     secondaryTag: "e-commerce",
     desc: "Transformando una estética olvidada y saturada, en un catálogo limpio, guiado y directo para el usuario.",
-    img: "assets/30a7a.png",
+    img: "assets/cover-bazhars.webp",
     alt: "Captura del proyecto Bazhars Ecommerce",
     href: "proyectos/bazhars.html",
     vtName: "bazhars-hero"
@@ -49,7 +60,7 @@ export const projectsData = [
     primaryTag: "Re-diseño",
     secondaryTag: "e-commerce",
     desc: "Unificando el lenguaje universal de la marca para el comercio nacional.",
-    img: "assets/35b8c.png",
+    img: "assets/cover-thom.webp",
     alt: "Captura del proyecto The House of Marley",
     href: "proyectos/thom.html",
     vtName: "thom-hero"

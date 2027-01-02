@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /proyectos/los-rios.html
 
 Sitemap: https://enzonuma.github.io/portfolio/sitemap.xml
